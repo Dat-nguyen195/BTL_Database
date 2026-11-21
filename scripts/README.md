@@ -12,15 +12,15 @@ Chạy từ gốc dự án. Các công cụ kết nối MySQL dùng Python trong
 | `benchmark_index.py` | Đo Q-P12-02 trên database tạm; lưu kế hoạch và số đo JSON |
 | `capture_dbms_evidence.py` | Chạy 28 minh chứng SQL thật, lưu SQL/JSON, ảnh PNG và PDF giữ văn bản |
 | `export_eer_vectors.py` | Xuất SVG đã kèm trong bộ nguồn thành PDF vector, không cần thư mục BTL1 bên ngoài |
-| `build_latex_report.py` | Cập nhật nội dung LaTeX/SQL từ nguồn dự án và dữ liệu phân công JSON |
+| `build_latex_report.py` | Đồng bộ SQL, hình và bảng dẫn xuất cho báo cáo; giữ nguyên nội dung biên tập |
 | `build_report_latex.sh` | Biên dịch XeLaTeX và cập nhật PDF bàn giao |
-| `package_deliverables.py` | Tạo ZIP LaTeX và ZIP bàn giao, quét bí mật cấu hình, kiểm tra CRC/hash và ghi SHA256SUMS |
+| `package_deliverables.py` | Tạo ZIP LaTeX, ZIP bàn giao và SHA256SUMS trong `dist/`; quét bí mật, kiểm tra CRC/hash |
 
 ```bash
 # Tạo lại minh chứng: cần MySQL và Chrome/Chromium
 apps/backend/.venv/bin/python scripts/capture_dbms_evidence.py
 
-# Cập nhật SQL/nội dung báo cáo rồi biên dịch
+# Cập nhật dữ liệu dẫn xuất rồi biên dịch
 ./scripts/build_report_latex.sh --refresh-sources
 
 # Đóng gói bộ hiện tại
@@ -28,3 +28,5 @@ apps/backend/.venv/bin/python scripts/package_deliverables.py
 ```
 
 Lượt chạy minh chứng/benchmark tạo database tạm và chỉ dọn database do chính lượt đó tạo. Cấu hình kết nối được đọc từ `.env` riêng; không đưa giá trị bí mật vào tài liệu hoặc mã nguồn.
+
+`python3 scripts/build_sql_bundles.py` tái tạo `run.sql` và bước nâng cấp Phần 3 từ SQL nguồn. Dùng `--check` để kiểm tra đồng bộ hoặc `--database TEN_MOI` để xuất một bộ cài có tên schema khác. Quy trình tham khảo [hướng dẫn SQLTools](../docs/demo/Huong_dan_demo_MySQL_SQLTools.md).

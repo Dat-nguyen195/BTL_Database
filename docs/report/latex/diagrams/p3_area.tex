@@ -1,0 +1,9 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[flow]
+\node[start] (ui) {FE: chọn thêm, sửa hoặc xóa khu vực};
+\node[process,below=5mm of ui] (route) {HTTP: POST, PATCH hoặc DELETE /areas};
+\node[process,below=5mm of route] (service) {BE: xác thực, CSRF, quyền Quản lý và giao dịch};
+\node[process,below=5mm of service] (db) {MySQL: CALL sp\_khu\_vuc\_insert/update/delete};
+\node[start,below=5mm of db] (ret) {Commit và đọc lại KHU\_VUC; lỗi thì rollback};
+\draw[arrow] (ui)--(route); \draw[arrow] (route)--(service); \draw[arrow] (service)--(db); \draw[arrow] (db)--(ret);
+\end{tikzpicture}

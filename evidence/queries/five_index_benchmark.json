@@ -1,0 +1,96 @@
+{
+  "mysql_version": "8.4.13",
+  "dataset": "synthetic, disposable",
+  "cases": [
+    {
+      "index": "CREATE INDEX ix_dich_vu_filter ON DICH_VU(MaNhomDV,TrangThaiKinhDoanh,GiaBanHienHanh,MaDichVu)",
+      "query": "SELECT MaDichVu FROM DICH_VU WHERE MaNhomDV='N01' AND TrangThaiKinhDoanh='DangKinhDoanh' AND GiaBanHienHanh BETWEEN 10000 AND 30000 ORDER BY GiaBanHienHanh, MaDichVu",
+      "table_rows": 30000,
+      "iterations": 10,
+      "before": {
+        "mean_ms": 5.968004300029861,
+        "rows": 250,
+        "result_sha256": "97f4339f9f3407a7ceeeb698905cb77fe0c2571551a183185befb06634263d5d",
+        "plan": "-> Sort: DICH_VU.GiaBanHienHanh, DICH_VU.MaDichVu  (cost=3061 rows=30370) (actual time=5.64..5.65 rows=250 loops=1)\n    -> Filter: ((DICH_VU.TrangThaiKinhDoanh = 'DangKinhDoanh') and (DICH_VU.MaNhomDV = 'N01') and (DICH_VU.GiaBanHienHanh between 10000 and 30000))  (cost=3061 rows=30370) (actual time=0.0697..5.59 rows=250 loops=1)\n        -> Table scan on DICH_VU  (cost=3061 rows=30370) (actual time=0.0613..3.21 rows=30000 loops=1)\n"
+      },
+      "after": {
+        "mean_ms": 2.1518420000120386,
+        "rows": 250,
+        "result_sha256": "97f4339f9f3407a7ceeeb698905cb77fe0c2571551a183185befb06634263d5d",
+        "plan": "-> Filter: ((DICH_VU.TrangThaiKinhDoanh = 'DangKinhDoanh') and (DICH_VU.MaNhomDV = 'N01') and (DICH_VU.GiaBanHienHanh between 10000 and 30000))  (cost=57.3 rows=250) (actual time=0.0143..0.0978 rows=250 loops=1)\n    -> Covering index range scan on DICH_VU using ix_dich_vu_filter over (MaNhomDV = 'N01' AND TrangThaiKinhDoanh = 'DangKinhDoanh' AND 10000 <= GiaBanHienHanh <= 30000)  (cost=57.3 rows=250) (actual time=0.0127..0.0616 rows=250 loops=1)\n"
+      }
+    },
+    {
+      "index": "CREATE INDEX ix_don_thoi_diem ON DON_GOI_DICH_VU(ThoiDiemDat)",
+      "query": "SELECT MaDonHang, TongTien FROM DON_GOI_DICH_VU WHERE ThoiDiemDat >= '2026-10-05' AND ThoiDiemDat < '2026-10-06' ORDER BY ThoiDiemDat",
+      "table_rows": 30000,
+      "iterations": 10,
+      "before": {
+        "mean_ms": 6.591982000009011,
+        "rows": 720,
+        "result_sha256": "6ba7a9d2001ac0a721d78147868022e7432768a8794493d966cbcb762449a014",
+        "plan": "-> Sort: DON_GOI_DICH_VU.ThoiDiemDat  (cost=3071 rows=30465) (actual time=6.87..6.92 rows=720 loops=1)\n    -> Filter: ((DON_GOI_DICH_VU.ThoiDiemDat >= TIMESTAMP'2026-10-05 00:00:00') and (DON_GOI_DICH_VU.ThoiDiemDat < TIMESTAMP'2026-10-06 00:00:00'))  (cost=3071 rows=30465) (actual time=0.618..6.78 rows=720 loops=1)\n        -> Table scan on DON_GOI_DICH_VU  (cost=3071 rows=30465) (actual time=0.163..4.71 rows=30000 loops=1)\n"
+      },
+      "after": {
+        "mean_ms": 4.67302860001837,
+        "rows": 720,
+        "result_sha256": "6ba7a9d2001ac0a721d78147868022e7432768a8794493d966cbcb762449a014",
+        "plan": "-> Index range scan on DON_GOI_DICH_VU using ix_don_thoi_diem over ('2026-10-05 00:00:00' <= ThoiDiemDat < '2026-10-06 00:00:00'), with index condition: ((DON_GOI_DICH_VU.ThoiDiemDat >= TIMESTAMP'2026-10-05 00:00:00') and (DON_GOI_DICH_VU.ThoiDiemDat < TIMESTAMP'2026-10-06 00:00:00'))  (cost=324 rows=720) (actual time=0.103..0.955 rows=720 loops=1)\n"
+      }
+    },
+    {
+      "index": "CREATE INDEX ix_bien_lai_thanh_toan ON BIEN_LAI_TIEN_MAY(ThoiDiemThanhToan)",
+      "query": "SELECT MaBienLai, TongTienGio FROM BIEN_LAI_TIEN_MAY WHERE ThoiDiemThanhToan >= '2026-10-05' AND ThoiDiemThanhToan < '2026-10-06' ORDER BY ThoiDiemThanhToan",
+      "table_rows": 30000,
+      "iterations": 10,
+      "before": {
+        "mean_ms": 6.0023203999662655,
+        "rows": 720,
+        "result_sha256": "35a8486d9eeb118dfbb5f87d7acf0c2c821e732d2524873af9ba3df8e0ee9e03",
+        "plan": "-> Sort: BIEN_LAI_TIEN_MAY.ThoiDiemThanhToan  (cost=3022 rows=29978) (actual time=6.28..6.3 rows=720 loops=1)\n    -> Filter: ((BIEN_LAI_TIEN_MAY.ThoiDiemThanhToan >= TIMESTAMP'2026-10-05 00:00:00') and (BIEN_LAI_TIEN_MAY.ThoiDiemThanhToan < TIMESTAMP'2026-10-06 00:00:00'))  (cost=3022 rows=29978) (actual time=0.635..6.19 rows=720 loops=1)\n        -> Table scan on BIEN_LAI_TIEN_MAY  (cost=3022 rows=29978) (actual time=0.176..4.23 rows=30000 loops=1)\n"
+      },
+      "after": {
+        "mean_ms": 3.6890659000164305,
+        "rows": 720,
+        "result_sha256": "35a8486d9eeb118dfbb5f87d7acf0c2c821e732d2524873af9ba3df8e0ee9e03",
+        "plan": "-> Index range scan on BIEN_LAI_TIEN_MAY using ix_bien_lai_thanh_toan over ('2026-10-05 00:00:00' <= ThoiDiemThanhToan < '2026-10-06 00:00:00'), with index condition: ((BIEN_LAI_TIEN_MAY.ThoiDiemThanhToan >= TIMESTAMP'2026-10-05 00:00:00') and (BIEN_LAI_TIEN_MAY.ThoiDiemThanhToan < TIMESTAMP'2026-10-06 00:00:00'))  (cost=324 rows=720) (actual time=0.105..0.961 rows=720 loops=1)\n"
+      }
+    },
+    {
+      "index": "CREATE INDEX ix_vi_nguoi_thoi_diem ON GIAO_DICH_VI(MaNguoiChoi,ThoiDiemGD)",
+      "query": "SELECT MaGiaoDich, SoTien FROM GIAO_DICH_VI WHERE MaNguoiChoi='U017' AND ThoiDiemGD >= '2026-10-01' AND ThoiDiemGD < '2026-11-01' ORDER BY ThoiDiemGD",
+      "table_rows": 30000,
+      "iterations": 10,
+      "before": {
+        "mean_ms": 4.5762328000364505,
+        "rows": 112,
+        "result_sha256": "50ca20ba37be864fec8324d4e09284ced5cee69ae7e99e6f5d895539ff8faa93",
+        "plan": "-> Sort: GIAO_DICH_VI.ThoiDiemGD  (cost=3008 rows=29838) (actual time=4.95..4.96 rows=112 loops=1)\n    -> Filter: ((GIAO_DICH_VI.MaNguoiChoi = 'U017') and (GIAO_DICH_VI.ThoiDiemGD >= TIMESTAMP'2026-10-01 00:00:00') and (GIAO_DICH_VI.ThoiDiemGD < TIMESTAMP'2026-11-01 00:00:00'))  (cost=3008 rows=29838) (actual time=0.116..4.93 rows=112 loops=1)\n        -> Table scan on GIAO_DICH_VI  (cost=3008 rows=29838) (actual time=0.108..3.56 rows=30000 loops=1)\n"
+      },
+      "after": {
+        "mean_ms": 1.4517780999995011,
+        "rows": 112,
+        "result_sha256": "50ca20ba37be864fec8324d4e09284ced5cee69ae7e99e6f5d895539ff8faa93",
+        "plan": "-> Index range scan on GIAO_DICH_VI using ix_vi_nguoi_thoi_diem over (MaNguoiChoi = 'U017' AND '2026-10-01 00:00:00' <= ThoiDiemGD < '2026-11-01 00:00:00'), with index condition: ((GIAO_DICH_VI.MaNguoiChoi = 'U017') and (GIAO_DICH_VI.ThoiDiemGD >= TIMESTAMP'2026-10-01 00:00:00') and (GIAO_DICH_VI.ThoiDiemGD < TIMESTAMP'2026-11-01 00:00:00'))  (cost=50.7 rows=112) (actual time=0.105..0.393 rows=112 loops=1)\n"
+      }
+    },
+    {
+      "index": "CREATE INDEX ix_ca_khoang ON CA_TRUC(ThoiDiemBatDau,ThoiDiemKetThuc)",
+      "query": "SELECT MaCa FROM CA_TRUC WHERE ThoiDiemBatDau < '2026-10-06' AND ThoiDiemKetThuc > '2026-10-05' ORDER BY ThoiDiemBatDau",
+      "table_rows": 30000,
+      "iterations": 10,
+      "before": {
+        "mean_ms": 7.251090399995519,
+        "rows": 839,
+        "result_sha256": "29e3b7bb8493c9ca7f924662254125725ed0dc1caeea713ee97511e309425c22",
+        "plan": "-> Sort: CA_TRUC.ThoiDiemBatDau  (cost=2984 rows=29598) (actual time=6.32..6.35 rows=839 loops=1)\n    -> Filter: ((CA_TRUC.ThoiDiemBatDau < TIMESTAMP'2026-10-06 00:00:00') and (CA_TRUC.ThoiDiemKetThuc > TIMESTAMP'2026-10-05 00:00:00'))  (cost=2984 rows=29598) (actual time=0.657..6.22 rows=839 loops=1)\n        -> Table scan on CA_TRUC  (cost=2984 rows=29598) (actual time=0.151..4.65 rows=30000 loops=1)\n"
+      },
+      "after": {
+        "mean_ms": 3.6847718999979406,
+        "rows": 839,
+        "result_sha256": "29e3b7bb8493c9ca7f924662254125725ed0dc1caeea713ee97511e309425c22",
+        "plan": "-> Filter: ((CA_TRUC.ThoiDiemBatDau < TIMESTAMP'2026-10-06 00:00:00') and (CA_TRUC.ThoiDiemKetThuc > TIMESTAMP'2026-10-05 00:00:00'))  (cost=761 rows=1200) (actual time=0.502..0.648 rows=839 loops=1)\n    -> Covering index range scan on CA_TRUC using ix_ca_khoang over (NULL < ThoiDiemBatDau < '2026-10-06 00:00:00')  (cost=761 rows=3600) (actual time=0.0328..0.43 rows=3600 loops=1)\n"
+      }
+    }
+  ]
+}

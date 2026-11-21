@@ -1,6 +1,8 @@
-# Báo cáo LaTeX BTL2 Phần 1–2
+# Báo cáo LaTeX BTL2 Phần 1–2–3
 
 `main.tex` là tệp chính; cần giữ đủ `sections/`, `diagrams/`, `sql/` và `assets/` khi tải lên trình soạn thảo.
+
+Các tệp trong `sql/`, `generated/` và một số ảnh trong `assets/` là bản dẫn xuất từ `database/` và `evidence/`, được giữ để bộ nguồn LaTeX có thể biên dịch độc lập. Các SQL trùng hệt trong phụ lục được dùng chung một tệp. Chạy `python3 scripts/build_latex_report.py` từ gốc repo để đồng bộ chúng mà không ghi đè phần biên tập trong `main.tex` và `sections/`. Bộ ZIP độc lập và ZIP bàn giao được tạo trong `dist/`.
 
 ## Cách biên dịch
 
@@ -40,8 +42,8 @@ sudo apt install latexmk texlive-xetex texlive-latex-extra texlive-pictures tex-
 
 Phông TeX Gyre Termes/Heros thuộc bộ TeX; bốn kiểu Liberation Mono đã được kèm trong `assets/fonts/` cùng giấy phép SIL OFL. Không phụ thuộc phông Liberation Mono được cài riêng trên máy. Các tệp SQL và hình đã nằm trong bộ nguồn; không cần database hoặc Internet khi biên dịch sau khi đã cài TeX.
 
-GVHD: ThS. Trần Thị Quế Nguyệt. Logo kế thừa trang bìa BTL1; lưu đồ TikZ và EER/PDF vector giữ nét khi phóng to. Minh chứng SQL được xuất từ MySQL thật.
+GVHD: ThS. Trần Thị Quế Nguyệt. Logo kế thừa trang bìa BTL1. Lưu đồ TikZ dùng định dạng vector. Sơ đồ EER tổng thể được nhúng từ ảnh gốc trong assets/eer/EERD_nhom9_fixed.jpg. Minh chứng SQL được xuất từ MySQL thật.
 
-Để cập nhật nội dung từ SQL hiện hành, chạy `python3 scripts/build_latex_report.py` tại gốc repository rồi biên dịch lại. Phân công nằm trong `team_assignments.json`; tỉ lệ đóng góp là đề xuất của nhóm.
+Để cập nhật nội dung từ SQL hiện hành, chạy `python3 scripts/build_latex_report.py` tại gốc repository rồi biên dịch lại. Trong `team_assignments.json`, nhóm điền một MSSV cho từng dòng A/B/C trong `assignments` và tỷ lệ đã xác nhận cho từng MSSV trong `contribution_percent` (để `null` nếu đang chờ xác nhận). Sau đó chạy `./scripts/build_report_latex.sh --refresh-sources` để đồng bộ bảng kê và tỷ lệ trên toàn báo cáo.
 
 Các lưu đồ được chỉnh trực tiếp trong `diagrams/*.tex`, dùng chung hình học và kiểu chữ trong `diagrams/styles.tex`. Script cập nhật SQL giữ nguyên các tệp sơ đồ để tránh làm mất phần dàn trang đã kiểm tra.

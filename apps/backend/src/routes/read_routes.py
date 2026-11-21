@@ -13,7 +13,7 @@ from src.repositories import (
     wallet_repo,
     workstation_repo,
 )
-from src.services import report_service, session_service, wallet_service, prepaid
+from src.services import area_service, report_service, session_service, wallet_service, prepaid
 from src import clock
 from src.validation import date_pair, identifier
 
@@ -55,6 +55,7 @@ def validate_query():
         'get_orders': ({'TrangThaiPhucVu','TrangThaiThanhToan','FromDate','ToDate'}, {'MaDonHang','ThoiDiemDat'}),
         'get_inventory_documents': ({'LoaiPhieu','TrangThaiPhieu'}, {'MaPhieuKho','ThoiDiemLap'}),
         'get_revenue_report': ({'FromDate','ToDate'}, set()),
+        'get_daily_revenue_report': ({'FromDate','ToDate'}, set()),
         'get_stock_report': ({'Threshold'}, set()),
         'get_reconciliation_report': ({'FromDate','ToDate'}, set()),
         'get_shifts_report': ({'FromDate','ToDate','MaNhanVien'}, set()),
@@ -77,6 +78,12 @@ def validate_query():
 def list_response(items):
     page,size=parse_pagination()
     return make_success_response(items[(page-1)*size:page*size],page=page,page_size=size,total=len(items),request_id=g.request_id)
+
+
+@read_bp.route('/areas', methods=['GET'])
+@roles_required('QuanLy')
+def get_areas():
+    return make_success_response(area_service.list_areas(get_current_user()), request_id=g.request_id)
 
 
 # 1. GET /workstations
@@ -330,6 +337,13 @@ def get_inventory_document_detail(ma_phieu_kho):
 
 
 # 11. GET /reports/revenue (Q05)
+@read_bp.route('/reports/revenue-daily', methods=['GET'])
+@roles_required('QuanLy')
+def get_daily_revenue_report():
+    result = report_service.get_daily_revenue(request.args.get('FromDate'), request.args.get('ToDate'), get_current_user())
+    return make_success_response(result, request_id=g.request_id)
+
+
 @read_bp.route("/reports/revenue", methods=["GET"])
 @roles_required("QuanLy")
 def get_revenue_report():

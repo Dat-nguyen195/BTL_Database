@@ -1,49 +1,22 @@
-# Cài mới và tổng duyệt BTL2 P1–2
+# Runbook tổng duyệt BTL2 P1–2–3
 
-Từ thư mục giải nén `BTL2_L09_Nhom09`:
+Quy trình mặc định của buổi bảo vệ dùng MySQL trực tiếp trong VS Code. Người chuẩn bị thực hiện theo [hướng dẫn SQLTools từng bước](Huong_dan_demo_MySQL_SQLTools.md). Dùng một schema luyện tập cho SQLTools và web, riêng với database đang sử dụng.
 
-```bash
-python3 -m venv apps/backend/.venv
-apps/backend/.venv/bin/pip install -r apps/backend/requirements.lock
-apps/backend/.venv/bin/python scripts/start_backend_demo.py
-```
+## Trước buổi bảo vệ
 
-Docker cần đang chạy. Script tạo `.env` riêng với mật khẩu ngẫu nhiên và database `quan_net_btl2`; database mới có cả seed P1–2. Mở http://127.0.0.1:5000, đăng nhập `admin` / `MatKhau123!` (tài khoản demo giả). Những lần sau giữ nguyên database; không reset dữ liệu. Muốn dựng lại toàn bộ minh chứng, dùng database mới riêng.
+1. Mở terminal trong thư mục chứa `scripts/`. Kiểm tra phiên bản MySQL. Cài schema mới bằng `scripts/run.sql`, kiểm tra 23 bảng rồi dùng `database/00_bootstrap/01_vscode_accounts.sql` để cấp quyền riêng cho web và lab.
+2. Nếu đã có database BTL2 từ trước, thử bản sao bằng `database/migrations/01_p3_upgrade.sql` trong mysql CLI. Xác nhận cột và procedure mới, dữ liệu cũ, rồi kiểm tra lại sau lượt chạy thứ hai. Dùng schema cài mới nếu cần bộ seed P1–2 sạch.
+3. Kiểm tra kết nối SQLTools bằng `database/demo/01_metadata.sql`. Chạy web một lần từ **Run and Debug → BTL2: Chạy web (schema đã cài)**, dùng `.env` theo schema vừa cài. URL mặc định http://127.0.0.1:5000. Tài khoản web seed `admin` / `MatKhau123!`.
+4. Chạy bộ test theo [tests/README.md](../../tests/README.md), dùng MySQL thử riêng có quyền tạo database/user tạm. Kiểm tra Python đã cài `requirements-dev.lock`, mysql client và Chrome/Chromium. Xem [nghiệm thu](nghiem_thu_local.md) và [minh chứng](../../evidence/README.md).
 
-Với MySQL đã có, tạo `.env` riêng theo `.env.example`. Nạp biến môi trường trước khi chạy bộ cài bằng tài khoản quản trị được cấp quyền tạo database/user; không ghi giá trị mật khẩu vào tài liệu:
+## Khi trình bày
 
-```bash
-set -a
-. ./.env
-set +a
-apps/backend/.venv/bin/python scripts/bootstrap_backend.py --database quan_net_btl2_moi --create-app-user --p12
-```
+- Phần 1–2: mở `database/demo/` và `database/05_queries/`. Trình bày theo thứ tự trong bảng mục 4 của hướng dẫn. SQLTools cho SELECT/CALL và DML chọn riêng, terminal cho hai khối giao dịch và DDL có DELIMITER.
+- A: quản lý khu vực, thêm/sửa/xóa và chọn thử KV01 có phụ thuộc.
+- B: mở màn hình chi tiết khác A. Thực hiện ba thao tác dòng đơn và đọc lại cả đầu đơn lẫn chi tiết sau từng thao tác.
+- C: chọn 20–22/10/2026 và so cả năm cột với CALL trong `database/demo/09_web_doi_chieu.sql`.
+- Nếu minh họa thêm, chọn luồng phiên/biên lai, ví/tiếp nhận/thanh toán hoặc ghi sổ phiếu kho. Kịch bản tự động tương ứng trong `tests/e2e/`.
 
-Dùng đúng DB_HOST/DB_PORT/DB_OWNER_USER/DB_OWNER_PASSWORD tại máy chạy. Nếu dùng database `quan_net_btl2_moi`, cập nhật DB_NAME trong cấu hình runtime. Với bản cũ chưa có dữ liệu P1–2, script `seed_demo_p12.py` chỉ nạp khi không trùng mã, không ghi đè bộ dữ liệu một phần.
+## Lối khởi động nhanh có sẵn
 
-## Demo SQL
-
-1. Chạy `database/05_queries/01_operations.sql` rồi `02_reports.sql`. Q04: TK03 có 1 ca/5 giờ; Q05: TK09 có 250.000đ trên seed sạch.
-2. Chạy ba thủ tục KHU_VUC: thêm KV99 → sửa → thử xóa KV01 bị chặn FK → xóa KV99 thành công.
-3. Trigger: thử sửa/xóa biên lai BL_P12_01 bị chặn; trên đơn nháp mới, thêm/sửa/xóa chi tiết làm tổng thay đổi tương ứng. Trên đơn đã chốt, các thao tác bị từ chối.
-4. Gọi hai thủ tục báo cáo và hai hàm với ca đúng/sai như các tệp `.sql` trong `evidence/dbms/`. Mỗi ảnh có tệp JSON kết quả tương ứng.
-
-## Demo giao diện
-
-- Phiên chơi: chọn máy → mở phiên → kết thúc → đối chiếu biên lai và máy AVAILABLE.
-- Ví/dịch vụ: nạp ví → gửi lại cùng mã không cộng lần hai → tạo/tiếp nhận/thanh toán đơn → đối chiếu ví và tồn.
-- Kho/báo cáo: phiếu nháp chưa đổi tồn → ghi sổ → gửi lại không đổi tồn lần hai → chọn khoảng ngày chứa dữ liệu vừa tạo khi xem doanh thu.
-
-## Kiểm thử
-
-```bash
-apps/backend/.venv/bin/pip install -r apps/backend/requirements-dev.lock
-set -a
-. ./.env
-set +a
-export TD_TEST_DB_HOST="$DB_HOST" TD_TEST_DB_PORT="$DB_PORT"
-export TD_TEST_DB_PASSWORD="$MYSQL_ROOT_PASSWORD"
-apps/backend/.venv/bin/python -m pytest tests -q
-```
-
-Chrome/Chromium cần có sẵn cho ca trình duyệt. Các test tạo database/user ngẫu nhiên và dọn tài nguyên riêng, không reset database demo. Kiểm tra kết quả không SKIP trước tổng duyệt. Cả nhóm cần biết giải thích SQL, ca từ chối và tác động trước/sau. Tên bài và hạn nộp thực tế theo LMS của lớp.
+Với máy cần thử ứng dụng theo quy trình cũ, `scripts/start_backend_demo.py` tự chuẩn bị Docker, `.env` và seed trên database mới. Hướng này vẫn dùng được cho demo web. Với bài trình bày Phần 1–2, dùng quy trình SQL phía trên để thấy rõ các bước cài và thực thi.

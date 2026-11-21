@@ -1,0 +1,42 @@
+% !TeX root = ../main.tex
+\newcommand{\teamassignmentrows}{%
+\multicolumn{7}{@{}l@{}}{\textbf{Phần 1. Tạo bảng, dữ liệu mẫu và truy vấn}}\\*
+1.1.a & Tạo bảng dữ liệu phần 1: 12 bảng danh tính và máy trạm & x &  &  &  & \\
+1.1.a & Tạo bảng dữ liệu phần 2: 11 bảng dịch vụ, kho, ca trực và ví &  &  & x &  & \\
+1.1.b & Tạo các ràng buộc khóa chính, duy nhất và miền giá trị (CHECK) & x &  &  &  & \\
+1.1.b & Tạo các ràng buộc khóa ngoại bảo toàn toàn vẹn tham chiếu &  &  & x &  & \\
+1.1.Demo & Demo kiểm tra tạo bảng, ràng buộc và kiểm đếm 23 bảng thành công & x &  &  &  & \\
+1.1.c & Tạo chỉ mục phần 1: ix\_dich\_vu\_filter tăng tốc lọc thực đơn &  &  &  &  & x\\
+1.1.c & Tạo chỉ mục phần 2 cho các bảng vận hành &  & x &  &  & \\
+1.1.c Demo & Đo lường hiệu năng chỉ mục trước và sau bằng EXPLAIN ANALYZE &  &  &  &  & x\\
+1.2.a & Câu truy vấn 1 (Q-P12-01) - Bảng liên quan: MAY\_TRAM, KHU\_VUC & x &  &  &  & \\
+1.2.b & Câu truy vấn 2 (Q-P12-02) - Bảng liên quan: DICH\_VU, NHOM\_DICH\_VU &  & x &  &  & \\
+1.2.c & Câu truy vấn 3 (Q-P12-03) - Bảng liên quan: DON\_GOI\_DICH\_VU &  & x &  &  & \\
+1.2.d & Câu truy vấn 4 (Q-P12-04) - Bảng liên quan: CA\_TRUC, PHAN\_CONG\_TRUC &  &  &  &  & x\\
+1.2.e & Câu truy vấn 5 (Q-P12-05) - Bảng liên quan: NGUOI\_CHOI, GIAO\_DICH\_VI &  &  & x &  & \\
+\midrule\multicolumn{7}{@{}l@{}}{\textbf{Phần 2. Thủ tục, hàm và trigger}}\\*
+2.1.a & Thủ tục INSERT (sp\_khu\_vuc\_insert) - Bảng: KHU\_VUC & x &  &  &  & \\
+2.1.b & Thủ tục UPDATE (sp\_khu\_vuc\_update) - Bảng: KHU\_VUC & x &  &  &  & \\
+2.1.c & Thủ tục DELETE (sp\_khu\_vuc\_delete) - Bảng: KHU\_VUC & x &  &  &  & \\
+2.1.Demo & Demo kiểm tra ba thủ tục CRUD khu vực với các ca đúng và lỗi & x &  &  &  & \\
+2.2.a & Trigger 1 (T-P12-01) - Bảng: BIEN\_LAI\_TIEN\_MAY &  &  & x &  & \\
+2.2.a Demo & Demo kiểm tra Trigger 1 chặn sửa/xóa biên lai đã thanh toán &  &  & x &  & \\
+2.2.b & Trigger 2 (T-P12-02) - Bảng: CHI\_TIET\_GOI\_DICH\_VU, DON\_GOI\_DICH\_VU &  &  &  & x & \\
+2.2.b Demo & Demo kiểm tra Trigger 2 duy trì tổng tiền đầu đơn từ chi tiết &  &  &  & x & \\
+2.3.a & Thủ tục 1 (sp\_bao\_cao\_doanh\_thu\_ngay) - Bảng: BIEN\_LAI\_TIEN\_MAY, DON\_GOI\_DICH\_VU &  & x &  &  & \\
+2.3.a Demo & Demo kiểm tra Thủ tục 1 tổng hợp doanh thu theo ngày &  & x &  &  & \\
+2.3.b & Thủ tục 2 (sp\_bao\_cao\_ton\_dich\_vu) - Bảng: DICH\_VU, NHOM\_DICH\_VU &  &  &  &  & x\\
+2.3.b Demo & Demo kiểm tra Thủ tục 2 phân loại tồn kho bằng CURSOR và IF &  &  &  &  & x\\
+2.4.a & Hàm 1 (fn\_tong\_chi\_vi\_rong) - Bảng: GIAO\_DICH\_VI, NGUOI\_CHOI &  &  & x &  & \\
+2.4.a Demo & Demo kiểm tra Hàm 1 tính tổng chi ví ròng &  &  & x &  & \\
+2.4.b & Hàm 2 (fn\_tong\_tien\_don) - Bảng: CHI\_TIET\_GOI\_DICH\_VU &  &  &  & x & \\
+2.4.b Demo & Demo kiểm tra Hàm 2 tính tổng tiền đơn hàng &  &  &  & x & \\
+\midrule\multicolumn{7}{@{}l@{}}{\textbf{Phần 3. Hiện thực ứng dụng}}\\*
+YC 1 & Màn hình A: thủ tục quản lý khu vực &  &  &  &  & \\*
+YC 2 & Màn hình B: trigger chi tiết đơn &  &  &  &  & \\*
+YC 3 & Màn hình C: thủ tục doanh thu theo ngày &  &  &  &  & \\
+\midrule\multicolumn{7}{@{}l@{}}{\textbf{Phần thêm}}\\*
+Thêm 1 & Kiến trúc tích hợp Backend Flask và bộ kiểm thử tự động &  &  &  & x & \\*
+Thêm 2 & Thiết kế sơ đồ giải thuật lưu đồ TikZ cho toàn bộ Routine & x &  &  &  & \\*
+Thêm 3 & Kịch bản dữ liệu và benchmark đo lường chỉ mục &  & x &  &  & \\
+}

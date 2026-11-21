@@ -1,0 +1,51 @@
+01b_check_sai / 1
+UPDATE MAY_TRAM SET TrangThaiMay='INVALID' WHERE MaMay='M01';
+Check constraint 'ck_may_tram_0' is violated.
+
+01b_check_sai / 2
+UPDATE MAY_TRAM SET MaNhomMay='ZZ_NO' WHERE MaMay='M01';
+Cannot add or update a child row: a foreign key constraint fails (`quan_net_btl2_vscode`.`MAY_TRAM`, CONSTRAINT `fk_may_tram_0` FOREIGN KEY (`MaNhomMay`) REFERENCES `NHOM_MAY` (`MaNhomMay`) ON DELETE RESTRICT)
+
+04b_khu_vuc_sai / 1
+CALL sp_khu_vuc_insert('KVSQL09','Trùng mã','Tầng 1');
+IDEMPOTENCY_CONFLICT: MaKhuVuc da ton tai
+
+04b_khu_vuc_sai / 2
+CALL sp_khu_vuc_update('KV_NONE','Không có',NULL);
+NOT_FOUND: Khu vuc khong ton tai
+
+04b_khu_vuc_sai / 3
+CALL sp_khu_vuc_delete('KV01');
+DEPENDENCY_CONFLICT: Con may tram thuoc khu vuc nay
+
+05b_trigger_t1_sai / 1
+UPDATE BIEN_LAI_TIEN_MAY SET TienNhan=16000,TienHoan=1000 WHERE MaBienLai='BL_P12_01';
+IMMUTABLE_DOCUMENT
+
+05b_trigger_t1_sai / 2
+DELETE FROM BIEN_LAI_TIEN_MAY WHERE MaBienLai='BL_P12_01';
+IMMUTABLE_DOCUMENT
+
+06b_trigger_t2_sai / 1
+INSERT INTO CHI_TIET_GOI_DICH_VU(MaDonHang,MaDichVu,SoLuong,DonGiaBan) VALUES('DH_P12_01','DV04',1,18000);
+IMMUTABLE_DOCUMENT
+
+06b_trigger_t2_sai / 2
+UPDATE CHI_TIET_GOI_DICH_VU SET SoLuong=2 WHERE MaDonHang='DH_P12_01' AND MaDichVu='DV01';
+IMMUTABLE_DOCUMENT
+
+06b_trigger_t2_sai / 3
+DELETE FROM CHI_TIET_GOI_DICH_VU WHERE MaDonHang='DH_P12_01' AND MaDichVu='DV01';
+IMMUTABLE_DOCUMENT
+
+07b_bao_cao_sai / 1
+CALL sp_bao_cao_doanh_thu_ngay('2026-10-22','2026-10-20');
+INVALID_INPUT: Ngay bat dau phai nho hon hoac bang ngay ket thuc
+
+07b_bao_cao_sai / 2
+CALL sp_bao_cao_doanh_thu_ngay('2026-10-01','2026-11-01');
+INVALID_INPUT: Khoang thoi gian bao cao khong vuot qua 31 ngay
+
+07b_bao_cao_sai / 3
+CALL sp_bao_cao_ton_dich_vu('NDV02',-1);
+INVALID_INPUT: Nguong ton phai la so khong am

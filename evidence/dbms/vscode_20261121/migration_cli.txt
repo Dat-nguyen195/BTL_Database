@@ -1,0 +1,14 @@
+Baseline: git show HEAD:scripts/run.sql, installed into btl2_sqltools_legacy
+Schema contents before migration: {"BANG_GIA": 3, "BIEN_LAI_TIEN_MAY": 1, "CA_TRUC": 3, "CHI_TIET_GOI_DICH_VU": 4, "CHI_TIET_PHIEU_KHO": 0, "DIA_CHI_NV": 1, "DICH_VU": 6, "DON_GOI_DICH_VU": 2, "DON_VI_TINH": 2, "GIAO_DICH_VI": 3, "KHU_VUC": 2, "MAY_IN": 1, "MAY_TRAM": 6, "NGUOI_CHOI": 7, "NHAN_VIEN": 4, "NHOM_DICH_VU": 2, "NHOM_MAY": 1, "NHOM_NGUOI_DUNG": 3, "PHAN_CONG_TRUC": 5, "PHIEN_SU_DUNG": 1, "PHIEU_KHO": 0, "SO_DIEN_THOAI": 1, "TAI_KHOAN": 10}
+Migration #1: all original values and rows unchanged across 23 tables.
+Migration #2: all original values and rows unchanged across 23 tables.
+NewColumnWithOldValues
+2
+BaoCaoDoanhThuNgay
+[{"Ngay": "2026-10-20", "ThuDichVu": 52000, "HoanDichVu": 0, "ThuTienMay": 15000, "DoanhThuRong": 67000}, {"Ngay": "2026-10-21", "ThuDichVu": 50000, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 50000}, {"Ngay": "2026-10-22", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}]
+
+
+Separate legacy schema with a draft before migration and runtime granted before both upgrades.
+After SQL migration x2: Flask A insert/update/delete success, B insert/update/delete totals 39000/27000/15000,
+legacy request captured as {DV01:1}, same payload replayed, changed payload HTTP 409, C: 31 days / HTTP 422 for 32 days.
+Forced seed error on fresh separate schema: CLI returned nonzero with MySQL 1146, 23 DDL tables remained, 0 seed accounts persisted.

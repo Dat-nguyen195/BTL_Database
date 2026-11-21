@@ -45,7 +45,7 @@ apps/backend/.venv/bin/pip install -r apps/backend/requirements-dev.lock
 TD_TEST_DB_PORT=13307 apps/backend/.venv/bin/python -m pytest tests/api tests/integration tests/e2e -q
 ```
 
-Có thể đặt TD_TEST_DB_HOST, TD_TEST_DB_OWNER, TD_TEST_DB_PASSWORD. Mỗi test tích hợp tạo DB `quan_net_test_<random>` và user riêng, dọn đúng tài nguyên đó sau test; không reset DB ứng dụng. Không có TD_TEST_DB_PORT thì các test cần MySQL được ghi SKIP. Test trình duyệt dùng Playwright 1.56.0 và Chrome/Chromium cài sẵn. Fault injection dùng cho kiểm tra retry/commit mất kết nối; các ca khóa/rollback/tiền/tồn còn lại chạy MySQL thật. Bằng chứng: `evidence/final_verification/summary.json`.
+Có thể đặt TD_TEST_DB_HOST, TD_TEST_DB_OWNER, TD_TEST_DB_PASSWORD. Mỗi test tích hợp tạo DB `quan_net_test_<random>` và user riêng, dọn đúng tài nguyên đó sau test; không reset DB ứng dụng. Không có TD_TEST_DB_PORT thì các test cần MySQL được ghi SKIP. Test trình duyệt dùng Playwright 1.56.0 và Chrome/Chromium cài sẵn. Fault injection dùng cho kiểm tra retry/commit mất kết nối; các ca khóa/rollback/tiền/tồn còn lại chạy MySQL thật. Bằng chứng: `evidence/final_verification/all_20261120.xml`.
 
 ## Giới hạn
 

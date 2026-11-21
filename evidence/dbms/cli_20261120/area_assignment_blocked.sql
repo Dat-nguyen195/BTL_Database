@@ -1,0 +1,1 @@
+CALL sp_khu_vuc_insert('KV98','Khu thử phân công','Tầng 4'); INSERT INTO PHAN_CONG_TRUC(MaNhanVien,MaCa,MaKhuVuc) VALUES('TK03','CA01','KV98'); SELECT MaNhanVien,MaCa,MaKhuVuc FROM PHAN_CONG_TRUC WHERE MaKhuVuc='KV98'; CALL sp_khu_vuc_delete('KV98'); SELECT MaKhuVuc,TenKhuVuc FROM KHU_VUC WHERE MaKhuVuc='KV98';

@@ -1,0 +1,402 @@
+MySQL CLI in batch mode. Commands from database/demo and database/05_queries.
+--- 01_metadata ---
+MySQL	SchemaName	MySQLAccount
+8.4.13	quan_net_btl2_vscode	quan_net_vscode_lab@%
+TABLE_TYPE	TableCount
+BASE TABLE	23
+CONSTRAINT_TYPE	ConstraintCount
+PRIMARY KEY	23
+FOREIGN KEY	33
+CHECK	36
+UNIQUE	19
+Tables_in_quan_net_btl2_vscode
+BANG_GIA
+BIEN_LAI_TIEN_MAY
+CA_TRUC
+CHI_TIET_GOI_DICH_VU
+CHI_TIET_PHIEU_KHO
+DIA_CHI_NV
+DICH_VU
+DON_GOI_DICH_VU
+DON_VI_TINH
+GIAO_DICH_VI
+KHU_VUC
+MAY_IN
+MAY_TRAM
+NGUOI_CHOI
+NHAN_VIEN
+NHOM_DICH_VU
+NHOM_MAY
+NHOM_NGUOI_DUNG
+PHAN_CONG_TRUC
+PHIEN_SU_DUNG
+PHIEU_KHO
+SO_DIEN_THOAI
+TAI_KHOAN
+Table	Create Table
+MAY_TRAM	CREATE TABLE `MAY_TRAM` (
+  `MaMay` varchar(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `TenMay` varchar(50) COLLATE utf8mb4_0900_as_cs NOT NULL,
+  `TrangThaiMay` varchar(20) COLLATE utf8mb4_0900_as_cs NOT NULL,
+  `ViTriHang` int DEFAULT NULL,
+  `ViTriCot` int DEFAULT NULL,
+  `MaNhomMay` varchar(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `MaKhuVuc` varchar(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  PRIMARY KEY (`MaMay`),
+  UNIQUE KEY `uq_may_tram_0` (`TenMay`),
+  KEY `fk_may_tram_0` (`MaNhomMay`),
+  KEY `fk_may_tram_1` (`MaKhuVuc`),
+  CONSTRAINT `fk_may_tram_0` FOREIGN KEY (`MaNhomMay`) REFERENCES `NHOM_MAY` (`MaNhomMay`) ON DELETE RESTRICT,
+  CONSTRAINT `fk_may_tram_1` FOREIGN KEY (`MaKhuVuc`) REFERENCES `KHU_VUC` (`MaKhuVuc`) ON DELETE RESTRICT,
+  CONSTRAINT `ck_may_tram_0` CHECK ((`TrangThaiMay` in (_utf8mb4'AVAILABLE',_utf8mb4'ONLINE',_utf8mb4'MAINTENANCE',_utf8mb4'OFFLINE')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs
+Db	Name	Type	Language	Definer	Modified	Created	Security_type	Comment	character_set_client	collation_connection	Database Collation
+quan_net_btl2_vscode	sp_bao_cao_doanh_thu_ngay	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_bao_cao_ton_dich_vu	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_ghi_so_phieu_kho	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_ket_thuc_phien	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_khoa_dong	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_khoa_phien	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_khu_vuc_delete	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_khu_vuc_insert	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_khu_vuc_update	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_mo_phien	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_nap_vi	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_sua_chi_tiet_don	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_thanh_toan_don	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	sp_tiep_nhan_don	PROCEDURE	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+Db	Name	Type	Language	Definer	Modified	Created	Security_type	Comment	character_set_client	collation_connection	Database Collation
+quan_net_btl2_vscode	fn_co_quyen	FUNCTION	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	fn_han_phien	FUNCTION	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	fn_so_du_kha_dung	FUNCTION	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	fn_tien_gio	FUNCTION	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	fn_tong_chi_vi_rong	FUNCTION	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+quan_net_btl2_vscode	fn_tong_tien_don	FUNCTION	SQL	root@%	2026-11-21 13:20:04	2026-11-21 13:20:04	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_as_cs
+
+--- 02_chi_muc ---
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+DICH_VU	1	ix_dich_vu_filter	1	MaNhomDV	A	2	NULL	NULL		BTREE			YES	NULL
+DICH_VU	1	ix_dich_vu_filter	2	TrangThaiKinhDoanh	A	3	NULL	NULL		BTREE			YES	NULL
+DICH_VU	1	ix_dich_vu_filter	3	GiaBanHienHanh	A	6	NULL	NULL		BTREE			YES	NULL
+DICH_VU	1	ix_dich_vu_filter	4	MaDichVu	A	6	NULL	NULL		BTREE			YES	NULL
+EXPLAIN
+-> Sort: DICH_VU.GiaBanHienHanh, DICH_VU.MaDichVu  (cost=0.85 rows=6) (actual time=0.245..0.245 rows=3 loops=1)
+    -> Filter: ((DICH_VU.TrangThaiKinhDoanh = 'DangKinhDoanh') and (DICH_VU.MaNhomDV = 'NDV02') and (DICH_VU.GiaBanHienHanh between 10000 and 30000))  (cost=0.85 rows=6) (actual time=0.0419..0.0482 rows=3 loops=1)
+        -> Table scan on DICH_VU  (cost=0.85 rows=6) (actual time=0.0302..0.0354 rows=6 loops=1)
+
+EXPLAIN
+-> Filter: ((DICH_VU.TrangThaiKinhDoanh = 'DangKinhDoanh') and (DICH_VU.MaNhomDV = 'NDV02') and (DICH_VU.GiaBanHienHanh between 10000 and 30000))  (cost=0.867 rows=3) (actual time=0.0231..0.0281 rows=3 loops=1)
+    -> Covering index range scan on DICH_VU using ix_dich_vu_filter over (MaNhomDV = 'NDV02' AND TrangThaiKinhDoanh = 'DangKinhDoanh' AND 10000 <= GiaBanHienHanh <= 30000)  (cost=0.867 rows=3) (actual time=0.0181..0.0218 rows=3 loops=1)
+
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+DON_GOI_DICH_VU	1	ix_don_thoi_diem	1	ThoiDiemDat	A	2	NULL	NULL		BTREE			YES	NULL
+EXPLAIN
+-> Sort: DON_GOI_DICH_VU.ThoiDiemDat  (cost=0.45 rows=2) (actual time=0.0438..0.0439 rows=1 loops=1)
+    -> Filter: ((DON_GOI_DICH_VU.ThoiDiemDat >= TIMESTAMP'2026-10-20 00:00:00') and (DON_GOI_DICH_VU.ThoiDiemDat < TIMESTAMP'2026-10-21 00:00:00'))  (cost=0.45 rows=2) (actual time=0.0267..0.0312 rows=1 loops=1)
+        -> Table scan on DON_GOI_DICH_VU  (cost=0.45 rows=2) (actual time=0.0238..0.0271 rows=2 loops=1)
+
+EXPLAIN
+-> Index range scan on DON_GOI_DICH_VU using ix_don_thoi_diem over ('2026-10-20 00:00:00' <= ThoiDiemDat < '2026-10-21 00:00:00'), with index condition: ((DON_GOI_DICH_VU.ThoiDiemDat >= TIMESTAMP'2026-10-20 00:00:00') and (DON_GOI_DICH_VU.ThoiDiemDat < TIMESTAMP'2026-10-21 00:00:00'))  (cost=0.71 rows=1) (actual time=0.0205..0.0234 rows=1 loops=1)
+
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+BIEN_LAI_TIEN_MAY	1	ix_bien_lai_thanh_toan	1	ThoiDiemThanhToan	A	1	NULL	NULL	YES	BTREE			YES	NULL
+EXPLAIN
+-> Sort: BIEN_LAI_TIEN_MAY.ThoiDiemThanhToan  (cost=0.35 rows=1) (actual time=0.187..0.187 rows=1 loops=1)
+    -> Filter: ((BIEN_LAI_TIEN_MAY.ThoiDiemThanhToan >= TIMESTAMP'2026-10-20 00:00:00') and (BIEN_LAI_TIEN_MAY.ThoiDiemThanhToan < TIMESTAMP'2026-10-21 00:00:00'))  (cost=0.35 rows=1) (actual time=0.0986..0.116 rows=1 loops=1)
+        -> Table scan on BIEN_LAI_TIEN_MAY  (cost=0.35 rows=1) (actual time=0.0825..0.1 rows=1 loops=1)
+
+EXPLAIN
+-> Index range scan on BIEN_LAI_TIEN_MAY using ix_bien_lai_thanh_toan over ('2026-10-20 00:00:00' <= ThoiDiemThanhToan < '2026-10-21 00:00:00'), with index condition: ((BIEN_LAI_TIEN_MAY.ThoiDiemThanhToan >= TIMESTAMP'2026-10-20 00:00:00') and (BIEN_LAI_TIEN_MAY.ThoiDiemThanhToan < TIMESTAMP'2026-10-21 00:00:00'))  (cost=0.71 rows=1) (actual time=0.0377..0.0423 rows=1 loops=1)
+
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+GIAO_DICH_VI	1	ix_vi_nguoi_thoi_diem	1	MaNguoiChoi	A	2	NULL	NULL		BTREE			YES	NULL
+GIAO_DICH_VI	1	ix_vi_nguoi_thoi_diem	2	ThoiDiemGD	A	3	NULL	NULL		BTREE			YES	NULL
+EXPLAIN
+-> Sort: GIAO_DICH_VI.ThoiDiemGD  (cost=0.55 rows=3) (actual time=0.0716..0.0718 rows=2 loops=1)
+    -> Filter: ((GIAO_DICH_VI.MaNguoiChoi = 'TK02') and (GIAO_DICH_VI.ThoiDiemGD >= TIMESTAMP'2026-10-01 00:00:00') and (GIAO_DICH_VI.ThoiDiemGD < TIMESTAMP'2026-11-01 00:00:00'))  (cost=0.55 rows=3) (actual time=0.0382..0.0462 rows=2 loops=1)
+        -> Table scan on GIAO_DICH_VI  (cost=0.55 rows=3) (actual time=0.0329..0.037 rows=3 loops=1)
+
+EXPLAIN
+-> Index range scan on GIAO_DICH_VI using ix_vi_nguoi_thoi_diem over (MaNguoiChoi = 'TK02' AND '2026-10-01 00:00:00' <= ThoiDiemGD < '2026-11-01 00:00:00'), with index condition: ((GIAO_DICH_VI.MaNguoiChoi = 'TK02') and (GIAO_DICH_VI.ThoiDiemGD >= TIMESTAMP'2026-10-01 00:00:00') and (GIAO_DICH_VI.ThoiDiemGD < TIMESTAMP'2026-11-01 00:00:00'))  (cost=1.16 rows=2) (actual time=0.0451..0.048 rows=2 loops=1)
+
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+CA_TRUC	1	ix_ca_khoang	1	ThoiDiemBatDau	A	3	NULL	NULL		BTREE			YES	NULL
+CA_TRUC	1	ix_ca_khoang	2	ThoiDiemKetThuc	A	3	NULL	NULL		BTREE			YES	NULL
+EXPLAIN
+-> Sort: CA_TRUC.ThoiDiemBatDau  (cost=0.55 rows=3) (actual time=0.0744..0.0747 rows=3 loops=1)
+    -> Filter: ((CA_TRUC.ThoiDiemBatDau < TIMESTAMP'2026-10-27 00:00:00') and (CA_TRUC.ThoiDiemKetThuc > TIMESTAMP'2026-10-26 00:00:00'))  (cost=0.55 rows=3) (actual time=0.0478..0.0518 rows=3 loops=1)
+        -> Table scan on CA_TRUC  (cost=0.55 rows=3) (actual time=0.0419..0.0454 rows=3 loops=1)
+
+EXPLAIN
+-> Filter: ((CA_TRUC.ThoiDiemBatDau < TIMESTAMP'2026-10-27 00:00:00') and (CA_TRUC.ThoiDiemKetThuc > TIMESTAMP'2026-10-26 00:00:00'))  (cost=0.55 rows=1) (actual time=0.622..0.634 rows=3 loops=1)
+    -> Covering index scan on CA_TRUC using ix_ca_khoang  (cost=0.55 rows=3) (actual time=0.0492..0.0611 rows=3 loops=1)
+
+
+--- 03_du_lieu_truy_van ---
+MaMay	MaKhuVuc	MaNhomMay	TrangThaiMay
+M01	KV01	VIP	AVAILABLE
+M02	KV01	VIP	AVAILABLE
+M03	KV01	VIP	MAINTENANCE
+M04	KV01	VIP	AVAILABLE
+M05	KV02	VIP	ONLINE
+M06	KV02	VIP	OFFLINE
+MaKhuVuc	TenKhuVuc
+KV01	Khu thường
+KV02	Khu khác
+MaDichVu	MaNhomDV	GiaBanHienHanh	TrangThaiKinhDoanh
+DV01	NDV01	15000	DangKinhDoanh
+DV02	NDV02	12000	DangKinhDoanh
+DV03	NDV01	25000	DangKinhDoanh
+DV04	NDV02	18000	DangKinhDoanh
+DV05	NDV02	15000	DangKinhDoanh
+DV06	NDV02	10000	NgungKinhDoanh
+MaNhomDV	TenNhomDV
+NDV01	Đồ ăn
+NDV02	Đồ uống
+MaDonHang	ThoiDiemDat	KenhDat	TongTien	TrangThaiThanhToan
+DH_P12_01	2026-10-20 11:00:00	TaiQuay	52000	DaThanhToan
+DH_P12_02	2026-10-21 15:00:00	TaiQuay	50000	DaThanhToan
+MaCa	ThoiDiemBatDau	ThoiDiemKetThuc
+CA01	2026-10-26 07:00:00	2026-10-26 12:00:00
+CA02	2026-10-26 12:00:00	2026-10-26 17:00:00
+CA03	2026-10-26 17:00:00	2026-10-26 22:00:00
+MaNhanVien	MaCa	MaKhuVuc
+TK01	CA02	KV01
+TK03	CA01	KV01
+TK03	CA01	KV02
+TK07	CA02	KV01
+TK07	CA03	KV01
+MaTaiKhoan	SoDuVi
+TK02	100000
+TK04	100000
+TK05	100000
+TK06	100000
+TK08	100000
+TK09	250000
+TK10	50000
+MaGiaoDich	MaNguoiChoi	TrangThaiGD
+GD_P12_01	TK02	ThanhCong
+GD_P12_02	TK02	ThanhCong
+GD_P12_03	TK09	ThanhCong
+
+--- 04_khu_vuc ---
+MaKhuVuc	ThaoTac	SoDongTacDong
+KVSQL09	INSERT	1
+MaKhuVuc	TenKhuVuc	MoTaViTri
+KVSQL09	Khu thử SQLTools	Tầng 2
+MaKhuVuc	ThaoTac	SoDongTacDong
+KVSQL09	UPDATE	1
+MaKhuVuc	TenKhuVuc	MoTaViTri
+KVSQL09	Khu thử đã sửa	Tầng 3
+MaKhuVuc	ThaoTac	SoDongTacDong
+KVSQL09	DELETE	1
+ConLai
+0
+
+--- 05_trigger_t1 ---
+BeforeInsert
+0
+MaBienLai	TrangThaiBienLai	TienNhan	TienHoan
+BL_SQL_T1	ChuaThanhToan	0	0
+MaBienLai	TrangThaiBienLai	TienNhan	TienHoan
+BL_SQL_T1	ChuaThanhToan	1	1
+AfterDelete
+0
+AfterRollback
+0
+
+--- 06_trigger_t2 ---
+MaDonHang	TongTien	TrangThaiPhucVu	TrangThaiThanhToan
+DH_SQL_T2	0	MoiDat	ChuaThanhToan
+MaDonHang	TongTien	TrangThaiPhucVu	TrangThaiThanhToan
+DH_SQL_T2	30000	MoiDat	ChuaThanhToan
+MaDonHang	MaDichVu	SoLuong	DonGiaBan	ThanhTien
+DH_SQL_T2	DV01	2	15000	30000
+MaDonHang	TongTien	TrangThaiPhucVu	TrangThaiThanhToan
+DH_SQL_T2	45000	MoiDat	ChuaThanhToan
+MaDonHang	MaDichVu	SoLuong	DonGiaBan	ThanhTien
+DH_SQL_T2	DV01	3	15000	45000
+MaDonHang	TongTien	TrangThaiPhucVu	TrangThaiThanhToan
+DH_SQL_T2	0	MoiDat	ChuaThanhToan
+
+--- 07_bao_cao ---
+MaBienLai	ThoiDiemThanhToan	TongTienGio
+BL_P12_01	2026-10-20 09:00:00	15000
+MaDonHang	ThoiDiemThanhToan	TongTien	SoTienDaHoan
+DH_P12_01	2026-10-20 11:00:00	52000	0
+DH_P12_02	2026-10-21 15:00:00	50000	0
+BaoCaoDoanhThuNgay
+[{"Ngay": "2026-10-20", "ThuDichVu": 52000, "HoanDichVu": 0, "ThuTienMay": 15000, "DoanhThuRong": 67000}, {"Ngay": "2026-10-21", "ThuDichVu": 50000, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 50000}, {"Ngay": "2026-10-22", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}]
+BaoCaoDoanhThuNgay
+[{"Ngay": "2026-10-01", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-02", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-03", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-04", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-05", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-06", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-07", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-08", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-09", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-10", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-11", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-12", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-13", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-14", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-15", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-16", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-17", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-18", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-19", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-20", "ThuDichVu": 52000, "HoanDichVu": 0, "ThuTienMay": 15000, "DoanhThuRong": 67000}, {"Ngay": "2026-10-21", "ThuDichVu": 50000, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 50000}, {"Ngay": "2026-10-22", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-23", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-24", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-25", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-26", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-27", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-28", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-29", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-30", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}, {"Ngay": "2026-10-31", "ThuDichVu": 0, "HoanDichVu": 0, "ThuTienMay": 0, "DoanhThuRong": 0}]
+MaDichVu	TenDichVu	SoLuongTon
+DV02	Nước ngọt	100
+DV04	Bò húc lon	8
+DV05	Cà phê sữa	0
+DV06	Trà chanh sả	45
+BaoCaoTonDichVu
+[{"MaDichVu": "DV02", "MaNhomDV": "NDV02", "DonViTinh": "Chai", "TenDichVu": "Nước ngọt", "TenNhomDV": "Đồ uống", "SoLuongTon": 100, "PhanLoaiTon": "DuHang", "GiaBanHienHanh": 12000, "TrangThaiKinhDoanh": "DangKinhDoanh"}, {"MaDichVu": "DV04", "MaNhomDV": "NDV02", "DonViTinh": "Chai", "TenDichVu": "Bò húc lon", "TenNhomDV": "Đồ uống", "SoLuongTon": 8, "PhanLoaiTon": "SapHet", "GiaBanHienHanh": 18000, "TrangThaiKinhDoanh": "DangKinhDoanh"}, {"MaDichVu": "DV05", "MaNhomDV": "NDV02", "DonViTinh": "Chai", "TenDichVu": "Cà phê sữa", "TenNhomDV": "Đồ uống", "SoLuongTon": 0, "PhanLoaiTon": "HetHang", "GiaBanHienHanh": 15000, "TrangThaiKinhDoanh": "DangKinhDoanh"}, {"MaDichVu": "DV06", "MaNhomDV": "NDV02", "DonViTinh": "Chai", "TenDichVu": "Trà chanh sả", "TenNhomDV": "Đồ uống", "SoLuongTon": 45, "PhanLoaiTon": "DuHang", "GiaBanHienHanh": 10000, "TrangThaiKinhDoanh": "NgungKinhDoanh"}]
+
+--- 08_ham ---
+MaGiaoDich	LoaiGiaoDich	SoTien	ThoiDiemGD
+GD_P12_01	NapTien	50000	2026-10-20 07:30:00
+GD_P12_02	TruTienMay	15000	2026-10-20 09:00:00
+TongChi	NguoiKhongTonTai
+15000	NULL
+MaDichVu	SoLuong	DonGiaBan	ThanhTien
+DV01	1	15000	15000
+DV02	1	12000	12000
+DV03	1	25000	25000
+TongTien	DonKhongTonTai
+52000	NULL
+
+--- 01_operations.sql ---
+MaMay	TenMay	TrangThaiMay	TenKhuVuc	TenNhomMay	DonGiaGioMacDinh	ViTriHang	ViTriCot
+M01	Máy 01	AVAILABLE	Khu thường	Máy VIP	15000	1	1
+M02	Máy 02	AVAILABLE	Khu thường	Máy VIP	15000	1	2
+M04	Máy 04	AVAILABLE	Khu thường	Máy VIP	15000	2	1
+MaDichVu	TenDichVu	TenNhomDV	TenDonVi	GiaBanHienHanh	SoLuongTon
+DV03	Cơm chiên trứng	Đồ ăn	Phần	25000	30
+DV01	Mì trứng	Đồ ăn	Phần	15000	50
+NgayDat	KenhDat	SoLuongDon	TongTienDonHang
+2026-10-21	TaiQuay	1	50000
+2026-10-20	TaiQuay	1	52000
+
+--- 02_reports.sql ---
+MaNhanVien	TenNhanVien	ChucVu	TongSoCaTruc	TongGioTruc
+TK07	Demo barista	PhaChe	2	10.00
+TK01	Demo admin	QuanLy	1	5.00
+TK03	Demo cashier1	ThuNgan	1	5.00
+MaHoiVien	TenHoiVien	SoCCCD	SoDuVi	NgayDangKy
+TK09	Demo player3	DEMO-TK09	250000	2026-10-01
+
+--- 01b_check_sai ---
+UPDATE MAY_TRAM SET TrangThaiMay='INVALID' WHERE MaMay='M01'
+ERROR 3819 (HY000) at line 1: Check constraint 'ck_may_tram_0' is violated.
+
+MaMay	TrangThaiMay	MaNhomMay
+M01	AVAILABLE	VIP
+
+MaMay	TrangThaiMay	MaNhomMay
+M01	AVAILABLE	VIP
+
+UPDATE MAY_TRAM SET MaNhomMay='ZZ_NO' WHERE MaMay='M01'
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`quan_net_btl2_vscode`.`MAY_TRAM`, CONSTRAINT `fk_may_tram_0` FOREIGN KEY (`MaNhomMay`) REFERENCES `NHOM_MAY` (`MaNhomMay`) ON DELETE RESTRICT)
+
+MaMay	TrangThaiMay	MaNhomMay
+M01	AVAILABLE	VIP
+
+MaMay	TrangThaiMay	MaNhomMay
+M01	AVAILABLE	VIP
+
+--- 04b_khu_vuc_sai ---
+CALL sp_khu_vuc_insert('KVSQL09','Trùng mã','Tầng 1')
+ERROR 60009 (45000) at line 1: IDEMPOTENCY_CONFLICT: MaKhuVuc da ton tai
+
+MaKhuVuc	TenKhuVuc	MoTaViTri
+KV01	Khu thường	NULL
+KVSQL09	Khu thử SQLTools	Tầng 2
+
+CALL sp_khu_vuc_update('KV_NONE','Không có',NULL)
+ERROR 60002 (45000) at line 1: NOT_FOUND: Khu vuc khong ton tai
+
+MaKhuVuc	TenKhuVuc	MoTaViTri
+KV01	Khu thường	NULL
+KVSQL09	Khu thử SQLTools	Tầng 2
+
+CALL sp_khu_vuc_delete('KV01')
+ERROR 60015 (45000) at line 1: DEPENDENCY_CONFLICT: Con may tram thuoc khu vuc nay
+
+MaKhuVuc	TenKhuVuc	MoTaViTri
+KV01	Khu thường	NULL
+KVSQL09	Khu thử SQLTools	Tầng 2
+
+--- 05b_trigger_t1_sai ---
+UPDATE BIEN_LAI_TIEN_MAY SET TienNhan=16000,TienHoan=1000 WHERE MaBienLai='BL_P12_01'
+ERROR 60011 (45000) at line 1: IMMUTABLE_DOCUMENT
+
+MaBienLai	TrangThaiBienLai	TienNhan	TienHoan
+BL_P12_01	DaThanhToan	15000	0
+
+MaBienLai	TrangThaiBienLai	TienNhan	TienHoan
+BL_P12_01	DaThanhToan	15000	0
+
+DELETE FROM BIEN_LAI_TIEN_MAY WHERE MaBienLai='BL_P12_01'
+ERROR 60011 (45000) at line 1: IMMUTABLE_DOCUMENT
+
+MaBienLai	TrangThaiBienLai	TienNhan	TienHoan
+BL_P12_01	DaThanhToan	15000	0
+
+MaBienLai	TrangThaiBienLai	TienNhan	TienHoan
+BL_P12_01	DaThanhToan	15000	0
+
+--- 06b_trigger_t2_sai ---
+INSERT INTO CHI_TIET_GOI_DICH_VU(MaDonHang,MaDichVu,SoLuong,DonGiaBan) VALUES('DH_P12_01','DV04',1,18000)
+ERROR 60011 (45000) at line 1: IMMUTABLE_DOCUMENT
+
+MaDonHang	TongTien	TrangThaiPhucVu	TrangThaiThanhToan
+DH_P12_01	52000	DaTiepNhan	DaThanhToan
+
+MaDonHang	MaDichVu	SoLuong	DonGiaBan	ThanhTien
+DH_P12_01	DV01	1	15000	15000
+DH_P12_01	DV02	1	12000	12000
+DH_P12_01	DV03	1	25000	25000
+
+MaDonHang	TongTien	TrangThaiPhucVu	TrangThaiThanhToan
+DH_P12_01	52000	DaTiepNhan	DaThanhToan
+
+MaDonHang	MaDichVu	SoLuong	DonGiaBan	ThanhTien
+DH_P12_01	DV01	1	15000	15000
+DH_P12_01	DV02	1	12000	12000
+DH_P12_01	DV03	1	25000	25000
+
+UPDATE CHI_TIET_GOI_DICH_VU SET SoLuong=2 WHERE MaDonHang='DH_P12_01' AND MaDichVu='DV01'
+ERROR 60011 (45000) at line 1: IMMUTABLE_DOCUMENT
+
+MaDonHang	TongTien	TrangThaiPhucVu	TrangThaiThanhToan
+DH_P12_01	52000	DaTiepNhan	DaThanhToan
+
+MaDonHang	MaDichVu	SoLuong	DonGiaBan	ThanhTien
+DH_P12_01	DV01	1	15000	15000
+DH_P12_01	DV02	1	12000	12000
+DH_P12_01	DV03	1	25000	25000
+
+MaDonHang	TongTien	TrangThaiPhucVu	TrangThaiThanhToan
+DH_P12_01	52000	DaTiepNhan	DaThanhToan
+
+MaDonHang	MaDichVu	SoLuong	DonGiaBan	ThanhTien
+DH_P12_01	DV01	1	15000	15000
+DH_P12_01	DV02	1	12000	12000
+DH_P12_01	DV03	1	25000	25000
+
+DELETE FROM CHI_TIET_GOI_DICH_VU WHERE MaDonHang='DH_P12_01' AND MaDichVu='DV01'
+ERROR 60011 (45000) at line 1: IMMUTABLE_DOCUMENT
+
+MaDonHang	TongTien	TrangThaiPhucVu	TrangThaiThanhToan
+DH_P12_01	52000	DaTiepNhan	DaThanhToan
+
+MaDonHang	MaDichVu	SoLuong	DonGiaBan	ThanhTien
+DH_P12_01	DV01	1	15000	15000
+DH_P12_01	DV02	1	12000	12000
+DH_P12_01	DV03	1	25000	25000
+
+MaDonHang	TongTien	TrangThaiPhucVu	TrangThaiThanhToan
+DH_P12_01	52000	DaTiepNhan	DaThanhToan
+
+MaDonHang	MaDichVu	SoLuong	DonGiaBan	ThanhTien
+DH_P12_01	DV01	1	15000	15000
+DH_P12_01	DV02	1	12000	12000
+DH_P12_01	DV03	1	25000	25000
+
+--- 07b_bao_cao_sai ---
+CALL sp_bao_cao_doanh_thu_ngay('2026-10-22','2026-10-20')
+ERROR 60001 (45000) at line 1: INVALID_INPUT: Ngay bat dau phai nho hon hoac bang ngay ket thuc
+
+CALL sp_bao_cao_doanh_thu_ngay('2026-10-01','2026-11-01')
+ERROR 60001 (45000) at line 1: INVALID_INPUT: Khoang thoi gian bao cao khong vuot qua 31 ngay
+
+CALL sp_bao_cao_ton_dich_vu('NDV02',-1)
+ERROR 60001 (45000) at line 1: INVALID_INPUT: Nguong ton phai la so khong am
+
+--- Runtime direct UPDATE denied ---
+ERROR 1142 (42000) at line 1: UPDATE command denied to user 'quan_net_vscode_app'@'172.17.0.1' for table 'MAY_TRAM'

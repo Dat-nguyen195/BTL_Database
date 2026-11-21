@@ -1,0 +1,22 @@
+% !TeX root = ../main.tex
+\chapter{HIỆN THỰC ỨNG DỤNG}\label{chap:application}
+\section{Công nghệ, cấu trúc nguồn và kiến trúc}
+Giao diện HTML, CSS và JavaScript gọi API Flask; backend sử dụng MySQL Connector/Python và MySQL 8.4.13/InnoDB. Mã giao diện nằm trong \path{apps/frontend}, route tại \path{apps/backend/src/routes}, nghiệp vụ tại \path{services}, truy cập dữ liệu tại \path{repositories}; SQL đặt trong \path{database}. Service kiểm tra vai trò và quản lý giao dịch. Tài khoản runtime chỉ có SELECT, EXECUTE và quyền INSERT hạn chế; thao tác sửa dòng đi qua thủ tục với quyền definer.
+\flowfigure{diagrams/architecture.tex}{Kiến trúc và luồng giao tiếp FE–BE–DB}{fig:p3-architecture}
+\section{Chi tiết hiện thực các màn hình}
+\subsection{A. Quản lý khu vực}
+\flowfigure{diagrams/p3_area.tex}{Luồng thao tác khu vực từ FE đến MySQL}{fig:p3-flow-area}
+Quản lý xem danh sách, thêm, sửa và xóa khu vực. Giao diện gọi \code{GET/POST /areas} hoặc \code{PATCH/DELETE /areas/{ma}}. Route chuyển tới \code{area_service}; các thao tác ghi lần lượt gọi \code{sp_khu_vuc_insert}, \code{sp_khu_vuc_update} và \code{sp_khu_vuc_delete} của Mục~\ref{sec:crud}. Sau commit, danh sách được đọc lại từ \code{KHU_VUC}. Thủ tục từ chối xóa khu còn máy hoặc phân công trực.
+\begin{figure}[H]\centering\includegraphics[width=.9\linewidth,height=.65\textheight,keepaspectratio]{assets/app/area.png}\caption{Màn hình khu vực sau khi sửa KV99 trong lần kiểm tra Chrome}\label{fig:p3-area}\end{figure}
+\subsection{B. Chi tiết đơn dịch vụ}
+\flowfigure{diagrams/p3_lines.tex}{Luồng chỉnh dòng đơn và trigger T2}{fig:p3-flow-lines}
+Màn hình riêng đọc đầu đơn và các dòng. Với đơn mới đặt, chưa thanh toán, thu ngân hoặc quản lý thêm, sửa số lượng, xóa dòng qua endpoint \code{/orders/{ma}/lines/{dich_vu}}. Service khóa theo thứ tự ví/phiên, đầu đơn, dịch vụ; thủ tục \code{sp_sua_chi_tiet_don} ghi dòng và các trigger ở Mục~\ref{sec:triggers} cập nhật tổng đầu đơn. Giá khi thêm lấy từ danh mục; khi đổi lượng giữ giá đã chụp. Hệ thống giữ ít nhất một dòng và từ chối sửa sau tiếp nhận hoặc thanh toán.
+
+Yêu cầu tạo ban đầu được lưu cùng đầu đơn để có thể gửi lại sau khi sửa. Với dữ liệu cũ chưa có dấu vết, các dòng tại thời điểm sửa lần đầu được dùng làm dấu vết; hệ thống không suy ra các thay đổi đã xảy ra trước khi nâng cấp. Tranh chấp sửa và tiếp nhận được giải quyết bằng khóa đầu đơn trong cùng giao dịch.
+\sqlinput{sql/edit_order_lines.sql}{Thủ tục hỗ trợ chỉnh dòng với quyền definer}
+\begin{figure}[H]\centering\includegraphics[width=.9\linewidth,height=.65\textheight,keepaspectratio]{assets/app/order_lines.png}\caption{Màn hình dòng đơn sau khi đổi số lượng DV02 xuống một}\label{fig:p3-lines}\end{figure}
+\subsection{C. Doanh thu theo ngày}
+\flowfigure{diagrams/p3_revenue.tex}{Luồng gọi thủ tục doanh thu ngày}{fig:p3-flow-revenue}
+Chế độ báo cáo ngày gửi khoảng ngày qua \code{GET /reports/revenue-daily}; service cho phép vai trò Quản lý, repository gọi \code{sp_bao_cao_doanh_thu_ngay} ở Mục~\ref{sec:revenue} và giải mã JSON trả về. Mỗi dòng chứa ngày, thu tiền máy, thu dịch vụ, hoàn dịch vụ và doanh thu ròng. Khoảng tối đa là 31 ngày lịch tính cả hai đầu; đây là hợp đồng nội bộ của ứng dụng. Endpoint doanh thu chi tiết cũ vẫn có thể được chọn riêng.
+\begin{figure}[H]\centering\includegraphics[width=.9\linewidth,height=.7\textheight,keepaspectratio]{assets/app/daily_revenue.png}\caption{Màn hình doanh thu ngày trong lần kiểm tra Chrome}\label{fig:p3-revenue}\end{figure}
+Kiểm thử trình duyệt đọc lại đầu và dòng sau các bước sửa, đồng thời so sánh từng phần tử JSON trả về với cùng lệnh CALL trên kết nối kiểm thử. Tệp kiểm thử nằm tại \path{tests/e2e/test_browser_p3.py}; các ca transaction và quyền nằm trong \path{tests/integration/}.

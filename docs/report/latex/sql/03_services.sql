@@ -51,6 +51,7 @@ CREATE TABLE `DON_GOI_DICH_VU` (
   `ThoiDiemThanhToan` DATETIME NULL,
   `SoTienDaHoan` DECIMAL(12,0) NOT NULL DEFAULT 0,
   `ThoiDiemHoanTien` DATETIME NULL,
+  `YeuCauTao` JSON NULL,
   PRIMARY KEY (`MaDonHang`),
   CONSTRAINT `ck_don_goi_dich_vu_0` CHECK (KenhDat IN ('TaiMay','TaiQuay')),
   CONSTRAINT `ck_don_goi_dich_vu_1` CHECK ((KenhDat='TaiMay' AND MaPhien IS NOT NULL) OR (KenhDat='TaiQuay' AND MaPhien IS NULL)),

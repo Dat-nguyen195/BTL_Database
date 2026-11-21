@@ -26,7 +26,7 @@ proc_label: BEGIN
         SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO = 60001, MESSAGE_TEXT = 'INVALID_INPUT: Ngay bat dau phai nho hon hoac bang ngay ket thuc';
     END IF;
 
-    IF DATEDIFF(pNgayKetThuc, pNgayBatDau) > 31 THEN
+    IF DATEDIFF(pNgayKetThuc, pNgayBatDau) >= 31 THEN
         SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO = 60001, MESSAGE_TEXT = 'INVALID_INPUT: Khoang thoi gian bao cao khong vuot qua 31 ngay';
     END IF;
 

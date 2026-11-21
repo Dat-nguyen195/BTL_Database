@@ -1,5 +1,11 @@
 # Yêu cầu BTL2 và phạm vi áp dụng
 
+## Cập nhật căn cứ chấm Phần 1–2–3
+
+Mẫu DOCX `(P1-2-3) (Updated 10112026)` trong thư mục này là căn cứ trình bày hiện hành: ba màn hình hoặc quy trình phải minh họa CRUD bằng thủ tục 2.1, CRUD liên quan trigger 2.2 trên màn hình khác, và một routine 2.3; báo cáo cần mục 3.1, 3.2, bảng kê, đánh giá, ERD và bảng thay đổi. SQL phải là văn bản và cần ảnh bao quát cửa sổ DBMS. Thân mẫu và bảng kê phân bổ điểm Phần 3 khác nhau; nhóm cần xác nhận với giảng viên, không tự chọn cách quy đổi.
+
+Theo lịch người dùng cung cấp trong kế hoạch, LMS mở 01/12/2026 và đóng 23:59 ngày 07/12/2026 theo giờ Việt Nam; nhóm cần đối chiếu thông báo lớp về lịch thực hành, buổi báo cáo và tên bài nộp. Nội dung đề cũ dưới đây được giữ để truy nguyên, không thay thế mẫu cập nhật.
+
 Nguồn: [THCSL_HK261_L09](https://drive.google.com/drive/u/9/folders/1v_9W2CMeLXQi4SlCZRHUT_k7J5sAouoQ), tệp **Bài tập lớn CSDL L09 (1).pdf**, trang 1–2. Nội dung đã được đọc trực tiếp bằng tài khoản trường ngày 22/10/2026. Bản PDF có sẵn trong BTL1 được kế thừa tại `de_bai_goc.pdf` (bản local, không đưa vào kho công khai) và đối chiếu với bản trong thư mục lớp.
 
 ## Nội dung trong đề bài
@@ -30,7 +36,7 @@ Nguồn: [THCSL_HK261_L09](https://drive.google.com/drive/u/9/folders/1v_9W2CMeL
 
 ## Tư liệu gốc
 
-Mẫu báo cáo của lớp: [report_template.docx](report_template.docx). Các PDF đề gốc và BTL1 được tham chiếu qua Drive như bản công khai trước đây.
+Mẫu báo cáo của lớp là DOCX P1–2–3 Updated 10112026 trong thư mục này. Các PDF đề gốc và BTL1 được tham chiếu qua Drive như bản công khai trước đây.
 
 - Thư mục yêu cầu của lớp: https://drive.google.com/drive/u/9/folders/1v_9W2CMeLXQi4SlCZRHUT_k7J5sAouoQ
 - Tệp chính: **Bài tập lớn CSDL L09 (1).pdf**, ba trang; rubric BTL2 ở trang 1–2.

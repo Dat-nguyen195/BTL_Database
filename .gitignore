@@ -41,6 +41,7 @@ Thumbs.db
 # Gói bàn giao được tạo lại từ nguồn
 docs/report/latex/*.zip
 docs/report/latex/SHA256SUMS
+/docs/report/latex/main.pdf
 
 # Tệp riêng và tài liệu gốc tham chiếu theo chính sách kho công khai
 .aws/

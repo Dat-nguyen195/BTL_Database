@@ -1,6 +1,6 @@
 # Hợp đồng API v1 – đã chốt để TD/TT triển khai
 
-Backend Flask, cùng origin với frontend. Base URL `http://127.0.0.1:5000/api/v1`. Hợp đồng áp dụng cho backend đã hiện thực; bằng chứng kiểm tra nằm ở evidence/final_verification/summary.json (từ gốc dự án).
+Backend Flask, cùng origin với frontend. Base URL `http://127.0.0.1:5000/api/v1`. Hợp đồng áp dụng cho backend đã hiện thực; bằng chứng kiểm tra nằm ở evidence/final_verification/all_20261120.xml (từ gốc dự án).
 
 ## 1. Quy ước
 

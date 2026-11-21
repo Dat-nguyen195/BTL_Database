@@ -118,13 +118,14 @@ def insert_order_header(
     ma_phien: Optional[str],
     tong_tien: int,
     thoi_diem: datetime,
+    yeu_cau_tao: str,
 ) -> None:
     sql = """
         INSERT INTO DON_GOI_DICH_VU (
-            MaDonHang, ThoiDiemDat, KenhDat, MaPhien, TongTien,
+            MaDonHang, ThoiDiemDat, KenhDat, MaPhien, TongTien, YeuCauTao,
             TrangThaiPhucVu, TrangThaiThanhToan, SoTienDaHoan
         ) VALUES (
-            %s, %s, %s, %s, %s,
+            %s, %s, %s, %s, %s, %s,
             'MoiDat', 'ChuaThanhToan', 0
         )
     """
@@ -135,6 +136,7 @@ def insert_order_header(
         kenh_dat,
         ma_phien,
         tong_tien,
+        yeu_cau_tao,
     ))
     cursor.close()
 

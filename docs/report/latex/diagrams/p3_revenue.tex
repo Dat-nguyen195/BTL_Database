@@ -1,0 +1,9 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[flow]
+\node[start] (ui) {FE: chọn khoảng ngày và báo cáo doanh thu};
+\node[process,below=5mm of ui] (route) {HTTP: GET /reports/revenue-daily};
+\node[process,below=5mm of route] (service) {BE: kiểm tra quyền Quản lý và giới hạn 31 ngày};
+\node[process,below=5mm of service] (db) {MySQL: CALL sp\_bao\_cao\_doanh\_thu\_ngay};
+\node[start,below=5mm of db] (ret) {Giải mã JSON, trả từng ngày và hiển thị};
+\draw[arrow] (ui)--(route); \draw[arrow] (route)--(service); \draw[arrow] (service)--(db); \draw[arrow] (db)--(ret);
+\end{tikzpicture}

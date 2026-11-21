@@ -1,0 +1,69 @@
+{
+  "mysql": "8.4.13",
+  "chrome": "156.0.8078.79",
+  "schema": "quan_net_btl2_vscode",
+  "startup": "VS Code F5 from extracted ZIP",
+  "sqltools_results": {
+    "A_before": "A_before_ab83d1\n\t\nTen\n\t\n\n\t\n\t\n0\tNULL",
+    "A_inserted": "A_inserted_ab83d1\n\t\nTen\n\t\n\n\t\n\t\n1\tKhu web SQLTools",
+    "A_updated": "A_updated_ab83d1\n\t\nTen\n\t\n\n\t\n\t\n1\tKhu web đã sửa",
+    "A_deleted": "A_deleted_ab83d1\n\t\nTen\n\t\n\n\t\n\t\n0\tNULL",
+    "B_before": "B_before_ab83d1\n\t\n\n\t\n[ \"O5CDC8AB1822AA0EF39B\", 15000, \"MoiDat\", \"DV01\", 1, 15000, 15000 ]",
+    "B_inserted": "B_inserted_ab83d1\n\t\n\n\t\n[ \"O5CDC8AB1822AA0EF39B\", 39000, \"MoiDat\", \"DV01\", 1, 15000, 15000 ]\t\n[ \"O5CDC8AB1822AA0EF39B\", 39000, \"MoiDat\", \"DV02\", 2, 12000, 24000 ]",
+    "B_updated": "B_updated_ab83d1\n\t\n\n\t\n[ \"O5CDC8AB1822AA0EF39B\", 27000, \"MoiDat\", \"DV01\", 1, 15000, 15000 ]\t\n[ \"O5CDC8AB1822AA0EF39B\", 27000, \"MoiDat\", \"DV02\", 1, 12000, 12000 ]",
+    "B_deleted": "B_deleted_ab83d1\n\t\n\n\t\n[ \"O5CDC8AB1822AA0EF39B\", 15000, \"MoiDat\", \"DV01\", 1, 15000, 15000 ]",
+    "B_blocked": "B_blocked_ab83d1\n\t\n\n\t\n[ \"O5CDC8AB1822AA0EF39B\", 15000, \"DaTiepNhan\", \"DV01\", 1, 15000, 15000 ]",
+    "C_revenue": "BaoCaoDoanhThuNgay\n\t\n\n\t\n[ { \"Ngay\": \"2026-10-20\", \"ThuDichVu\": 52000, \"HoanDichVu\": 0, \"ThuTienMay\": 15000, \"DoanhThuRong\": 67000 }, { \"Ngay\": \"2026-10-21\", \"ThuDichVu\": 50000, \"HoanDichVu\": 0, \"ThuTienMay\": 0, \"DoanhThuRong\": 50000 }, { \"Ngay\": \"2026-10-22\", \"ThuDichVu\": 0, \"HoanDichVu\": 0, \"ThuTienMay\": 0, \"DoanhThuRong\": 0 } ]"
+  },
+  "api_c": [
+    {
+      "DoanhThuRong": 67000,
+      "HoanDichVu": 0,
+      "Ngay": "2026-10-20",
+      "ThuDichVu": 52000,
+      "ThuTienMay": 15000
+    },
+    {
+      "DoanhThuRong": 50000,
+      "HoanDichVu": 0,
+      "Ngay": "2026-10-21",
+      "ThuDichVu": 50000,
+      "ThuTienMay": 0
+    },
+    {
+      "DoanhThuRong": 0,
+      "HoanDichVu": 0,
+      "Ngay": "2026-10-22",
+      "ThuDichVu": 0,
+      "ThuTienMay": 0
+    }
+  ],
+  "sqltools_c": [
+    {
+      "Ngay": "2026-10-20",
+      "ThuDichVu": 52000,
+      "HoanDichVu": 0,
+      "ThuTienMay": 15000,
+      "DoanhThuRong": 67000
+    },
+    {
+      "Ngay": "2026-10-21",
+      "ThuDichVu": 50000,
+      "HoanDichVu": 0,
+      "ThuTienMay": 0,
+      "DoanhThuRong": 50000
+    },
+    {
+      "Ngay": "2026-10-22",
+      "ThuDichVu": 0,
+      "HoanDichVu": 0,
+      "ThuTienMay": 0,
+      "DoanhThuRong": 0
+    }
+  ],
+  "all_fields_match": true,
+  "date_boundary": [
+    31,
+    422
+  ]
+}

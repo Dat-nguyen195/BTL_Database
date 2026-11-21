@@ -6,6 +6,7 @@ from src.errors import InvalidInputError, IdempotencyConflictError, NotFoundErro
 from src.validation import fields, identifier, choice, integer, INT_MAX, MONEY_MAX
 from src.repositories import order_repo, service_repo
 from src.repositories.core import one
+import json
 from src.services import prepaid
 from src.services.transaction import run_in_transaction
 from src.services.session_service import new_code
@@ -61,7 +62,9 @@ def create_order(data,current_user):
         if existing:
             resource_access(actor,existing.get('MaNguoiChoi'))
             saved=order_repo.get_order_lines(conn,key)
-            if existing['KenhDat'] != channel or existing.get('MaPhien') != session_id or {x['MaDichVu']:x['SoLuong'] for x in saved} != requested:
+            original = one(conn, 'SELECT YeuCauTao FROM DON_GOI_DICH_VU WHERE MaDonHang=%s', (key,))['YeuCauTao']
+            original = json.loads(original) if original is not None else {x['MaDichVu']:x['SoLuong'] for x in saved}
+            if existing['KenhDat'] != channel or existing.get('MaPhien') != session_id or original != requested:
                 raise IdempotencyConflictError()
             existing['Lines']=saved
             return existing,True
@@ -78,7 +81,7 @@ def create_order(data,current_user):
             total += int(items[code]['GiaBanHienHanh'])*qty
         if total > MONEY_MAX:
             raise InvalidInputError('Tổng tiền vượt miền DECIMAL(12,0).')
-        order_repo.insert_order_header(conn,key,channel,session_id,0,at)
+        order_repo.insert_order_header(conn,key,channel,session_id,0,at,json.dumps(requested, sort_keys=True))
         for code in sorted(requested):
             order_repo.insert_order_line(conn,key,code,requested[code],int(items[code]['GiaBanHienHanh']))
         saved_dto = dto(conn,key)
@@ -100,6 +103,31 @@ def accept_order(key,current_user):
             prepaid.ensure_usable(session,wallet,at)
         _,replay=order_repo.call_sp_tiep_nhan_don(conn,key,actor['MaTaiKhoan'],at)
         return dto(conn,key),replay
+    return run_in_transaction(action)
+
+
+def edit_line(key, service_id, operation, data, current_user):
+    identifier(key, 'MaDonHang')
+    identifier(service_id, 'MaDichVu', 10)
+    fields(data, {'SoLuong'} if operation != 'delete' else set(), {'SoLuong'} if operation != 'delete' else set())
+    quantity = integer(data['SoLuong'], 'SoLuong', 1, INT_MAX) if operation != 'delete' else None
+    def action(conn):
+        actor = transaction_identity(conn, current_user)
+        require_roles(actor, 'ThuNgan', 'QuanLy')
+        order, _, _ = lock_order(conn, key)
+        if order['TrangThaiPhucVu'] != 'MoiDat' or order['TrangThaiThanhToan'] != 'ChuaThanhToan':
+            from src.errors import InvalidStateError
+            raise InvalidStateError('Chỉ được sửa đơn mới đặt và chưa thanh toán.')
+        if service_id not in service_repo.get_services_by_ids_for_update(conn, [service_id]):
+            raise NotFoundError()
+        cur = conn.cursor()
+        try:
+            cur.callproc('sp_sua_chi_tiet_don', (key, service_id, operation, quantity))
+            for result in cur.stored_results():
+                result.fetchall()
+        finally:
+            cur.close()
+        return dto(conn, key)
     return run_in_transaction(action)
 
 def pay_order(key,data,current_user):

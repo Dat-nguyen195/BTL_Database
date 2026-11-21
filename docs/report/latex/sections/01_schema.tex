@@ -1,106 +1,127 @@
 % !TeX root = ../main.tex
-\chapter{Tạo bảng, dữ liệu mẫu và truy vấn dữ liệu}\label{chap:schema}
+\chapter[Tạo bảng và truy vấn dữ liệu]{Tạo bảng, dữ liệu mẫu và truy vấn dữ liệu}\label{chap:schema}
 \section{Các câu lệnh tạo bảng và ràng buộc kiểm tra}\label{sec:schema}
-\subsection{Tổ chức lược đồ}
-Hệ thống quản lý đồng thời thời gian sử dụng máy, ví hội viên, bán dịch vụ và tồn kho. Một sự kiện kinh tế được lưu qua chứng từ: phiên và biên lai cho tiền máy; đơn cùng dòng chi tiết cho dịch vụ; phiếu cùng dòng chi tiết cho nhập, xuất hoặc kiểm kê. Cách tổ chức này giúp truy nguyên thay đổi số dư và tồn thay vì chỉ lưu các giá trị tổng hiện tại.
+\subsection{Tổ chức lược đồ và nguyên tắc thiết kế}
+Lược đồ được tổ chức quanh các sự kiện có thể đối soát: phiên sử dụng và biên lai cho tiền máy; đơn và chi tiết đơn cho dịch vụ; phiếu và chi tiết phiếu cho kho; giao dịch ví cho thay đổi số dư. Dữ liệu danh mục mô tả các đối tượng dùng chung, còn các chứng từ lưu thông tin tại thời điểm phát sinh.
 
-MySQL 8.4.13 sử dụng InnoDB để hỗ trợ khóa ngoại và giao dịch. Các mã định danh dùng so sánh nhị phân \code{ascii_bin}; dữ liệu văn bản dùng \code{utf8mb4_0900_as_cs}. Tiền VND được lưu theo số nguyên; giá trị dẫn xuất ở dòng chi tiết được tính từ số lượng và đơn giá.
-\begin{table}[H]\centering\small\caption{Năm phân hệ trong lược đồ 23 bảng}
-\begin{tabularx}{\linewidth}{@{}p{34mm}Yc@{}}\toprule
+\begin{table}[H]\centering\small\caption{Phân hệ và các bảng trong lược đồ vật lý}
+\begin{tabularx}{\linewidth}{@{}P{27mm}Yc@{}}\toprule
 \textbf{Phân hệ}&\textbf{Các bảng}&\textbf{Số bảng}\\\midrule
-Danh tính & NHOM\_NGUOI\_DUNG, TAI\_KHOAN, SO\_DIEN\_THOAI, NGUOI\_CHOI, NHAN\_VIEN, DIA\_CHI\_NV & 6\\
-Máy trạm & KHU\_VUC, NHOM\_MAY, BANG\_GIA, MAY\_TRAM, PHIEN\_SU\_DUNG, BIEN\_LAI\_TIEN\_MAY & 6\\
-Dịch vụ & NHOM\_DICH\_VU, DON\_VI\_TINH, MAY\_IN, DICH\_VU, DON\_GOI\_DICH\_VU, CHI\_TIET\_GOI\_DICH\_VU & 6\\
-Kho & PHIEU\_KHO, CHI\_TIET\_PHIEU\_KHO & 2\\
-Nhân sự và ví & CA\_TRUC, PHAN\_CONG\_TRUC, GIAO\_DICH\_VI & 3\\\bottomrule
+Danh tính&NHOM\_NGUOI\_DUNG, TAI\_KHOAN, SO\_DIEN\_THOAI, NGUOI\_CHOI, NHAN\_VIEN, DIA\_CHI\_NV&6\\
+Máy trạm&KHU\_VUC, NHOM\_MAY, BANG\_GIA, MAY\_TRAM, PHIEN\_SU\_DUNG, BIEN\_LAI\_TIEN\_MAY&6\\
+Dịch vụ&NHOM\_DICH\_VU, DON\_VI\_TINH, MAY\_IN, DICH\_VU, DON\_GOI\_DICH\_VU, CHI\_TIET\_GOI\_DICH\_VU&6\\
+Kho&PHIEU\_KHO, CHI\_TIET\_PHIEU\_KHO&2\\
+Nhân sự và ví&CA\_TRUC, PHAN\_CONG\_TRUC, GIAO\_DICH\_VI&3\\\midrule
+\textbf{Tổng}&&\textbf{23}\\\bottomrule
 \end{tabularx}\end{table}
+
+Khóa chính định danh từng đối tượng; khóa tổ hợp biểu diễn các dòng phụ thuộc. Các thuộc tính đa trị trong EER được tách thành bảng riêng, chẳng hạn số điện thoại và địa chỉ nhân viên. Đơn giá được chụp tại phiên hoặc dòng đơn để thay đổi giá danh mục không làm thay đổi lịch sử thanh toán.
+
 \subsection{Câu lệnh tạo bảng}
-Các tệp sau là nguồn DDL được dùng khi khởi tạo database mới. Khóa chính định danh từng thực thể; UNIQUE ngăn trùng mã nghiệp vụ; CHECK giới hạn trạng thái, miền tiền, số lượng và thứ tự thời gian. Cột sinh kết hợp UNIQUE được dùng cho các trường hợp cần đảm bảo duy nhất có điều kiện, chẳng hạn một máy chỉ có một phiên đang hoạt động.
-\sqlinput{sql/01_identity.sql}{DDL phân hệ danh tính}
-\sqlinput{sql/02_workstations.sql}{DDL phân hệ máy trạm}
-\sqlinput{sql/03_services.sql}{DDL phân hệ dịch vụ}
-\sqlinput{sql/04_inventory.sql}{DDL phân hệ kho}
-\sqlinput{sql/05_staff_wallet.sql}{DDL phân hệ nhân sự và ví}
-\subsection{Khóa ngoại và chính sách toàn vẹn}
-Khóa ngoại bảo đảm các dòng chi tiết và chứng từ tham chiếu đối tượng tồn tại. Các tham chiếu lịch sử dùng RESTRICT khi việc xóa đối tượng cha có thể làm mất khả năng đối soát. CASCADE chỉ được sử dụng theo quan hệ đã định nghĩa trong DDL; không được hiểu là quyền tùy ý xóa chứng từ đã chốt.
-\sqlinput{sql/constraints.sql}{Các khóa ngoại được áp dụng}
-\snapshot{img_01_dbms_tables}{Kết quả DBMS minh họa câu lệnh tạo bảng thực thi thành công (23 bảng)}{fig:img_01_dbms_tables}
-\snapshot{img_02_dbms_constraints}{Kết quả DBMS minh họa các ràng buộc khóa ngoại và CHECK được áp dụng}{fig:img_02_dbms_constraints}
+Các câu lệnh sau là bản nguồn được dùng khi khởi tạo cơ sở dữ liệu. Nhóm danh tính và máy trạm được tạo trước các bảng chứng từ phụ thuộc; khóa ngoại được bổ sung theo tập lệnh riêng ở mục tiếp theo.
+\sqlinput{sql/01_identity.sql}{Nhóm bảng danh tính và tài khoản}
+\sqlinput{sql/02_workstations.sql}{Nhóm bảng máy trạm, phiên sử dụng và biên lai}
+\sqlinput{sql/03_services.sql}{Nhóm bảng danh mục dịch vụ và đơn hàng}
+\sqlinput{sql/04_inventory.sql}{Nhóm bảng phiếu kho và chi tiết phiếu}
+\sqlinput{sql/05_staff_wallet.sql}{Nhóm bảng ca trực, phân công và giao dịch ví}
+
+\subsection{Phân lớp ràng buộc và khóa ngoại}
+Các điều kiện được đặt tại tầng có đủ dữ liệu để kiểm tra. NOT NULL, UNIQUE và CHECK xử lý miền giá trị và tính duy nhất; khóa ngoại bảo đảm đối tượng tham chiếu tồn tại. Những điều kiện phụ thuộc trạng thái cũ hoặc làm thay đổi bảng khác được xử lý bằng trigger và routine. Việc phân lớp giúp tránh dùng trigger để lặp lại một điều kiện đã biểu diễn đầy đủ bằng CREATE TABLE.
+
+\begin{table}[H]\centering\small\caption{Các nhóm ràng buộc và nơi thực thi}
+\begin{tabularx}{\linewidth}{@{}P{32mm}YP{36mm}@{}}\toprule
+\textbf{Nhóm điều kiện}&\textbf{Ví dụ trong hệ thống}&\textbf{Cơ chế}\\\midrule
+Miền dữ liệu&Tiền không âm; số lượng dương; trạng thái thuộc tập quy định&NOT NULL, CHECK\\
+Duy nhất&Định danh, mã yêu cầu; một biên lai cho một phiên&PK, UNIQUE\\
+Tham chiếu&Chi tiết thuộc đơn; máy thuộc nhóm và khu vực&FOREIGN KEY\\
+Duy nhất có điều kiện&Một phiên đang hoạt động trên mỗi máy/hội viên&Cột sinh và UNIQUE\\
+Bảo toàn lịch sử&Biên lai đã thu không bị sửa/xóa&BEFORE trigger\\
+Tổng tiền liên bảng&Tổng đơn bằng tổng các dòng chi tiết&AFTER trigger\\
+Cập nhật nhiều đối tượng&Khóa ví/máy, thu tiền và chốt phiên cùng giao dịch&Routine và service\\\bottomrule
+\end{tabularx}\end{table}
+\sqlinput{sql/constraints.sql}{Các khóa ngoại trong lược đồ}
+
+\subsection{Dữ liệu mẫu và kết quả kiểm tra}
+Bộ dữ liệu minh họa có máy khả dụng, máy bảo trì, máy đang sử dụng; dịch vụ thuộc nhiều nhóm; đơn đã thanh toán; hội viên có và chưa có giao dịch; nhân viên được phân công một ca ở nhiều khu vực. Những tình huống này cho phép quan sát cả các dòng được chọn và bị loại trong truy vấn.
+
+Hình~\ref{fig:tables} ghi nhận danh sách 23 bảng đã tạo. Phép kiểm tra ràng buộc thử thêm máy với nhóm không tồn tại và gán trạng thái không hợp lệ. Cả hai thao tác đều bị DBMS từ chối; dữ liệu máy M01 vẫn giữ trạng thái AVAILABLE, nhóm VIP và khu vực KV01.
+\snapshot{img_01_dbms_tables}{Danh sách bảng được tạo trên MySQL}{fig:tables}
+\sqlinput{sql/demo_img_02_dbms_constraints.sql}{Câu lệnh kiểm tra khóa ngoại và CHECK}
+\input{generated/cases_img_02_dbms_constraints.tex}
+\snapshot{img_02_dbms_constraints}{DBMS từ chối dữ liệu sai khóa ngoại và miền trạng thái}{fig:constraints}
+
 \section{Câu lệnh tạo chỉ mục}\label{sec:index}
-\subsection{Mô tả lý do cần đánh chỉ mục}
-Ở màn hình gọi món tại máy hoặc bán tại quầy, người dùng lọc dịch vụ đang kinh doanh theo nhóm và khoảng giá, sau đó xem giá từ cao xuống thấp. Yêu cầu này xuất phát từ chức năng xem thực đơn phục vụ khách và thu ngân. Truy vấn Q-P12-02 vì vậy là cơ sở lựa chọn chỉ mục nhiều cột, không đánh chỉ mục tách rời khỏi nhu cầu sử dụng thực tế.
-\sqlinput{sql/indexes.sql}{Câu lệnh tạo chỉ mục: ix\_dich\_vu\_filter}
-\subsection{Minh họa hiệu quả truy vấn trước và sau khi đánh chỉ mục}
-Phép đo dùng database riêng với 20.000 dòng dịch vụ, 10 nhóm và hai đơn vị tính. Cùng một câu SELECT được chạy 20 lượt trước và sau khi thêm \code{ix_dich_vu_filter}. Cả hai giai đoạn đều lấy hết tập kết quả. Số đo phụ thuộc máy chạy, cache và tải tại thời điểm đo; đây là bằng chứng cho tập dữ liệu cụ thể, không phải cam kết hiệu năng trong mọi môi trường.
-\begin{table}[H]\centering\caption{So sánh hiệu năng truy vấn trước và sau khi đánh chỉ mục}\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule\textbf{Chỉ tiêu}&\textbf{Trước}&\textbf{Sau}\\\midrule
-Thời gian trung bình 20 lượt (ms)&267.313&68.820\\
-Số dòng kết quả&949&949\\
-Có bước Sort&Có&Có\\\bottomrule\end{tabularx}\end{table}
-Hiệu quả tăng tốc đạt \textbf{3.88 lần} (từ 267.3ms xuống 68.8ms). Kế hoạch thực thi dưới đây minh họa chi tiết đường dẫn truy xuất dữ liệu từ Table Scan sang Index Range Scan:
-\sqlinput{sql/plan_before.txt}{Kế hoạch thực thi EXPLAIN ANALYZE trước khi tạo chỉ mục}
-\sqlinput{sql/plan_after.txt}{Kế hoạch thực thi EXPLAIN ANALYZE sau khi tạo chỉ mục}
-\snapshot{index_before}{Kết quả DBMS hiển thị EXPLAIN ANALYZE trước khi tạo chỉ mục}{fig:index_before}
-\snapshot{index_after}{Kết quả DBMS hiển thị EXPLAIN ANALYZE sau khi tạo chỉ mục}{fig:index_after}
+\subsection{Nhu cầu sử dụng và lựa chọn chỉ mục}
+Ở màn hình gọi món tại máy hoặc bán tại quầy, người dùng lọc các dịch vụ đang kinh doanh theo nhóm và khoảng giá, sau đó xem giá giảm dần. Truy vấn Q-P12-02 là cơ sở chọn chỉ mục ghép trên các cột \code{MaNhomDV}, \code{TrangThaiKinhDoanh}, \code{GiaBanHienHanh}, \code{MaDichVu}. Hai điều kiện bằng xuất hiện trước điều kiện khoảng giá; mã dịch vụ tham gia thứ tự kết quả.
+
+Các chỉ mục vận hành khác phục vụ lọc thời điểm đơn, thời điểm thanh toán, lịch sử ví và ca trực. Nhóm UNIQUE trên cột sinh phục vụ tính toàn vẹn của phiên và giao dịch; chúng có mục đích khác với phép đo tăng tốc truy vấn thực đơn.
+\sqlinput{sql/indexes.sql}{Tập lệnh tạo chỉ mục của dự án}
+
+\subsection{Thiết lập phép đo và kết quả}
+Phép đo thực hiện trên database riêng với 20.000 dòng dịch vụ, 10 nhóm dịch vụ và hai đơn vị tính. Cùng một câu SELECT được chạy 20 lượt ở mỗi giai đoạn; mỗi lượt lấy hết kết quả. Hai giai đoạn đều trả 949 dòng, cho phép so sánh trên cùng kết quả truy vấn.
+\input{generated/index_comparison.tex}
+
+Trước khi có chỉ mục ghép, kế hoạch truy cập DICH\_VU qua chỉ mục MaDonVi, lọc các dòng theo nhóm, trạng thái và giá rồi sắp xếp. Sau khi thêm chỉ mục, MySQL chọn index range scan trên \code{ix_dich_vu_filter} và thay đổi cách nối bảng. Cả hai kế hoạch \textbf{vẫn còn bước Sort}; chỉ mục cải thiện đường đọc và lọc, không được diễn giải là đã loại bỏ hoàn toàn việc sắp xếp.
+\sqlinput{sql/plan_before.txt}{Kế hoạch EXPLAIN ANALYZE trước chỉ mục ghép}
+\sqlinput{sql/plan_after.txt}{Kế hoạch EXPLAIN ANALYZE sau chỉ mục ghép}
+\snapshot{index_before}{Kế hoạch truy vấn trước khi thêm chỉ mục thực đơn}{fig:index-before}
+\snapshot{index_after}{Kế hoạch truy vấn sau khi thêm chỉ mục thực đơn}{fig:index-after}
+
+Tỷ lệ thời gian trung bình trước/sau khoảng 3,88 lần chỉ phản ánh cấu hình và tập dữ liệu đã đo. Kích thước bảng, độ chọn lọc, cache và tải máy có thể làm kết quả thay đổi. Chỉ mục cũng làm tăng chi phí lưu trữ và cập nhật, vì vậy cần gắn mỗi chỉ mục với nhu cầu đọc cụ thể.
+
+Ngoài phép đo lưu trước đó, năm nhu cầu được đo lại trên MySQL 8.4.13 với các bảng dữ liệu tổng hợp riêng, 30.000 dòng mỗi bảng và 10 lượt mỗi giai đoạn. Các truy vấn và dữ liệu tổng hợp được thiết kế để khảo sát từng đường truy cập; kết quả không đại diện cho tải thực tế. Mỗi cặp trước/sau trả cùng tập kết quả; kế hoạch EXPLAIN ANALYZE và câu lệnh được lưu tại \path{evidence/queries/five_index_benchmark.json}. Ảnh là cửa sổ MySQL CLI chạy truy vấn tương ứng trên database thử nghiệm.
+\input{generated/five_index_comparison.tex}
+\input{generated/five_index_details.tex}
+
 \section{Truy vấn dữ liệu}\label{sec:queries}
-Yêu cầu: 5 câu truy vấn độc lập trên các bảng dữ liệu khác nhau, kèm dữ liệu mẫu và kết quả thực thi trên DBMS. Hai câu đầu có SELECT, FROM, WHERE, ORDER BY; hai câu tiếp theo có GROUP BY và AGGREGATE; câu cuối cùng lồng 2 cấp và AGGREGATE. Các bảng dữ liệu mẫu chi tiết được đối chiếu thêm tại Phụ lục \ref{app:data}.
-\subsection{Câu truy vấn 1: Danh sách máy theo khu vực (Q-P12-01)}
-Mô tả: Dùng cho màn hình sơ đồ máy của thu ngân để kiểm tra các máy có thể sử dụng tại KV01, hiển thị tên máy, nhóm máy và đơn giá giờ; sắp xếp theo vị trí hàng, cột.
-\sqlinput{sql/Q-P12-01.sql}{Câu lệnh SELECT - Truy vấn 1 (Q-P12-01)}
-\begin{table}[H]
-\centering\small
-\caption{Bảng dữ liệu mẫu và kết quả thực thi Truy vấn 1}
-\begin{tabularx}{\linewidth}{@{}XXXXX@{}}\toprule
-\textbf{Mã máy} & \textbf{Tên máy} & \textbf{Trạng thái} & \textbf{Nhóm máy} & \textbf{Giá giờ}\\\midrule
-M01 & Máy 01 & AVAILABLE & Máy VIP & 15000\\
-M02 & Máy 02 & AVAILABLE & Máy VIP & 15000\\
-M04 & Máy 04 & AVAILABLE & Máy VIP & 15000\\
-\bottomrule\end{tabularx}\end{table}
-\snapshot{img_04_q01}{Kết quả màn hình hiển thị từ DBMS minh họa thực thi Truy vấn 1}{fig:img_04_q01}
-\subsection{Câu truy vấn 2: Lọc thực đơn theo nhóm và giá (Q-P12-02)}
-Mô tả: Dùng cho màn hình gọi món của khách hoặc bán tại quầy của thu ngân để tìm các món thuộc nhóm NDV01 có giá từ 10.000 đến 50.000đ; sắp theo giá giảm dần rồi theo mã.
-\sqlinput{sql/Q-P12-02.sql}{Câu lệnh SELECT - Truy vấn 2 (Q-P12-02)}
-\begin{table}[H]
-\centering\small
-\caption{Bảng dữ liệu mẫu và kết quả thực thi Truy vấn 2}
-\begin{tabularx}{\linewidth}{@{}XXXXX@{}}\toprule
-\textbf{Mã DV} & \textbf{Tên dịch vụ} & \textbf{Đơn vị} & \textbf{Giá bán} & \textbf{Tồn}\\\midrule
-DV03 & Cơm chiên trứng & Phần & 25000 & 30\\
-DV01 & Mì trứng & Phần & 15000 & 50\\
-\bottomrule\end{tabularx}\end{table}
-\snapshot{img_05_q02}{Kết quả màn hình hiển thị từ DBMS minh họa thực thi Truy vấn 2}{fig:img_05_q02}
-\subsection{Câu truy vấn 3: Tổng hợp đơn đã thanh toán (Q-P12-03)}
-Mô tả: Dùng cho màn hình báo cáo ca của quản lý để thống kê số đơn và doanh số theo ngày đặt và kênh đặt; có nhóm theo ngày, kênh và tính tổng tiền, đếm số đơn.
-\sqlinput{sql/Q-P12-03.sql}{Câu lệnh SELECT - Truy vấn 3 (Q-P12-03)}
-\begin{table}[H]
-\centering\small
-\caption{Bảng dữ liệu mẫu và kết quả thực thi Truy vấn 3}
-\begin{tabularx}{\linewidth}{@{}XXXX@{}}\toprule
-\textbf{Ngày đặt} & \textbf{Kênh đặt} & \textbf{Số đơn} & \textbf{Tổng tiền}\\\midrule
-2026-10-21 & TaiQuay & 1 & 50000\\
-2026-10-20 & TaiQuay & 1 & 52000\\
-\bottomrule\end{tabularx}\end{table}
-\snapshot{img_06_q03}{Kết quả màn hình hiển thị từ DBMS minh họa thực thi Truy vấn 3}{fig:img_06_q03}
-\subsection{Câu truy vấn 4: Số ca và thời lượng trực (Q-P12-04)}
-Mô tả: Dùng cho màn hình chấm công và phân ca để thống kê tổng số ca và tổng thời lượng trực của nhân viên; loại bỏ trùng lặp mã ca trước khi cộng tổng.
-\sqlinput{sql/Q-P12-04.sql}{Câu lệnh SELECT - Truy vấn 4 (Q-P12-04)}
-\begin{table}[H]
-\centering\small
-\caption{Bảng dữ liệu mẫu và kết quả thực thi Truy vấn 4}
-\begin{tabularx}{\linewidth}{@{}XXXX@{}}\toprule
-\textbf{Mã NV} & \textbf{Tên nhân viên} & \textbf{Số ca} & \textbf{Số giờ}\\\midrule
-TK07 & Demo barista & 2 & 10.00\\
-TK01 & Demo admin & 1 & 5.00\\
-TK03 & Demo cashier1 & 1 & 5.00\\
-\bottomrule\end{tabularx}\end{table}
-\snapshot{img_07_q04}{Kết quả màn hình hiển thị từ DBMS minh họa thực thi Truy vấn 4}{fig:img_07_q04}
-\subsection{Câu truy vấn 5: Hội viên có số dư vượt mức trung bình (Q-P12-05)}
-Mô tả: Dùng cho màn hình chăm sóc khách hàng VIP để tìm hội viên có số dư ví cao hơn mức số dư trung bình của nhóm hội viên từng phát sinh giao dịch ví thành công.
-\sqlinput{sql/Q-P12-05.sql}{Câu lệnh SELECT - Truy vấn 5 (Q-P12-05)}
-\begin{table}[H]
-\centering\small
-\caption{Bảng dữ liệu mẫu và kết quả thực thi Truy vấn 5}
-\begin{tabularx}{\linewidth}{@{}XXXX@{}}\toprule
-\textbf{Mã hội viên} & \textbf{Tên hội viên} & \textbf{Số dư ví} & \textbf{Ngày đăng ký}\\\midrule
-TK09 & Demo player3 & 250000 & 2026-10-01\\
-\bottomrule\end{tabularx}\end{table}
-\snapshot{img_08_q05}{Kết quả màn hình hiển thị từ DBMS minh họa thực thi Truy vấn 5}{fig:img_08_q05}
+Năm truy vấn được gắn với các màn hình và tình huống nghiệp vụ khác nhau. Q-P12-01 và Q-P12-02 thể hiện lọc/sắp xếp; Q-P12-03 và Q-P12-04 có nhóm và hàm tổng hợp; Q-P12-05 sử dụng hai truy vấn lồng cùng AVG. Bản ghi DBMS của các bảng đầu vào được trình bày đầy đủ tại Phụ lục~\ref{app:data}.
+
+\subsection{Câu truy vấn 1 — Danh sách máy theo khu vực}
+\reportblock{Mục đích và dữ liệu đầu vào}
+Thu ngân xem danh sách máy ở KV01 có thể phục vụ khách. Dữ liệu được nối từ MAY\_TRAM, KHU\_VUC và NHOM\_MAY để hiển thị trạng thái, tên nhóm và đơn giá giờ. WHERE giới hạn khu vực và trạng thái; ORDER BY xác định thứ tự hàng/cột trên sơ đồ máy.
+\input{generated/input_q01.tex}
+\sqlinput{sql/Q-P12-01.sql}{Câu lệnh Q-P12-01}
+\input{generated/result_q01.tex}
+\snapshot{img_04_q01}{Kết quả thực thi truy vấn danh sách máy tại KV01}{fig:q01}
+\reportblock{Nhận xét kết quả}
+Máy bảo trì và máy ngoài khu vực được chọn không xuất hiện trong kết quả. Giá giờ được lấy từ nhóm máy; truy vấn này phục vụ tra cứu danh mục, chưa thay thế bước khóa và kiểm tra lại trạng thái khi mở phiên.
+
+\subsection{Câu truy vấn 2 — Lọc thực đơn theo nhóm và giá}
+\reportblock{Mục đích và dữ liệu đầu vào}
+Khách hoặc thu ngân tìm món đang kinh doanh thuộc NDV01, có giá từ 10.000 đến 50.000đ. Truy vấn nối DICH\_VU với nhóm và đơn vị tính; kết quả sắp theo giá giảm dần rồi mã tăng dần. Đây cũng là truy vấn được dùng trong phép đo chỉ mục ở Mục~\ref{sec:index}.
+\input{generated/input_q02.tex}
+\sqlinput{sql/Q-P12-02.sql}{Câu lệnh Q-P12-02}
+\input{generated/result_q02.tex}
+\snapshot{img_05_q02}{Kết quả lọc thực đơn theo nhóm NDV01 và khoảng giá}{fig:q02}
+\reportblock{Nhận xét kết quả}
+Các món đồ uống thuộc NDV02 bị loại dù giá có thể nằm trong khoảng. Điều kiện nhóm, trạng thái và giá phải đồng thời thỏa mãn; phép sắp xếp giúp thứ tự hiển thị ổn định khi nhiều món có cùng giá.
+
+\subsection{Câu truy vấn 3 — Tổng hợp đơn đã thanh toán}
+\reportblock{Mục đích và dữ liệu đầu vào}
+Quản lý xem số lượng đơn và tổng tiền theo ngày đặt, kênh đặt trong khoảng thời gian đã chọn. Truy vấn lọc các đơn có trạng thái thanh toán phù hợp, GROUP BY ngày và kênh, sử dụng COUNT và SUM để tổng hợp.
+\input{generated/input_q03.tex}
+\sqlinput{sql/Q-P12-03.sql}{Câu lệnh Q-P12-03}
+\input{generated/result_q03.tex}
+\snapshot{img_06_q03}{Số đơn và tổng tiền theo ngày đặt, kênh đặt}{fig:q03}
+\reportblock{Nhận xét kết quả}
+Kết quả minh họa hai nhóm TaiQuay: ngày 20/10 có một đơn 52.000đ, ngày 21/10 có một đơn 50.000đ. Truy vấn phân nhóm theo \textbf{ngày đặt}, phục vụ phân tích đơn. Báo cáo dòng tiền theo ngày thu và ngày hoàn được xử lý riêng bởi thủ tục ở Mục~\ref{sec:revenue}; hai cách phân nhóm không được đồng nhất.
+
+\subsection{Câu truy vấn 4 — Số ca và tổng thời lượng trực}
+\reportblock{Mục đích và dữ liệu đầu vào}
+Quản lý thống kê số ca và số giờ làm việc của từng nhân viên. PHAN\_CONG\_TRUC cho phép một nhân viên trực cùng một ca tại nhiều khu vực, nên phải khử trùng cặp nhân viên–ca trước khi nối với CA\_TRUC và cộng thời lượng.
+\input{generated/input_q04.tex}
+\sqlinput{sql/Q-P12-04.sql}{Câu lệnh Q-P12-04}
+\input{generated/result_q04.tex}
+\snapshot{img_07_q04}{Kết quả tổng hợp ca trực sau khi khử trùng phân công}{fig:q04}
+\reportblock{Nhận xét kết quả}
+TK03 được phân công CA01 tại KV01 và KV02 nhưng chỉ được tính một ca 5 giờ. TK07 có hai ca khác nhau nên được tính 10 giờ. Nếu cộng trực tiếp từng dòng phân công, thời lượng của TK03 sẽ bị nhân đôi.
+
+\subsection{Câu truy vấn 5 — Hội viên có số dư trên mức trung bình}
+\reportblock{Mục đích và dữ liệu đầu vào}
+Truy vấn hỗ trợ xem nhóm hội viên có số dư cao hơn mức trung bình của các hội viên đã phát sinh giao dịch ví thành công. Truy vấn lồng trong cùng xác định tập mã hội viên đủ điều kiện; lớp tiếp theo tính AVG; truy vấn ngoài so sánh số dư từng hội viên với ngưỡng đó.
+\input{generated/input_q05.tex}
+\sqlinput{sql/Q-P12-05.sql}{Câu lệnh Q-P12-05}
+\input{generated/result_q05.tex}
+\snapshot{img_08_q05}{Hội viên có số dư vượt trung bình của nhóm đã giao dịch}{fig:q05}
+\reportblock{Nhận xét kết quả}
+Tập tính trung bình trong dữ liệu minh họa gồm TK02 với 100.000đ và TK09 với 250.000đ, cho ngưỡng 175.000đ. Kết quả trả TK09. Hội viên có nhiều giao dịch không bị đếm lặp khi xác định tập thành viên qua IN. Nếu tập đủ điều kiện rỗng, AVG trả NULL và phép so sánh không chọn dòng nào.

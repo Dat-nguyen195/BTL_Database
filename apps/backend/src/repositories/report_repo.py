@@ -1,5 +1,18 @@
 """Báo cáo quản lý (Q05–Q08) theo query_catalog.md và api_contract.md."""
+import json
 from typing import Any, Dict, List, Optional
+
+
+def get_daily_revenue(conn, from_date: str, to_date: str):
+    cursor = conn.cursor()
+    try:
+        cursor.callproc('sp_bao_cao_doanh_thu_ngay', (from_date, to_date))
+        result_sets = [result.fetchall() for result in cursor.stored_results()]
+        if len(result_sets) != 1 or len(result_sets[0]) != 1 or len(result_sets[0][0]) != 1:
+            raise ValueError('Unexpected daily revenue procedure result')
+        return json.loads(result_sets[0][0][0])
+    finally:
+        cursor.close()
 
 
 def get_revenue_report(conn, from_date: str, to_date: str) -> Dict[str, Any]:

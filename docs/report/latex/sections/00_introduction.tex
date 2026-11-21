@@ -1,0 +1,38 @@
+% !TeX root = ../main.tex
+\chapter*{Giới thiệu}\addcontentsline{toc}{chapter}{Giới thiệu}
+\section*{Bối cảnh và bài toán}
+Một quán Net cần theo dõi đồng thời tình trạng máy trạm, thời gian sử dụng, số dư ví hội viên, đơn dịch vụ và hàng tồn. Các hoạt động này liên quan trực tiếp với nhau: một phiên chơi gắn với máy và người chơi; tiền dịch vụ có thể được thanh toán bằng ví; việc tiếp nhận đơn làm thay đổi tồn; còn quyết toán phiên phải tạo chứng từ và giải phóng máy. Nếu dữ liệu được cập nhật rời rạc, hệ thống có thể phát sinh thu trùng, tổng đơn sai hoặc tồn không khớp.
+
+Bài tập lớn tiếp nối mô hình BTL1 của nhóm, chuyển thiết kế thực thể–liên kết thành lược đồ quan hệ trên MySQL. Trọng tâm là lựa chọn nơi thực thi ràng buộc, hiện thực các thao tác SQL và kiểm tra bằng dữ liệu có thể đối chiếu. Lược đồ duy trì 23 bảng; các bổ sung ở mức vật lý như cột sinh, chỉ mục và trigger phục vụ tính toàn vẹn và hiệu quả truy vấn.
+
+\section*{Mục tiêu và phạm vi thực hiện}
+\begin{itemize}
+\item Xây dựng các bảng, khóa và miền dữ liệu phù hợp với thiết kế BTL1; minh họa việc từ chối dữ liệu vi phạm.
+\item Hiện thực năm truy vấn theo ba nhóm kỹ thuật của mẫu: truy vấn lọc/sắp xếp, truy vấn nhóm/tổng hợp và truy vấn lồng.
+\item Xây dựng thủ tục CRUD, trigger, thủ tục báo cáo và hàm; mô tả đầu vào, đầu ra, điều kiện và quá trình xử lý.
+\item Chuẩn bị dữ liệu, câu lệnh và kết quả DBMS để kiểm chứng; tích hợp ứng dụng Flask cho ba luồng vận hành đã triển khai.
+\end{itemize}
+
+Phần ứng dụng trong báo cáo minh họa sự phối hợp giữa SQL và giao dịch ở backend. Các API hủy/hoàn, quản trị danh mục đầy đủ và điều khiển máy vật lý chưa thuộc phạm vi demo hiện hành. Những giới hạn này được phân tích ở Phần~\ref{chap:verification}.
+
+\section*{Môi trường và phương pháp kiểm chứng}
+Nguồn SQL sử dụng MySQL Community Server 8.4.13 và InnoDB. Mã định danh dùng bộ so sánh \code{ascii_bin}; văn bản nghiệp vụ dùng \code{utf8mb4_0900_as_cs}. Tiền được biểu diễn theo VND nguyên. Backend sử dụng Python/Flask, giao diện sử dụng HTML/CSS/JavaScript.
+
+Các câu SQL trong báo cáo được đồng bộ từ mã nguồn dự án. Hình DBMS cũ và ảnh MySQL CLI ngày 20/11/2026 được phân biệt theo hồ sơ minh chứng; các kết quả quan trọng có câu lệnh và đầu ra tương ứng. Các lưu đồ TikZ được giữ ở dạng vector. Kết quả kiểm thử hiện hành gồm 113 ca thực hiện ngày 21/11/2026 trên MySQL 8.4.13 riêng. Phụ lục~\ref{app:vscode-demo} ghi cách chạy SQLTools và đối chiếu ba luồng ứng dụng.
+
+\section*{Cấu trúc báo cáo}
+\begin{table}[H]\centering\small\caption{Ánh xạ nội dung với mẫu báo cáo Phần 1–2–3}
+\begin{tabularx}{\linewidth}{@{}P{30mm}YP{27mm}@{}}\toprule
+\textbf{Mục theo mẫu}&\textbf{Nội dung thực hiện}&\textbf{Vị trí}\\\midrule
+1.1 Tạo bảng và ràng buộc&DDL, khóa, miền dữ liệu và minh chứng kiểm tra&Mục~\ref{sec:schema}\\
+1.2 Chỉ mục&Nhu cầu truy vấn, lệnh tạo và đo trước/sau&Mục~\ref{sec:index}\\
+1.3 Truy vấn&Hai truy vấn cơ bản, hai tổng hợp, một lồng&Mục~\ref{sec:queries}\\
+2.1 CRUD&INSERT, UPDATE, DELETE trên KHU\_VUC&Mục~\ref{sec:crud}\\
+2.2 Trigger&Bảo vệ biên lai và duy trì tổng tiền đơn&Mục~\ref{sec:triggers}\\
+2.3 Thủ tục&Doanh thu ngày và phân loại tồn&Mục~\ref{sec:procedures}\\
+2.4 Hàm&Tổng chi ví ròng và tổng tiền đơn&Mục~\ref{sec:functions}\\
+3. Hiện thực ứng dụng&Ba màn hình gọi procedure và trigger&Phần~\ref{chap:application}\\
+4. Phần thêm&Kiến trúc, kiểm thử và đánh giá&Phần~\ref{chap:verification}\\
+Bảng kê và đánh giá&Phân công từng nội dung; bảng giảng viên&Phụ lục~\ref{app:assignment}\\
+EER và dữ liệu mẫu&Mô hình cập nhật; các bảng dữ liệu liên quan&Phụ lục~\ref{app:eer},~\ref{app:data}\\\bottomrule
+\end{tabularx}\end{table}

@@ -1,5 +1,5 @@
 let csrf;
-export async function api(path, body) {
+export async function api(path, body, method = 'POST') {
   if (!csrf) {
     const r = await fetch('/api/v1/auth/csrf');
     const data = await r.json();
@@ -7,7 +7,7 @@ export async function api(path, body) {
     csrf = data.data.CsrfToken;
   }
   const response = await fetch('/api/v1' + path, body === undefined ? {} : {
-    method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRF-Token': csrf}, body: JSON.stringify(body)
+    method, headers: {'Content-Type': 'application/json', 'X-CSRF-Token': csrf}, body: JSON.stringify(body)
   });
   const result = await response.json();
   if (!response.ok) {

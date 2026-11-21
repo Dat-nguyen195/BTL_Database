@@ -1,0 +1,36 @@
+% !TeX root = ../main.tex
+\subsection{Phép đo ix\_dich\_vu\_filter}
+Màn hình đặt dịch vụ: lọc thực đơn theo nhóm, trạng thái và giá.
+\sqlinput{sql/measure_ix_dich_vu_filter.sql}{Truy vấn và lệnh tạo chỉ mục}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_dich_vu_filter_before.png}\caption{MySQL CLI: kế hoạch trước chỉ mục ix\_dich\_vu\_filter}\label{fig:index5-ix_dich_vu_filter-before}\end{figure}
+\sqlinput{sql/measure_ix_dich_vu_filter_before.txt}{EXPLAIN ANALYZE trước khi tạo chỉ mục}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_dich_vu_filter_after.png}\caption{MySQL CLI: kế hoạch sau chỉ mục ix\_dich\_vu\_filter}\label{fig:index5-ix_dich_vu_filter-after}\end{figure}
+\sqlinput{sql/measure_ix_dich_vu_filter_after.txt}{EXPLAIN ANALYZE sau khi tạo chỉ mục}
+\subsection{Phép đo ix\_don\_thoi\_diem}
+Chức năng thống kê đơn theo thiết kế: tìm đơn theo khoảng ngày đặt.
+\sqlinput{sql/measure_ix_don_thoi_diem.sql}{Truy vấn và lệnh tạo chỉ mục}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_don_thoi_diem_before.png}\caption{MySQL CLI: kế hoạch trước chỉ mục ix\_don\_thoi\_diem}\label{fig:index5-ix_don_thoi_diem-before}\end{figure}
+\sqlinput{sql/measure_ix_don_thoi_diem_before.txt}{EXPLAIN ANALYZE trước khi tạo chỉ mục}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_don_thoi_diem_after.png}\caption{MySQL CLI: kế hoạch sau chỉ mục ix\_don\_thoi\_diem}\label{fig:index5-ix_don_thoi_diem-after}\end{figure}
+\sqlinput{sql/measure_ix_don_thoi_diem_after.txt}{EXPLAIN ANALYZE sau khi tạo chỉ mục}
+\subsection{Phép đo ix\_bien\_lai\_thanh\_toan}
+Màn hình doanh thu: tìm biên lai theo thời điểm thanh toán.
+\sqlinput{sql/measure_ix_bien_lai_thanh_toan.sql}{Truy vấn và lệnh tạo chỉ mục}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_bien_lai_thanh_toan_before.png}\caption{MySQL CLI: kế hoạch trước chỉ mục ix\_bien\_lai\_thanh\_toan}\label{fig:index5-ix_bien_lai_thanh_toan-before}\end{figure}
+\sqlinput{sql/measure_ix_bien_lai_thanh_toan_before.txt}{EXPLAIN ANALYZE trước khi tạo chỉ mục}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_bien_lai_thanh_toan_after.png}\caption{MySQL CLI: kế hoạch sau chỉ mục ix\_bien\_lai\_thanh\_toan}\label{fig:index5-ix_bien_lai_thanh_toan-after}\end{figure}
+\sqlinput{sql/measure_ix_bien_lai_thanh_toan_after.txt}{EXPLAIN ANALYZE sau khi tạo chỉ mục}
+\subsection{Phép đo ix\_vi\_nguoi\_thoi\_diem}
+Chức năng lịch sử ví theo thiết kế: tìm giao dịch hội viên theo thời gian.
+\sqlinput{sql/measure_ix_vi_nguoi_thoi_diem.sql}{Truy vấn và lệnh tạo chỉ mục}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_vi_nguoi_thoi_diem_before.png}\caption{MySQL CLI: kế hoạch trước chỉ mục ix\_vi\_nguoi\_thoi\_diem}\label{fig:index5-ix_vi_nguoi_thoi_diem-before}\end{figure}
+\sqlinput{sql/measure_ix_vi_nguoi_thoi_diem_before.txt}{EXPLAIN ANALYZE trước khi tạo chỉ mục}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_vi_nguoi_thoi_diem_after.png}\caption{MySQL CLI: kế hoạch sau chỉ mục ix\_vi\_nguoi\_thoi\_diem}\label{fig:index5-ix_vi_nguoi_thoi_diem-after}\end{figure}
+\sqlinput{sql/measure_ix_vi_nguoi_thoi_diem_after.txt}{EXPLAIN ANALYZE sau khi tạo chỉ mục}
+\subsection{Phép đo ix\_ca\_khoang}
+Màn hình báo cáo lịch ca: tìm các ca giao với khoảng thời gian cần xem.
+\sqlinput{sql/measure_ix_ca_khoang.sql}{Truy vấn và lệnh tạo chỉ mục}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_ca_khoang_before.png}\caption{MySQL CLI: kế hoạch trước chỉ mục ix\_ca\_khoang}\label{fig:index5-ix_ca_khoang-before}\end{figure}
+\sqlinput{sql/measure_ix_ca_khoang_before.txt}{EXPLAIN ANALYZE trước khi tạo chỉ mục}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_ca_khoang_after.png}\caption{MySQL CLI: kế hoạch sau chỉ mục ix\_ca\_khoang}\label{fig:index5-ix_ca_khoang-after}\end{figure}
+\sqlinput{sql/measure_ix_ca_khoang_after.txt}{EXPLAIN ANALYZE sau khi tạo chỉ mục}

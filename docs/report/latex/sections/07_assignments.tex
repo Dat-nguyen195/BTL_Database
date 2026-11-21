@@ -1,0 +1,40 @@
+% !TeX root = ../main.tex
+\chapter{BẢNG KÊ NHIỆM VỤ VÀ ĐÁNH GIÁ}\label{app:assignment}
+\section{Bảng kê nhiệm vụ}\label{sec:assignment-tasks}
+Mã mục theo bảng kê trong mẫu báo cáo. Dấu x chỉ người phụ trách từng nhiệm vụ.
+\begin{table}[H]\small\centering\caption{Danh sách thành viên và tỷ lệ đóng góp}
+\begin{tabularx}{\linewidth}{@{}lYc@{}}\toprule
+\textbf{MSSV}&\textbf{Họ và tên}&\textbf{Tỷ lệ đóng góp}\\\midrule
+2410709&Nguyễn Thành Đạt&\contribution{2410709}\\
+2410694&Nguyễn Minh Đạt&\contribution{2410694}\\
+2410696&Nguyễn Phúc Bảo Đạt&\contribution{2410696}\\
+2413095&Nguyễn Hữu Tây&\contribution{2413095}\\
+2413181&Trần Tiến Thành&\contribution{2413181}\\\bottomrule
+\end{tabularx}\end{table}
+
+\begingroup
+\small\setlength{\tabcolsep}{2.5pt}\setlength{\LTpost}{0pt}\renewcommand{\arraystretch}{1.10}
+\input{generated/team_assignment_rows.tex}
+\begin{longtable}{@{}P{15.5mm}P{65.5mm}*{5}{>{\centering\arraybackslash}p{13.6mm}}@{}}
+\caption{Bảng kê người phụ trách từng nội dung}\\\toprule
+\textbf{Mục} & \textbf{Nội dung nhiệm vụ} & \input{generated/team_assignment_header.tex}\\\midrule\endfirsthead
+\toprule\textbf{Mục} & \textbf{Nội dung nhiệm vụ (tiếp)} & \input{generated/team_assignment_header.tex}\\\midrule\endhead
+\bottomrule\endfoot
+\teamassignmentrows
+\end{longtable}
+\endgroup
+
+\clearpage
+\section{Đánh giá của giáo viên}\label{sec:assignment-grading}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}cP{35mm}lcYP{11mm}P{11mm}P{11mm}@{}}\toprule
+\textbf{STT}&\textbf{Họ tên}&\textbf{MSSV}&\textbf{\shortstack{\% tổng điểm\\đề xuất}}&
+\textbf{\shortstack[l]{Nhận xét\\giảng viên}}&\textbf{\shortstack[l]{Điểm\\trừ}}&
+\textbf{\shortstack[l]{Điểm\\cộng}}&\textbf{\shortstack[l]{Tổng\\cộng}}\\\midrule
+\rule[-10mm]{0pt}{22mm}1&Nguyễn Thành Đạt&2410709&\contribution{2410709}&&&&\\\midrule
+\rule[-10mm]{0pt}{22mm}2&Nguyễn Minh Đạt&2410694&\contribution{2410694}&&&&\\\midrule
+\rule[-10mm]{0pt}{22mm}3&Nguyễn Phúc Bảo Đạt&2410696&\contribution{2410696}&&&&\\\midrule
+\rule[-10mm]{0pt}{22mm}4&Nguyễn Hữu Tây&2413095&\contribution{2413095}&&&&\\\midrule
+\rule[-10mm]{0pt}{22mm}5&Trần Tiến Thành&2413181&\contribution{2413181}&&&&\\\bottomrule
+\end{tabularx}
+\end{table}

@@ -4,6 +4,7 @@ let user;
 const keys = new Map();
 function value(id) { return Object.fromEntries(new FormData($(id))); }
 const labels={MaPhien:'Mã phiên',MaMay:'Máy',MaNguoiChoi:'Hội viên',MaDonHang:'Mã đơn',MaPhieuKho:'Mã phiếu',MaDichVu:'Mã dịch vụ',TenDichVu:'Dịch vụ',SoLuong:'Số lượng',DonGiaBan:'Đơn giá',ThanhTien:'Thành tiền',TongTien:'Tổng tiền',SoDuVi:'Số dư ví',SoDuKhaDung:'Có thể chi',TienGiuCho:'Tiền giờ giữ chỗ',CanUseUntil:'Hạn dùng',PhiHienTai:'Tiền giờ hiện tại',TrangThaiPhien:'Trạng thái phiên',TrangThaiPhucVu:'Phục vụ',TrangThaiThanhToan:'Thanh toán',TrangThaiPhieu:'Trạng thái phiếu',ThoiDiemBatDau:'Bắt đầu',ThoiDiemKetThuc:'Kết thúc',ThoiDiemThanhToan:'Đã thu lúc',TongDoanhThu:'Tổng doanh thu',LoaiDoanhThu:'Nguồn thu',TongTienGio:'Tiền giờ',TienNhan:'Tiền nhận',TienHoan:'Tiền hoàn',DonGiaGioApDung:'Giá giờ',TienNapTruoc:'Tiền nạp trước',TongTienTamTinh:'Tiền giờ tích lũy',TenMay:'Tên máy',TenDangNhap:'Tài khoản',KenhDat:'Kênh đặt',HinhThucDangNhap:'Loại phiên',HinhThucThanhToan:'Cách thanh toán',SoLuongTon:'Tồn kho',TonHienTai:'Tồn hiện tại',TongNhap:'Nhập kho',TongXuatHuy:'Xuất hủy',TongBan:'Đã bán',BienDongRong:'Thay đổi tồn',ChenhLechKiemKe:'Lệch kiểm kê',SoLuongSoSach:'Tồn sổ sách',SoLuongThucTe:'Đếm thực tế',SoLuongChenhLech:'Chênh lệch',DonGiaVon:'Giá vốn',GhiChuLyDo:'Lý do',LoaiPhieu:'Loại phiếu',SoTien:'Số tiền',PhuongThucGD:'Phương thức',Ngay:'Ngày',Kenh:'Kênh',SoGiaoDich:'Số giao dịch',Lines:'Chi tiết',BienLai:'Biên lai',ChiTiet:'Chi tiết',Phien:'Phiên',Don:'Đơn',MaNhanVienXuLy:'Nhân viên',MaNhanVienThu:'Người thu',ThoiDiemLap:'Lập lúc',ThoiDiemDat:'Đặt lúc',ThoiDiemGhiSo:'Ghi sổ lúc',ThoiDiemGD:'Giao dịch lúc',MaGiaoDich:'Mã giao dịch',TrangThaiGD:'Trạng thái',LoaiGiaoDich:'Giao dịch',MaBienLai:'Mã biên lai',TrangThaiBienLai:'Trạng thái biên lai',FromDate:'Từ ngày',ToDate:'Đến ngày',STTDong:'Dòng',MaNhanVien:'Nhân viên',MaCa:'Mã ca',TenCa:'Ca',ChongGio:'Chồng giờ',MaKhuVuc:'Khu vực',TenKhuVuc:'Tên khu',GhiChuNhiemVu:'Nhiệm vụ'};
+Object.assign(labels,{ThuTienMay:'Thu tiền máy',ThuDichVu:'Thu dịch vụ',HoanDichVu:'Hoàn dịch vụ',DoanhThuRong:'Doanh thu ròng'});
 function readable(data,depth=0){
   const pad='  '.repeat(depth);
   if(Array.isArray(data)) return data.length?data.map((x,i)=>`${pad}${i+1}.\n${readable(x,depth+1)}`).join('\n'):`${pad}Chưa có dữ liệu.`;
@@ -48,15 +49,31 @@ async function signedIn(identity) {
   user=identity;$('#login-panel').hidden=true;$('#dashboard').hidden=false;$('#logout').hidden=false;
   $('#account').textContent=`${user.TenDangNhap} · ${user.roles.join(', ')}`;
   for(const element of document.querySelectorAll('[data-staff]')) element.hidden=!element.dataset.staff.split(',').some(x=>user.roles.includes(x));
+  selectManagementScreen(user.roles.includes('QuanLy') ? 'area' : 'lines');
   if(!user.roles.some(x=>['QuanLy','ThuNgan'].includes(x))) {
     $('#session-form [name=MaNguoiChoi]').value=user.MaTaiKhoan;
     $('#session-form [name=MaNguoiChoi]').readOnly=true;
   }
   await refresh();notice('Đã đăng nhập.');
 }
+function selectManagementScreen(screen) {
+  $('#area-screen').hidden=screen!=='area' || !user.roles.includes('QuanLy');
+  $('#order-lines-screen').hidden=screen!=='lines' || !user.roles.some(x=>['ThuNgan','QuanLy'].includes(x));
+}
+$('#open-areas').onclick=()=>selectManagementScreen('area');
+$('#open-lines').onclick=()=>selectManagementScreen('lines');
 bind('#login-form',async data=>signedIn((await api('/auth/login',data)).data));
 $('#logout').onclick=()=>run(async()=>{await api('/auth/logout',{});location.reload();});
 $('#refresh').onclick=()=>run(refresh);
+$('#areas-refresh').onclick=()=>run(async()=>show('#areas-list',(await api('/areas')).data));
+bind('#area-form',async data=>{show('#areas-list',(await api('/areas',data)).data);notice('Đã thêm khu vực.');});
+$('#area-update').onclick=()=>run(async()=>{const d=value('#area-form');const key=d.MaKhuVuc;delete d.MaKhuVuc;show('#areas-list',(await api('/areas/'+encodeURIComponent(key),d,'PATCH')).data);notice('Đã cập nhật khu vực.');});
+$('#area-delete').onclick=()=>run(async()=>{const d=value('#area-form');show('#areas-list',(await api('/areas/'+encodeURIComponent(d.MaKhuVuc),{},'DELETE')).data);notice('Đã xóa khu vực.');});
+async function editLine(method) {const d=value('#line-form');const path='/orders/'+encodeURIComponent(d.MaDonHang)+'/lines/'+encodeURIComponent(d.MaDichVu);result('#line-result',await api(path,method==='DELETE'?{}:{SoLuong:Number(d.SoLuong)},method));}
+$('#line-read').onclick=()=>run(async()=>{const d=value('#line-form');show('#line-result',(await api('/orders/'+encodeURIComponent(d.MaDonHang))).data);});
+bind('#line-form',async()=>editLine('POST'));
+$('#line-update').onclick=()=>run(()=>editLine('PATCH'));
+$('#line-delete').onclick=()=>run(()=>editLine('DELETE'));
 for(const button of document.querySelectorAll('[data-new]'))button.onclick=()=>{keys.delete('#'+button.dataset.new);notice('Đã tạo ngữ cảnh yêu cầu mới.');};
 bind('#session-form',async data=>{
   data.MaNguoiChoi=data.MaNguoiChoi||null;data.TienNapTruoc=Number(data.TienNapTruoc);

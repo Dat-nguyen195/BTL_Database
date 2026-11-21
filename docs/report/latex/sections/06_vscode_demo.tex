@@ -1,0 +1,42 @@
+% !TeX root = ../main.tex
+\chapter{Tổng duyệt MySQL trong VS Code}\label{app:vscode-demo}
+\section{Cài đặt và thứ tự trình bày}
+\begin{enumerate}
+\item Trước buổi học, dùng mysql CLI nạp \path{scripts/run.sql} để tạo schema mới, rồi tạo tài khoản runtime và thực hành bằng \path{database/00_bootstrap/01_vscode_accounts.sql}. Bộ cài dựng bảng, CHECK, FK, chỉ mục, routine và trigger trước khi mở giao dịch nạp seed. DDL MySQL tự commit.
+\item Nếu cần nâng cấp, sao lưu và chọn schema bản sao trước khi chạy \path{database/migrations/01_p3_upgrade.sql}. Hai lượt nâng cấp trên schema cài từ bộ SQL cũ giữ nguyên tất cả hàng và giá trị gốc của 23 bảng. Hai đơn mẫu giữ \code{YeuCauTao} là NULL. Chi tiết tại \path{evidence/dbms/vscode_20261121/migration_cli.txt}.
+\item Khi trình bày Phần 1–2, mở các file đánh số trong \path{database/demo/} và năm truy vấn ở \path{database/05_queries/}. Với mỗi ca lỗi, chạy một câu và đọc lại dữ liệu. Log mysql CLI cho ca đúng và ca lỗi nằm trong \path{evidence/dbms/vscode_20261121/demo_cli.txt}.
+\item Khởi động web một lần từ cấu hình Run and Debug của VS Code, dùng cùng schema với SQLTools. Đối chiếu A/B/C theo \path{database/demo/09_web_doi_chieu.sql}.
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{assets/vscode/01_metadata.png}
+\caption{Cửa sổ VS Code xác nhận phiên bản MySQL, schema và tài khoản runtime. Các tab kế tiếp hiển thị metadata của bảng, CHECK và routine.}
+\label{fig:vscode-metadata}
+\end{figure}
+
+\section{Kết quả thao tác SQLTools}
+SQLTools 0.28.6 với driver MySQL 0.6.7 trả nhiều tab kết quả cho một vùng chứa nhiều câu. Thử gửi \code{DELIMITER} báo lỗi cú pháp từ MySQL, nên phần cài và định nghĩa routine chạy trong mysql CLI. Trong phép thử lab, hai lần chạy liên tiếp dùng cùng \code{CONNECTION_ID()}, đọc thấy giá trị chưa chốt mà kết nối độc lập chưa thấy. Sau \code{ROLLBACK}, giá trị trở về ban đầu. Một vùng chạy có câu lỗi ở giữa dừng ở đó trong phép thử biến phiên. Hai khối T1/T2 của kịch bản dùng một batch CLI để giữ cùng kết nối từ đầu đến rollback.
+
+\section{Đối chiếu web trên schema cài từ SQL}
+SQLTools đọc khu vực trước và sau các thao tác A. Với B, số lượng chi tiết và tổng đầu đơn lần lượt là 1 dòng/15.000, 2 dòng/39.000, 2 dòng/27.000 và 1 dòng/15.000. Sau tiếp nhận, yêu cầu thêm bị từ chối và dữ liệu giữ nguyên. Với C, kết quả CALL đúng cả năm trường theo từng ngày khi đối chiếu với dữ liệu web.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{assets/vscode/zip_B_inserted.png}
+\caption{SQLTools đọc đầu đơn và hai dòng chi tiết sau thao tác thêm trên web. Tổng đầu đơn là 39.000 đồng.}
+\label{fig:vscode-order}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{assets/vscode/zip_C_revenue.png}
+\caption{Cùng câu CALL trong VS Code dùng để so sánh với dữ liệu doanh thu qua web.}
+\label{fig:vscode-revenue}
+\end{figure}
+SQL thực thi và kết quả đối chiếu ở \path{evidence/dbms/vscode_20261121/zip_web.sql} và \path{evidence/dbms/vscode_20261121/zip_web.json}.
+
+\begin{table}[H]\centering\small
+\caption{Doanh thu theo ngày trên seed. Web và SQLTools khớp cả năm trường.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+\textbf{Ngày} & \textbf{Thu tiền máy} & \textbf{Thu dịch vụ} & \textbf{Hoàn dịch vụ} & \textbf{Doanh thu ròng}\\\midrule
+20/10/2026 & 15.000 & 52.000 & 0 & 67.000\\
+21/10/2026 & 0 & 50.000 & 0 & 50.000\\
+22/10/2026 & 0 & 0 & 0 & 0\\\bottomrule
+\end{tabular}
+\end{table}

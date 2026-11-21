@@ -14,20 +14,15 @@ MySQL 8.4.13/InnoDB; giữ 23 bảng nghiệp vụ từ BTL1. SQL nguồn đư�
 | `07_functions/` | Hàm nghiệp vụ và hai hàm P1–2 |
 | `08_triggers/` | Trạng thái/lịch sử và tổng tiền đơn từ chi tiết |
 
-## Cài mới
+## Cài mới và nâng cấp bằng mysql CLI
 
-Cách thuận tiện nhất: chạy `scripts/start_backend_demo.py` theo README gốc. Với MySQL đã có, nạp cấu hình riêng từ `.env` rồi dùng tài khoản có quyền tạo database/user/routine/trigger:
+`scripts/run.sql` là bộ cài độc lập cho schema mới `quan_net_btl2_vscode`. Chạy trong mysql batch, không dùng `--force`. Thứ tự là schema → constraints → indexes → functions → procedures → triggers → seed. MySQL tự commit DDL. Seed chạy trong một giao dịch riêng và gồm đầy đủ dữ liệu P1–2. Cài xong sẽ trả về 23 bảng.
 
-```bash
-set -a
-. ./.env
-set +a
-apps/backend/.venv/bin/python scripts/bootstrap_backend.py --database quan_net_btl2_moi --create-app-user --p12
-```
+`00_bootstrap/01_vscode_accounts.sql` cấp quyền runtime và lab riêng cho schema đó. `migrations/01_p3_upgrade.sql` nâng cấp schema BTL2 chọn trước qua `--database`. Chạy lại được. Xem [hướng dẫn từng bước](../docs/demo/Huong_dan_demo_MySQL_SQLTools.md) để xác minh quyền và trạng thái khi gặp lỗi.
 
-CLI từ chối ghi đè database đã tồn tại. Thứ tự cài: schema → constraints → indexes → functions → procedures → triggers → seed. DDL có thể implicit commit; database cài lỗi cần được kiểm tra riêng, không coi bootstrap là giao dịch DDL nguyên tử.
+`demo/` chứa script trình bày theo rubric, gồm dữ liệu đọc trước/sau và ca sai chạy riêng. Nguồn năm truy vấn đặt tại `05_queries/`. Trên seed sạch, Q04 trả TK03 một ca/năm giờ và Q05 trả TK09 số dư 250.000đ.
 
-Seed P1–2 có hai đơn DH_P12_01/DH_P12_02 và dữ liệu liên quan. Trên seed sạch, Q04 trả TK03 một ca/năm giờ; Q05 trả TK09 số dư 250.000đ. Chạy `scripts/seed_demo_p12.py` lần hai giữ nguyên bộ dữ liệu đầy đủ và từ chối bộ dữ liệu một phần.
+Sau khi sửa SQL nguồn, chạy `python3 scripts/build_sql_bundles.py` từ gốc repo. Dùng `--check` để phát hiện chênh lệch trong bộ cài và migration. Python chỉ cần khi sinh lại bundle. Các file SQL đã sinh chạy trực tiếp bằng mysql client.
 
 ## Giao dịch và quyền
 
@@ -35,4 +30,4 @@ Service giữ ranh giới giao dịch; routine không tự COMMIT/ROLLBACK. Runt
 
 Thiết kế chi tiết ở `docs/design/`; ca kiểm tra tại `tests/sql/`, `tests/integration/` và `tests/api/`. Minh chứng cuối tại `evidence/final_verification/` và `evidence/dbms/`.
 
-Bộ cài dành cho database mới. Nâng cấp database bên ngoài cần migration riêng. API demo chưa bao gồm hủy/hoàn hoặc CRUD quản trị đầy đủ; không suy diễn rằng mọi thao tác SQL quản trị đều đã được bảo vệ/kiểm thử bởi API.
+API demo chưa bao gồm hủy/hoàn hoặc CRUD quản trị đầy đủ; không suy diễn rằng mọi thao tác SQL quản trị đều đã được bảo vệ/kiểm thử bởi API.

@@ -1,0 +1,9 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[flow]
+\node[start] (ui) {FE: đọc đơn và thêm/sửa/xóa dòng};
+\node[process,below=5mm of ui] (route) {HTTP: /orders/\{ma\}/lines/\{dich\_vu\}};
+\node[process,below=5mm of route] (service) {BE: quyền, khóa phiên/đầu đơn/dịch vụ, kiểm tra trạng thái};
+\node[process,below=5mm of service] (db) {MySQL: thủ tục ghi chi tiết; BEFORE và AFTER trigger T2};
+\node[start,below=5mm of db] (ret) {Commit và đọc lại đầu/dòng; lỗi thì rollback};
+\draw[arrow] (ui)--(route); \draw[arrow] (route)--(service); \draw[arrow] (service)--(db); \draw[arrow] (db)--(ret);
+\end{tikzpicture}

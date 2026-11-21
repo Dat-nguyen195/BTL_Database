@@ -4,6 +4,7 @@ from flask import Blueprint, g, request
 from src.auth import get_current_user, login_required, verify_csrf
 from src.errors import BadJsonError, make_success_response
 from src.services import (
+    area_service,
     inventory_service,
     order_service,
     session_service,
@@ -16,6 +17,25 @@ write_bp = Blueprint("write", __name__)
 def get_json_body() -> dict:
     from src.validation import json_body
     return json_body(request)
+
+
+@write_bp.route('/areas', methods=['POST'])
+@login_required
+def create_area():
+    from src.validation import fields
+    verify_csrf()
+    body = get_json_body()
+    fields(body, {'MaKhuVuc', 'TenKhuVuc', 'MoTaViTri'}, {'MaKhuVuc', 'TenKhuVuc'})
+    key = body.pop('MaKhuVuc')
+    return make_success_response(area_service.change_area('insert', key, body, get_current_user()), request_id=g.request_id)
+
+
+@write_bp.route('/areas/<ma_khu_vuc>', methods=['PATCH', 'DELETE'])
+@login_required
+def change_area(ma_khu_vuc):
+    verify_csrf()
+    action = 'update' if request.method == 'PATCH' else 'delete'
+    return make_success_response(area_service.change_area(action, ma_khu_vuc, get_json_body(), get_current_user()), request_id=g.request_id)
 
 
 # 1. POST /sessions
@@ -94,6 +114,15 @@ def create_order():
 
 
 # 5. POST /orders/:MaDonHang/accept
+@write_bp.route('/orders/<ma_don_hang>/lines/<ma_dich_vu>', methods=['POST', 'PATCH', 'DELETE'])
+@login_required
+def edit_order_line(ma_don_hang, ma_dich_vu):
+    verify_csrf()
+    operation = {'POST': 'insert', 'PATCH': 'update', 'DELETE': 'delete'}[request.method]
+    data = order_service.edit_line(ma_don_hang, ma_dich_vu, operation, get_json_body(), get_current_user())
+    return make_success_response(data, request_id=g.request_id)
+
+
 @write_bp.route("/orders/<ma_don_hang>/accept", methods=["POST"])
 @login_required
 def accept_order(ma_don_hang):

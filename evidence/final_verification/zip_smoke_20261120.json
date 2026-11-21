@@ -1,0 +1,12 @@
+{
+  "mysql_version": "8.4.13",
+  "tables": 23,
+  "setup": "fresh extracted ZIP, isolated MySQL, seed P1-2",
+  "checks": {
+    "login": "PASS",
+    "area_crud": "PASS",
+    "line_insert_update_delete": "PASS",
+    "revenue_procedure_endpoint": "PASS",
+    "live_http": "PASS"
+  }
+}

@@ -1,0 +1,12 @@
++--------------------------------------+--------------------+----------------------+
+| TRIGGER_NAME                         | EVENT_MANIPULATION | EVENT_OBJECT_TABLE   |
++--------------------------------------+--------------------+----------------------+
+| tr_bien_lai_tien_may_update          | UPDATE             | BIEN_LAI_TIEN_MAY    |
+| tr_bien_lai_tien_may_delete          | DELETE             | BIEN_LAI_TIEN_MAY    |
+| tr_chi_tiet_goi_dich_vu_insert       | INSERT             | CHI_TIET_GOI_DICH_VU |
+| tr_chi_tiet_goi_dich_vu_update       | UPDATE             | CHI_TIET_GOI_DICH_VU |
+| tr_chi_tiet_goi_dich_vu_delete       | DELETE             | CHI_TIET_GOI_DICH_VU |
+| tr_chi_tiet_goi_dich_vu_after_insert | INSERT             | CHI_TIET_GOI_DICH_VU |
+| tr_chi_tiet_goi_dich_vu_after_update | UPDATE             | CHI_TIET_GOI_DICH_VU |
+| tr_chi_tiet_goi_dich_vu_after_delete | DELETE             | CHI_TIET_GOI_DICH_VU |
++--------------------------------------+--------------------+----------------------+
