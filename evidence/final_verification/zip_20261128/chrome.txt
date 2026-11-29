@@ -1,0 +1,38 @@
+[2026-11-28 16:05:51,283] INFO in __init__: package: mysql.connector.plugins
+[2026-11-28 16:05:51,283] INFO in __init__: plugin_name: caching_sha2_password
+[2026-11-28 16:05:51,283] INFO in __init__: AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+[2026-11-28 16:05:55,545] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:55] "GET / HTTP/1.1" 200 -
+[2026-11-28 16:05:55,560] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:55] "GET /src/main.js HTTP/1.1" 200 -
+[2026-11-28 16:05:55,587] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:55] "GET /src/services/api.js HTTP/1.1" 200 -
+[2026-11-28 16:05:55,600] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:55] "GET /api/v1/auth/csrf HTTP/1.1" 200 -
+[2026-11-28 16:05:55,606] WARNING in app: AppError [UNAUTHENTICATED] Chưa đăng nhập hoặc phiên làm việc đã hết hạn. (req=db38254b-59c3-46ec-9c06-c6086fa23d87)
+[2026-11-28 16:05:55,606] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:55] "[31m[1mGET /api/v1/auth/me HTTP/1.1[0m" 401 -
+[2026-11-28 16:05:55,611] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:55] "GET /favicon.ico HTTP/1.1" 200 -
+[2026-11-28 16:05:55,698] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:55] "GET /api/v1/auth/csrf HTTP/1.1" 200 -
+[2026-11-28 16:05:55,845] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:55] "POST /api/v1/auth/login HTTP/1.1" 200 -
+[2026-11-28 16:05:56,135] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:56] "GET /api/v1/services HTTP/1.1" 200 -
+[2026-11-28 16:05:56,140] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:56] "GET /api/v1/sessions HTTP/1.1" 200 -
+[2026-11-28 16:05:56,142] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:56] "GET /api/v1/orders HTTP/1.1" 200 -
+[2026-11-28 16:05:56,158] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:56] "GET /api/v1/workstations HTTP/1.1" 200 -
+[2026-11-28 16:05:56,205] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:56] "POST /api/v1/areas HTTP/1.1" 200 -
+Dữ liệu P1–2 đã tồn tại; giữ nguyên dữ liệu.
+SELECT TenKhuVuc FROM KHU_VUC [{'TenKhuVuc': 'Khu demo'}]
+[2026-11-28 16:05:56,352] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:56] "PATCH /api/v1/areas/KV99 HTTP/1.1" 200 -
+[2026-11-28 16:05:56,554] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:56] "DELETE /api/v1/areas/KV99 HTTP/1.1" 200 -
+SELECT MaKhuVuc FROM KHU_VUC []
+[2026-11-28 16:05:56,701] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:56] "[35m[1mPOST /api/v1/orders HTTP/1.1[0m" 201 -
+[2026-11-28 16:05:56,982] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:56] "GET /api/v1/workstations HTTP/1.1" 200 -
+[2026-11-28 16:05:57,029] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:57] "GET /api/v1/services HTTP/1.1" 200 -
+[2026-11-28 16:05:57,052] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:57] "GET /api/v1/sessions HTTP/1.1" 200 -
+[2026-11-28 16:05:57,054] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:57] "GET /api/v1/orders HTTP/1.1" 200 -
+[2026-11-28 16:05:57,076] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:57] "POST /api/v1/orders/OAD2B69A8435DC31B3EE/lines/DV02 HTTP/1.1" 200 -
+SELECT TongTien FROM DON_GOI_DICH_VU [{'TongTien': Decimal('39000')}]
+SELECT MaDichVu FROM CHI_TIET_GOI_DICH_VU [{'MaDichVu': 'DV01'}, {'MaDichVu': 'DV02'}]
+[2026-11-28 16:05:57,220] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:57] "PATCH /api/v1/orders/OAD2B69A8435DC31B3EE/lines/DV02 HTTP/1.1" 200 -
+SELECT TongTien FROM DON_GOI_DICH_VU [{'TongTien': Decimal('27000')}]
+SELECT MaDichVu FROM CHI_TIET_GOI_DICH_VU [{'MaDichVu': 'DV01'}, {'MaDichVu': 'DV02'}]
+[2026-11-28 16:05:57,438] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:57] "DELETE /api/v1/orders/OAD2B69A8435DC31B3EE/lines/DV02 HTTP/1.1" 200 -
+SELECT TongTien FROM DON_GOI_DICH_VU [{'TongTien': Decimal('15000')}]
+SELECT MaDichVu FROM CHI_TIET_GOI_DICH_VU [{'MaDichVu': 'DV01'}]
+[2026-11-28 16:05:57,581] INFO in _internal: 127.0.0.1 - - [28/Nov/2026 16:05:57] "GET /api/v1/reports/revenue-daily?FromDate=2026-10-20&ToDate=2026-10-22 HTTP/1.1" 200 -
+Verified Chrome on installed ZIP schema

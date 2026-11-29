@@ -1,0 +1,14 @@
+33cb8dd0488c61a64d61001539505b13d5a8847f1c403560123bfba64c6960a0 ../docs/report/latex/BTL2_L09_Nhom09_P1_P2_P3.pdf PASS
+4bd5c080e35451f550f59ebc4a4af9927f78c2644c7d9caced6409e1ffc2164e BTL2_L09_Nhom09_LaTeX.zip PASS
+fdd0ef1b2168e4fe22fbdd871dbe5d4c1646af88c644fe4565b698aee1033cbf BTL2_L09_Nhom09_BanGiao.zip PASS
+BTL2_L09_Nhom09_BanGiao.zip 702 files checked against manifest, CRC and working tree; no temporary/lock files. PASS
+Packed PDF == print PDF, SHA256 33cb8dd0488c61a64d61001539505b13d5a8847f1c403560123bfba64c6960a0
+Published SQLTools profiles: [('BTL2 runtime', 'quan_net_btl2_vscode', 13317), ('BTL2 lab', 'quan_net_btl2_vscode', 13317)]
+BTL2_L09_Nhom09_LaTeX.zip 236 files checked against manifest, CRC and working tree; no temporary/lock files. PASS
+9 README/demo guides; 211 relative links tested, including 4 heading anchors. PASS
+29 of 29 actual CLI images matched to PDF by dimensions and all pixel channels (color conversion tolerance 10/255). All 29 visually inspected.
+PDF: 127 pages, 'BTL2 L09 Nhóm 10' in extracted text: 0. Cover, TOC, revenue diagram, EER, sample images and grading tables rendered for visual inspection.
+Thêm 1 2410709 Kiểm thử tự động giao dịch trên MySQL
+Thêm 2 2410709 Lưu đồ TikZ cho thủ tục, hàm và trigger
+Thêm 3 2410709 Bộ đo chỉ mục có thể chạy lại
+Assignments: 35 total; 32 single x; open: ['YC 1', 'YC 2', 'YC 3'] ; contribution 5 x 20%. PASS

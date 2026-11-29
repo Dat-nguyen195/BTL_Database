@@ -1,0 +1,8 @@
+EXPLAIN
+-> Sort: d.GiaBanHienHanh DESC, d.MaDichVu  (actual time=2.5..2.53 rows=949 loops=1)
+    -> Stream results  (cost=618 rows=1898) (actual time=2.03..2.23 rows=949 loops=1)
+        -> Inner hash join (dvt.MaDonVi = d.MaDonVi)  (cost=618 rows=1898) (actual time=2.03..2.08 rows=949 loops=1)
+            -> Table scan on dvt  (cost=0.00106 rows=2) (actual time=0.00505..0.00592 rows=2 loops=1)
+            -> Hash
+                -> Index range scan on d using ix_dich_vu_filter over (MaNhomDV = 'NDV01' AND TrangThaiKinhDoanh = 'DangKinhDoanh' AND 10000 <= GiaBanHienHanh <= 50000), with index condition: ((d.MaNhomDV = 'NDV01') and (d.TrangThaiKinhDoanh = 'DangKinhDoanh') and (d.GiaBanHienHanh between 10000 and 50000))  (cost=427 rows=949) (actual time=0.204..1.88 rows=949 loops=1)
+

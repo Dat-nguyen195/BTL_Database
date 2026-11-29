@@ -1,0 +1,19 @@
+Nghiệm thu BTL2 L09 Nhóm 09 · 28/11/2026
+ZIP kiểm tra: BTL2_L09_Nhom09_BanGiao.zip
+SHA-256 ZIP: fdd0ef1b2168e4fe22fbdd871dbe5d4c1646af88c644fe4565b698aee1033cbf
+Máy kiểm tra: nguyen-dat-Thin-GF63-12VE (máy nghiệm thu local; chưa xác nhận thiết bị của từng thành viên).
+Giải nén ZIP, dùng MySQL 8.0.46 trên 127.0.0.1:13317, data directory độc lập. Các lệnh xuất phát từ thư mục bản giải nén.
+mysql --batch < scripts/run.sql; mysql < database/00_bootstrap/01_vscode_accounts.sql; chuẩn bị tài khoản lab/runtime của quan_net_btl2_vscode.
+python -m pytest tests -q --disable-warnings --junitxml=<log>/pytest.xml (Python venv đã có trên máy), cơ sở dữ liệu tạm riêng cho từng ca.
+Kết quả ZIP mới: 113 PASS, 0 FAIL, 0 ERROR, 0 SKIP; 324 cảnh báo. API 30, integration 60, SQL 17, E2E 5, đường dẫn minh chứng 1. Xem pytest.txt và pytest.xml.
+Smoke riêng: Chrome + Flask dùng runtime của đúng schema đã cài từ ZIP; đối chiếu MySQL qua ba luồng bằng tests/e2e/test_browser_p3.py. Xem chrome.txt và chrome/*.png.
+Đối chiếu seed, metadata, FK và hai biên DATEDIFF: xem sql.txt. Các lỗi được ghi ở đó là kết quả mong đợi.
+Thêm 1: test_old_order_must_reserve_current_session_hour_fee PASS (JUnit). Thêm 2: đã mở Hình 2.16 trang 46 và đối chiếu hai ca biên.
+Thêm 3: chạy scripts/benchmark_five_indexes.py từ bản sao script của ZIP trong thư mục tạm trên cùng máy MySQL; 30.000 hàng/bảng, 10 lần mỗi pha. Chi tiết tại five_index_benchmark.json; thời gian mới có thể khác Bảng 1.5 tr.13.
+ix_dich_vu_filter: 250 dòng, 10.982 → 1.817 ms; SHA-256 kết quả khớp trước/sau và khớp bản trong PDF.
+ix_don_thoi_diem: 720 dòng, 10.860 → 5.065 ms; SHA-256 kết quả khớp trước/sau và khớp bản trong PDF.
+ix_bien_lai_thanh_toan: 720 dòng, 12.312 → 4.507 ms; SHA-256 kết quả khớp trước/sau và khớp bản trong PDF.
+ix_vi_nguoi_thoi_diem: 112 dòng, 7.509 → 1.730 ms; SHA-256 kết quả khớp trước/sau và khớp bản trong PDF.
+ix_ca_khoang: 839 dòng, 8.736 → 4.544 ms; SHA-256 kết quả khớp trước/sau và khớp bản trong PDF.
+PDF 127 trang A4. Số in: danh sách thành viên i; doanh thu 46, chi tiết đơn 57, phần thêm 64, EER 67, đầu vào Q05 72, bảng kê 113, đánh giá 114.
+Chưa có thứ/tiết/phòng L09 và MSSV cho ba dòng A/B/C. Chưa có log hoặc ảnh để xác nhận máy của từng thành viên.

@@ -10,6 +10,17 @@ Phần 1 gồm lược đồ 23 bảng, ràng buộc, chỉ mục, seed và năm
 
 [Báo cáo PDF Phần 1–2–3](docs/report/latex/BTL2_L09_Nhom09_P1_P2_P3.pdf) · [Yêu cầu bài tập](docs/requirements/requirements.md) · [Bảng nghiệm thu và minh chứng](docs/demo/nghiem_thu_local.md)
 
+## Tìm nhanh trong dự án
+
+| Việc cần làm | Mở từ thư mục chứa README này |
+|---|---|
+| Cài MySQL và chạy demo SQL | [Bộ cài gồm schema, routine và seed](scripts/run.sql) · [SQL theo từng mục demo](database/demo/) |
+| Chạy web trong VS Code | [Hướng dẫn cấu hình và chạy](docs/demo/Huong_dan_demo_MySQL_SQLTools.md) · [Điểm khởi động Flask](apps/backend/run.py) · [Mã giao diện](apps/frontend/) |
+| Tập trình bày | [Kịch bản A/B/C](docs/demo/runbook.md) · [Hướng dẫn của năm thành viên](docs/demo/) |
+| Xem hoặc sửa báo cáo | [PDF định in](docs/report/latex/BTL2_L09_Nhom09_P1_P2_P3.pdf) · [Mở main.tex trong VS Code](docs/report/latex/main.tex) |
+| Tìm kết quả kiểm tra | [Mục lục minh chứng](evidence/README.md) · [Cách chạy lại test](tests/README.md) |
+| Lấy gói bàn giao từ repo | Trong `dist/`, lấy `BTL2_L09_Nhom09_BanGiao.zip`, `BTL2_L09_Nhom09_LaTeX.zip` và `SHA256SUMS`. Nếu đang đọc bản giải nén, dùng liên kết PDF ở trên. |
+
 ## Bắt đầu từ ZIP hoặc bản sao repo
 
 1. Giải nén ZIP bàn giao. Trong VS Code chọn **File → Open Folder…** và mở thư mục trực tiếp chứa README này, `apps/`, `database/` và `scripts/`.
@@ -21,7 +32,7 @@ Nếu kết nối, quyền hoặc dữ liệu chưa đúng, xem [mục xử lý 
 
 ## Hai lối vào demo
 
-- **Phần 1–2, SQL trực tiếp.** Mở [các script theo rubric](database/demo/) cho lược đồ, ràng buộc, chỉ mục, thủ tục, trigger và hàm. Năm truy vấn nằm trong [database/05_queries](database/05_queries/). Chọn câu trong SQLTools và chạy **Run Selected Query** (Ctrl+E, Ctrl+E). Dùng mysql CLI trong terminal VS Code cho DDL có `DELIMITER` và các ca T1/T2 chạy một mạch đến `ROLLBACK`. Phần SQL thủ công không cần Python.
+- **Phần 1–2, SQL trực tiếp.** Mở [các script theo rubric](database/demo/) cho lược đồ, ràng buộc, chỉ mục, thủ tục, trigger và hàm. Năm truy vấn nằm trong [database/05_queries](database/05_queries/). Chọn câu trong SQLTools và chạy **Run Selected Query** (Ctrl+E, Ctrl+E). Với ca T1/T2 đúng, chạy nguyên giao dịch theo [bài thực hành SQLTools](docs/demo/Huong_dan_demo_MySQL_SQLTools.md#3-kết-nối-sqltools-và-kiểm-tra). Bộ cài có `DELIMITER` dùng mysql CLI trong terminal VS Code. Phần SQL thủ công không cần Python.
 - **Phần 3, web và SQLTools.** Tạo venv, cài [requirements.lock](apps/backend/requirements.lock), sao chép `.env.example` thành `.env` nếu chưa có và điền cấu hình runtime của schema luyện tập. Chọn interpreter trong VS Code, sau đó vào **Run and Debug → BTL2: Chạy web (schema đã cài)** và nhấn **F5**. Mở **http://127.0.0.1:5000** hoặc cổng đã cấu hình. Đăng nhập web bằng tài khoản seed `admin` / `MatKhau123!`. Trình bày **A – Quản lý khu vực**, **B – Chi tiết đơn dịch vụ**, **C – Doanh thu theo ngày (thủ tục)** và đọc lại dữ liệu bằng [09_web_doi_chieu.sql](database/demo/09_web_doi_chieu.sql). Xem [các bước và số liệu mong đợi](docs/demo/runbook.md#khi-trình-bày).
 
 Nếu chỉ muốn thử web với Docker bằng quy trình khởi động nhanh cũ, dùng [lối khởi động bằng script trong runbook](docs/demo/runbook.md#lối-khởi-động-nhanh-có-sẵn). Script `start_backend_demo.py` có thể tự dựng MySQL ở cổng 13307, tạo schema `quan_net_btl2` và nạp seed lần đầu. Luồng SQLTools của buổi demo dùng schema luyện tập nêu trên.
@@ -30,13 +41,13 @@ Nếu chỉ muốn thử web với Docker bằng quy trình khởi động nhanh
 
 | Họ và tên | MSSV | Nội dung chính | Hướng dẫn |
 |---|---|---|---|
-| Nguyễn Thành Đạt | 2410709 | T2, hàm tổng đơn, tích hợp Flask và kiểm thử | [Demo Nguyễn Thành Đạt](docs/demo/Huong_dan_demo_Nguyen_Thanh_Dat.md) |
-| Nguyễn Minh Đạt | 2410694 | Danh tính và máy trạm, PK/UNIQUE/CHECK, Q01, CRUD khu vực và lưu đồ | [Demo Nguyễn Minh Đạt](docs/demo/Huong_dan_demo_Nguyen_Minh_Dat.md) |
-| Nguyễn Phúc Bảo Đạt | 2410696 | Chỉ mục vận hành, Q02–Q03, doanh thu ngày, kịch bản benchmark | [Demo Nguyễn Phúc Bảo Đạt](docs/demo/Huong_dan_demo_Nguyen_Phuc_Bao_Dat.md) |
+| Nguyễn Thành Đạt | 2410709 | T2, hàm tổng đơn, kiểm thử giao dịch, lưu đồ TikZ và bộ đo chỉ mục | [Demo Nguyễn Thành Đạt](docs/demo/Huong_dan_demo_Nguyen_Thanh_Dat.md) |
+| Nguyễn Minh Đạt | 2410694 | Danh tính và máy trạm, PK/UNIQUE/CHECK, Q01, CRUD khu vực | [Demo Nguyễn Minh Đạt](docs/demo/Huong_dan_demo_Nguyen_Minh_Dat.md) |
+| Nguyễn Phúc Bảo Đạt | 2410696 | Chỉ mục vận hành, Q02–Q03, doanh thu ngày | [Demo Nguyễn Phúc Bảo Đạt](docs/demo/Huong_dan_demo_Nguyen_Phuc_Bao_Dat.md) |
 | Nguyễn Hữu Tây | 2413095 | Dịch vụ, kho, ca, ví và FK, Q05, T1, hàm chi ví ròng | [Demo Nguyễn Hữu Tây](docs/demo/Huong_dan_demo_Nguyen_Huu_Tay.md) |
 | Trần Tiến Thành | 2413181 | Chỉ mục thực đơn và đo trước/sau, Q04, báo cáo tồn kho | [Demo Trần Tiến Thành](docs/demo/Huong_dan_demo_Tran_Tien_Thanh.md) |
 
-Nguồn phân công là [team_assignments.json](docs/report/latex/team_assignments.json), trình bày trong Phụ lục E của PDF. Tỷ lệ đóng góp hiện hành là **20% mỗi người**. Ba dòng A/B/C của Phần 3 còn chờ xác nhận người phụ trách. Các hướng dẫn cá nhân đánh dấu rõ phần ôn chéo.
+Nguồn phân công là [team_assignments.json](docs/report/latex/team_assignments.json), trình bày trong Phụ lục E của PDF. Tỷ lệ đóng góp là **20% mỗi người**. Phần 3 giao màn hình A cho Nguyễn Minh Đạt, B cho Nguyễn Thành Đạt và C cho Nguyễn Phúc Bảo Đạt.
 
 ## Kiểm thử và đóng gói
 
@@ -49,4 +60,4 @@ Nguồn phân công là [team_assignments.json](docs/report/latex/team_assignmen
 apps/backend/.venv/bin/python scripts/package_deliverables.py
 ```
 
-ZIP bàn giao, ZIP LaTeX và `SHA256SUMS` được tạo trong `dist/`. ZIP giữ cấu hình chạy web của repo. Các kết nối SQLTools lưu trên máy và file `.session.sql` không đi theo gói.
+Kiểm tra ba tệp đầu ra bằng `(cd dist && sha256sum -c SHA256SUMS)`. ZIP bàn giao kèm cấu hình chạy web và hai kết nối SQLTools mẫu hỏi mật khẩu. Cấu hình kết nối cá nhân, `.env` và tệp `.session.sql` chỉ lưu trên máy.

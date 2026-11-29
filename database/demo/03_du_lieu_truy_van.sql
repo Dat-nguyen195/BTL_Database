@@ -8,4 +8,4 @@ SELECT MaDonHang, ThoiDiemDat, KenhDat, TongTien, TrangThaiThanhToan FROM DON_GO
 SELECT MaCa, ThoiDiemBatDau, ThoiDiemKetThuc FROM CA_TRUC ORDER BY MaCa;
 SELECT MaNhanVien, MaCa, MaKhuVuc FROM PHAN_CONG_TRUC ORDER BY MaNhanVien, MaCa, MaKhuVuc;
 SELECT MaTaiKhoan, SoDuVi FROM NGUOI_CHOI ORDER BY MaTaiKhoan;
-SELECT MaGiaoDich, MaNguoiChoi, TrangThaiGD FROM GIAO_DICH_VI ORDER BY MaGiaoDich;
+SELECT MaGiaoDich, MaNguoiChoi, ThoiDiemGD, TrangThaiGD FROM GIAO_DICH_VI ORDER BY MaGiaoDich;

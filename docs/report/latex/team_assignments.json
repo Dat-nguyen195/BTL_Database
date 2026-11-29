@@ -185,37 +185,37 @@
       "part": "3",
       "code": "YC 1",
       "task": "Màn hình A: thủ tục quản lý khu vực",
-      "assignee_mssv": null
+      "assignee_mssv": "2410694"
     },
     {
       "part": "3",
       "code": "YC 2",
       "task": "Màn hình B: trigger chi tiết đơn",
-      "assignee_mssv": null
+      "assignee_mssv": "2410709"
     },
     {
       "part": "3",
       "code": "YC 3",
       "task": "Màn hình C: thủ tục doanh thu theo ngày",
-      "assignee_mssv": null
+      "assignee_mssv": "2410696"
     },
     {
       "part": "extra",
       "code": "Thêm 1",
-      "task": "Kiến trúc tích hợp Backend Flask và bộ kiểm thử tự động",
+      "task": "Kiểm thử tự động giao dịch trên MySQL",
       "assignee_mssv": "2410709"
     },
     {
       "part": "extra",
       "code": "Thêm 2",
-      "task": "Thiết kế sơ đồ giải thuật lưu đồ TikZ cho toàn bộ Routine",
-      "assignee_mssv": "2410694"
+      "task": "Lưu đồ TikZ cho thủ tục, hàm và trigger",
+      "assignee_mssv": "2410709"
     },
     {
       "part": "extra",
       "code": "Thêm 3",
-      "task": "Kịch bản dữ liệu và benchmark đo lường chỉ mục",
-      "assignee_mssv": "2410696"
+      "task": "Bộ đo chỉ mục có thể chạy lại",
+      "assignee_mssv": "2410709"
     }
   ]
 }

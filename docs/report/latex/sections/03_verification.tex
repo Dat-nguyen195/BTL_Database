@@ -1,5 +1,19 @@
 % !TeX root = ../main.tex
 \chapter{PHẦN THÊM: Kiểm chứng và tích hợp ứng dụng}\label{chap:verification}
+\section{Thêm 1 — Kiểm thử tự động trên MySQL}
+\textbf{Nguyễn Thành Đạt — MSSV 2410709.}
+Ca kiểm thử tạo một đơn cũ giá 15.000 đồng cho TK02, đóng phiên cũ rồi mở phiên trả trước mới. Sau sáu giờ với giá 15.000 đồng/giờ, ví 100.000 đồng phải dành 90.000 đồng cho phiên mới. Số dư khả dụng còn 10.000 đồng.
+Khi chủ ví yêu cầu thanh toán đơn cũ, API trả HTTP 409 với mã \code{INSUFFICIENT_FUNDS}. Ca kiểm thử đọc ví trước và sau yêu cầu rồi so sánh hai số dư. Kết quả nằm trong bộ kiểm thử ở Bảng~\ref{tab:kiem-thu}; mã ca tại \path{tests/integration/test_boundary_regressions.py}, hàm \code{test_old_order_must_reserve_current_session_hour_fee}.
+
+\section{Thêm 2 — Lưu đồ thuật toán bằng TikZ}
+\textbf{Nguyễn Thành Đạt — MSSV 2410709.}
+Ba thao tác khu vực được vẽ ở Hình~\ref{fig:flow-crud_insert}, \ref{fig:flow-crud_update} và \ref{fig:flow-crud_delete}. Hai quy tắc trigger ở Hình~\ref{fig:flow-receipt} và \ref{fig:flow-order_total}. Hai thủ tục báo cáo và hai hàm ở Hình~\ref{fig:flow-revenue}, \ref{fig:flow-stock}, \ref{fig:flow-wallet} và \ref{fig:flow-order}.
+Bộ nguồn vector dùng chung kiểu nút và nhãn nhánh trong \path{diagrams/styles.tex}, có thể biên dịch và phóng lớn khi in. Đối chiếu nhánh doanh thu ở Hình~\ref{fig:flow-revenue} với điều kiện SQL: từ 1 đến 31/10 trả đủ 31 ngày; từ 1/10 đến 1/11 bị từ chối với mã 60001. Các lưu đồ minh họa thuật toán theo yêu cầu Phần 2; phần bàn giao kèm nguồn hình chỉnh sửa được.
+
+\section{Thêm 3 — Bộ đo chỉ mục có thể chạy lại}
+\textbf{Nguyễn Thành Đạt — MSSV 2410709.}
+\path{scripts/benchmark_five_indexes.py} tạo database riêng, sinh 30.000 hàng cho mỗi bảng theo mã tuần tự, thời điểm tăng từng hai phút và các quy tắc cố định cho nhóm, giá và chủ ví. Mỗi cặp dùng cùng SELECT trên cùng dữ liệu, đọc hết kết quả 10 lần trước và 10 lần sau CREATE INDEX. Chương trình lưu kế hoạch thực thi, số dòng, thời gian trung bình và SHA-256 của kết quả có thứ tự. Cả năm cặp trong \path{evidence/queries/five_index_benchmark.json} khớp hash. Ví dụ truy vấn đơn trả 720 dòng ở cả hai pha. Xem Bảng~\ref{tab:nam-chi-muc} và các hình kế hoạch ngay sau bảng.
+
 \section{Kiến trúc và giao dịch}
 Giao diện HTML/CSS/JavaScript gọi REST API Flask trên cùng origin. Backend tách tuyến HTTP, dịch vụ nghiệp vụ và lớp truy cập dữ liệu. Dịch vụ nắm ranh giới BEGIN/COMMIT/ROLLBACK trên một kết nối; routine được gọi trong giao dịch đó, không tự chốt độc lập. Runtime dùng tài khoản hạn quyền, không cấp trực tiếp quyền cập nhật số dư ví hoặc tồn kho.
 
@@ -13,7 +27,7 @@ Xác thực dùng phiên đăng nhập và kiểm tra CSRF cho API ghi. Dữ li�
 \item \textbf{Kho và báo cáo:} phiếu nháp không đổi tồn; ghi sổ chỉ tác động một lần; xem báo cáo với khoảng ngày chứa dữ liệu phát sinh.
 \end{enumerate}
 \section{Tổng hợp bộ kiểm thử}
-\begin{table}[H]\centering\caption{Kết quả toàn bộ bộ kiểm thử ngày 21/11/2026}
+\begin{table}[H]\centering\caption{Kết quả toàn bộ bộ kiểm thử ngày 21/11/2026}\label{tab:kiem-thu}
 \begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule\textbf{Nhóm ca}&\textbf{PASS}\\\midrule
 API: quyền, đầu vào, chống lặp &30\\
 Integration: rollback, retry, khóa và tranh chấp &60\\

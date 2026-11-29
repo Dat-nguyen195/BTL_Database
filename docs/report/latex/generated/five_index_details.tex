@@ -7,7 +7,7 @@ Màn hình đặt dịch vụ: lọc thực đơn theo nhóm, trạng thái và 
 \begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_dich_vu_filter_after.png}\caption{MySQL CLI: kế hoạch sau chỉ mục ix\_dich\_vu\_filter}\label{fig:index5-ix_dich_vu_filter-after}\end{figure}
 \sqlinput{sql/measure_ix_dich_vu_filter_after.txt}{EXPLAIN ANALYZE sau khi tạo chỉ mục}
 \subsection{Phép đo ix\_don\_thoi\_diem}
-Chức năng thống kê đơn theo thiết kế: tìm đơn theo khoảng ngày đặt.
+Thống kê đơn theo ngày đặt và kênh (Q-P12-03, UC-04): tìm đơn theo khoảng ngày đặt.
 \sqlinput{sql/measure_ix_don_thoi_diem.sql}{Truy vấn và lệnh tạo chỉ mục}
 \begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_don_thoi_diem_before.png}\caption{MySQL CLI: kế hoạch trước chỉ mục ix\_don\_thoi\_diem}\label{fig:index5-ix_don_thoi_diem-before}\end{figure}
 \sqlinput{sql/measure_ix_don_thoi_diem_before.txt}{EXPLAIN ANALYZE trước khi tạo chỉ mục}
@@ -21,7 +21,7 @@ Màn hình doanh thu: tìm biên lai theo thời điểm thanh toán.
 \begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_bien_lai_thanh_toan_after.png}\caption{MySQL CLI: kế hoạch sau chỉ mục ix\_bien\_lai\_thanh\_toan}\label{fig:index5-ix_bien_lai_thanh_toan-after}\end{figure}
 \sqlinput{sql/measure_ix_bien_lai_thanh_toan_after.txt}{EXPLAIN ANALYZE sau khi tạo chỉ mục}
 \subsection{Phép đo ix\_vi\_nguoi\_thoi\_diem}
-Chức năng lịch sử ví theo thiết kế: tìm giao dịch hội viên theo thời gian.
+Lịch sử ví hội viên (UC-05): tìm giao dịch hội viên theo thời gian.
 \sqlinput{sql/measure_ix_vi_nguoi_thoi_diem.sql}{Truy vấn và lệnh tạo chỉ mục}
 \begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/ix_vi_nguoi_thoi_diem_before.png}\caption{MySQL CLI: kế hoạch trước chỉ mục ix\_vi\_nguoi\_thoi\_diem}\label{fig:index5-ix_vi_nguoi_thoi_diem-before}\end{figure}
 \sqlinput{sql/measure_ix_vi_nguoi_thoi_diem_before.txt}{EXPLAIN ANALYZE trước khi tạo chỉ mục}

@@ -44,7 +44,7 @@ Cập nhật nhiều đối tượng&Khóa ví/máy, thu tiền và chốt phiê
 \subsection{Dữ liệu mẫu và kết quả kiểm tra}
 Bộ dữ liệu minh họa có máy khả dụng, máy bảo trì, máy đang sử dụng; dịch vụ thuộc nhiều nhóm; đơn đã thanh toán; hội viên có và chưa có giao dịch; nhân viên được phân công một ca ở nhiều khu vực. Những tình huống này cho phép quan sát cả các dòng được chọn và bị loại trong truy vấn.
 
-Hình~\ref{fig:tables} ghi nhận danh sách 23 bảng đã tạo. Phép kiểm tra ràng buộc thử thêm máy với nhóm không tồn tại và gán trạng thái không hợp lệ. Cả hai thao tác đều bị DBMS từ chối; dữ liệu máy M01 vẫn giữ trạng thái AVAILABLE, nhóm VIP và khu vực KV01.
+Hình~\ref{fig:tables} ghi nhận danh sách 23 bảng đã tạo. Phép kiểm tra ràng buộc thử thêm máy với nhóm không tồn tại và gán trạng thái không hợp lệ. Trong lượt CLI với quyền cài đặt, mã lỗi lần lượt là 1452 và 3819. Trên MySQL 8.0.46, thao tác cập nhật cùng khóa ngoại bằng tài khoản lab trả 1216 (SQLSTATE 23000); runtime thiếu quyền UPDATE trả 1142. Sau ca thử, dữ liệu máy M01 vẫn giữ trạng thái AVAILABLE, nhóm VIP và khu vực KV01.
 \snapshot{img_01_dbms_tables}{Danh sách bảng được tạo trên MySQL}{fig:tables}
 \sqlinput{sql/demo_img_02_dbms_constraints.sql}{Câu lệnh kiểm tra khóa ngoại và CHECK}
 \input{generated/cases_img_02_dbms_constraints.tex}
@@ -67,6 +67,8 @@ Trước khi có chỉ mục ghép, kế hoạch truy cập DICH\_VU qua chỉ m
 \snapshot{index_before}{Kế hoạch truy vấn trước khi thêm chỉ mục thực đơn}{fig:index-before}
 \snapshot{index_after}{Kế hoạch truy vấn sau khi thêm chỉ mục thực đơn}{fig:index-after}
 
+Hai ảnh CLI minh họa phép chạy lại ngày 28/11 trên MySQL 8.0.46 với cùng cách sinh dữ liệu. Bảng thời gian và hai kế hoạch dạng chữ phía trên thuộc lượt MySQL 8.4.13 đã lưu.
+
 Tỷ lệ thời gian trung bình trước/sau khoảng 3,88 lần chỉ phản ánh cấu hình và tập dữ liệu đã đo. Kích thước bảng, độ chọn lọc, cache và tải máy có thể làm kết quả thay đổi. Chỉ mục cũng làm tăng chi phí lưu trữ và cập nhật, vì vậy cần gắn mỗi chỉ mục với nhu cầu đọc cụ thể.
 
 Ngoài phép đo lưu trước đó, năm nhu cầu được đo lại trên MySQL 8.4.13 với các bảng dữ liệu tổng hợp riêng, 30.000 dòng mỗi bảng và 10 lượt mỗi giai đoạn. Các truy vấn và dữ liệu tổng hợp được thiết kế để khảo sát từng đường truy cập; kết quả không đại diện cho tải thực tế. Mỗi cặp trước/sau trả cùng tập kết quả; kế hoạch EXPLAIN ANALYZE và câu lệnh được lưu tại \path{evidence/queries/five_index_benchmark.json}. Ảnh là cửa sổ MySQL CLI chạy truy vấn tương ứng trên database thử nghiệm.
@@ -78,7 +80,7 @@ Năm truy vấn được gắn với các màn hình và tình huống nghiệp 
 
 \subsection{Câu truy vấn 1 — Danh sách máy theo khu vực}
 \reportblock{Mục đích và dữ liệu đầu vào}
-Thu ngân xem danh sách máy ở KV01 có thể phục vụ khách. Dữ liệu được nối từ MAY\_TRAM, KHU\_VUC và NHOM\_MAY để hiển thị trạng thái, tên nhóm và đơn giá giờ. WHERE giới hạn khu vực và trạng thái; ORDER BY xác định thứ tự hàng/cột trên sơ đồ máy.
+Thu ngân xem sơ đồ khu KV01. Máy \code{AVAILABLE} có thể mở phiên theo UC-02. Máy \code{ONLINE} đang phục vụ một phiên và được hiển thị để theo dõi. Dữ liệu được nối từ MAY\_TRAM, KHU\_VUC và NHOM\_MAY để hiển thị trạng thái, tên nhóm và đơn giá giờ. WHERE giới hạn khu vực và trạng thái; ORDER BY xác định thứ tự hàng/cột trên sơ đồ máy.
 \input{generated/input_q01.tex}
 \sqlinput{sql/Q-P12-01.sql}{Câu lệnh Q-P12-01}
 \input{generated/result_q01.tex}
@@ -118,7 +120,7 @@ TK03 được phân công CA01 tại KV01 và KV02 nhưng chỉ được tính m
 
 \subsection{Câu truy vấn 5 — Hội viên có số dư trên mức trung bình}
 \reportblock{Mục đích và dữ liệu đầu vào}
-Truy vấn hỗ trợ xem nhóm hội viên có số dư cao hơn mức trung bình của các hội viên đã phát sinh giao dịch ví thành công. Truy vấn lồng trong cùng xác định tập mã hội viên đủ điều kiện; lớp tiếp theo tính AVG; truy vấn ngoài so sánh số dư từng hội viên với ngưỡng đó.
+Từ nghiệp vụ quản lý hội viên và ví của BTL1 (UC-05), quản lý phân tích số dư theo lịch sử giao dịch. Truy vấn hỗ trợ xem nhóm hội viên có số dư cao hơn mức trung bình của các hội viên đã phát sinh giao dịch ví thành công. Truy vấn lồng trong cùng xác định tập mã hội viên đủ điều kiện; lớp tiếp theo tính AVG; truy vấn ngoài so sánh số dư từng hội viên với ngưỡng đó.
 \input{generated/input_q05.tex}
 \sqlinput{sql/Q-P12-05.sql}{Câu lệnh Q-P12-05}
 \input{generated/result_q05.tex}

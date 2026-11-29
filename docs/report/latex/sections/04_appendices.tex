@@ -31,11 +31,12 @@ Miền chuỗi Cursor trong thủ tục&Khai báo biến tạm VARCHAR(50) ngắ
 Tối ưu hóa chỉ mục thực đơn&Chỉ có các khóa chính và khóa ngoại mặc định theo thiết kế ERD.&Tạo chỉ mục \texttt{ix\_dich\_vu\_filter} trên \texttt{(MaNhomDV, TrangThaiKinhDoanh, GiaBanHienHanh, MaDichVu)}.&Hỗ trợ lọc nhóm, trạng thái và khoảng giá.\\\bottomrule
 \end{longtable}\endgroup
 \chapter{Dữ liệu mẫu và nguồn minh chứng}\label{app:data}
-Mỗi hình dưới là bản xuất của SQL client trong cùng phiên kiểm chứng với các truy vấn ở Phần 1. Các dữ liệu là dữ liệu demo; không sử dụng thông tin cá nhân thật. Phần SQL và kết quả thô đầy đủ đi kèm ở thư mục evidence/dbms.
+Các hình dưới là cửa sổ MySQL CLI của cùng lượt chạy với ảnh truy vấn ở Phần 1, ngày 28/11/2026. Các dữ liệu là dữ liệu demo; không sử dụng thông tin cá nhân thật. Phần SQL và kết quả thô đầy đủ đi kèm ở thư mục evidence/dbms.
 \snapshot{q01_data}{Các bảng dữ liệu mẫu liên quan Q-P12-01}{fig:q01_data}
 \snapshot{q02_data}{Các bảng dữ liệu mẫu liên quan Q-P12-02}{fig:q02_data}
 \snapshot{q03_data}{Các bảng dữ liệu mẫu liên quan Q-P12-03}{fig:q03_data}
 \snapshot{q04_data}{Các bảng dữ liệu mẫu liên quan Q-P12-04}{fig:q04_data}
+\sqlinput{sql/vi_q05_mau.sql}{Số dư hội viên và mốc thời gian dùng trong Q-P12-05}
 \snapshot{q05_data}{Các bảng dữ liệu mẫu liên quan Q-P12-05}{fig:q05_data}
 \section{Nguồn và khả năng tái tạo}
 \begin{itemize}

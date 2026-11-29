@@ -2,6 +2,8 @@
 
 | Vị trí | Nội dung |
 |---|---|
+| [Biên bản kiểm tra ZIP ngày 28/11](final_verification/zip_20261128/tong_hop.txt) | 113 ca đạt trên MySQL 8.0.46, log Chrome A/B/C, ảnh, benchmark và hash của ZIP ở thời điểm chạy. Dùng hash trong biên bản để xác định phiên bản đã kiểm. |
+| [SQL và đầu ra CLI ngày 28/11](dbms/cli_20261128/README.md) | Câu SQL, kết quả thô và đường dẫn đến 29 ảnh cửa sổ CLI cho Phần 1–2. |
 | `dbms/vscode_20261121/` | SQLTools thật qua VS Code, kết quả CLI từng script, nâng cấp hai lượt và đối chiếu web từ bản giải nén |
 | `final_verification/all_20261121.xml` và `.txt` | Lượt chạy đủ bộ test cùng các ca bộ cài và migration SQL |
 | `dbms/cli_20261120/` | Câu SQL, kết quả và ảnh cửa sổ MySQL CLI trong lần chạy ngày 20/11/2026 |

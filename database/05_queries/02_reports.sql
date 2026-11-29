@@ -31,7 +31,7 @@ ORDER BY `TongGioTruc` DESC, `TongSoCaTruc` DESC;
 -- Q-P12-05 (HT phụ trách): Hội viên có số dư lớn hơn trung bình của nhóm hội viên có GD ví thành công
 -- Yêu cầu: 2 cấp truy vấn lồng (nested queries), AGGREGATE FUNCTION AVG (Bảng: NGUOI_CHOI, GIAO_DICH_VI)
 -- Cấu trúc: SoDuVi > (SELECT AVG(...) ... IN (SELECT ...))
--- Use case: Phân tích nhóm khách hàng trung thành, có số dư cao để gửi chương trình khuyến mãi/VIP
+-- Use case: Phân tích số dư hội viên từ dữ liệu ví của UC-05 trong BTL1
 -- ============================================================================
 SELECT
     nc.`MaTaiKhoan` AS `MaHoiVien`,

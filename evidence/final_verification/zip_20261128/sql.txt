@@ -1,0 +1,14 @@
+[('quan_net_btl2_vscode', 'quan_net_vscode_app@%', 13317, '8.0.46-0ubuntu0.24.04.5')]
+PRIMARY KEY 23
+CHECK 36
+FOREIGN KEY 33
+SELECT MaBienLai,TrangThaiBienLai FROM BIEN_LAI_TIEN_MAY WHERE MaBienLai='BL_P12_01' [('BL_P12_01', 'DaThanhToan')]
+SELECT MaDichVu,SoLuong,DonGiaBan,ThanhTien FROM CHI_TIET_GOI_DICH_VU WHERE MaDonHang='DH_P12_01' ORDER BY MaDichVu [('DV01', 1, Decimal('15000'), Decimal('15000')), ('DV02', 1, Decimal('12000'), Decimal('12000')), ('DV03', 1, Decimal('25000'), Decimal('25000'))]
+SELECT fn_tong_tien_don('DH_P12_01') [(Decimal('52000'),)]
+2026-10-01..2026-10-31: 31 dates 2026-10-01 2026-10-31
+2026-10-01..2026-11-01:
+quan_net_vscode_app 60001 45000 INVALID_INPUT: Khoang thoi gian bao cao khong vuot qua 31 ngay
+quan_net_vscode_lab 1216 23000 Cannot add or update a child row: a foreign key constraint fails
+root 1452 23000 Cannot add or update a child row: a foreign key constraint fails (`quan_net_btl2_vscode`.`MAY_TRAM`, CONSTRAINT `fk_may_tram_0` FOREIGN KEY (`MaNhomMay`) REFERENCES `NHOM_MAY` (`MaNhomMay`) ON DELETE RESTRICT)
+quan_net_vscode_app 1142 42000 UPDATE command denied to user 'quan_net_vscode_app'@'localhost' for table 'MAY_TRAM'
+PASS

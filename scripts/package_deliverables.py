@@ -12,7 +12,8 @@ def should_include(p):
         not any(s in EXCLUDE_DIRS or s == 'build' for s in p.parts)
         and not ('.vscode' in p.parts and p.name not in {'settings.json', 'launch.json'})
         and not (p.name.startswith('.env') and p.name != '.env.example')
-        and not p.name.endswith('.session.sql')
+        and not p.name.startswith(('.~lock.', '~$'))
+        and not p.name.endswith(('.session.sql', '~', '.swp', '.swo', '.bak'))
         and p.name not in {'.DS_Store','Thumbs.db'}
         and p not in {Path('docs/report/latex/SHA256SUMS'),Path('docs/report/latex/main.pdf')}
         and p.suffix not in {'.pyc','.pyo','.pyd','.zip','.tmp','.aux','.log','.out','.toc','.lof','.lot','.fls','.fdb_latexmk','.xdv'}
@@ -23,7 +24,16 @@ def make_archive(output, files, prefix):
     hashes=[hashlib.sha256(data).hexdigest()+'  '+str(rel) for rel,data in files]
     temp=output.with_suffix('.zip.tmp')
     with zipfile.ZipFile(temp,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-        for rel,data in files:z.writestr(prefix+str(rel),data)
+        for rel, data in files:
+            name = prefix + str(rel)
+            if rel == Path('scripts/build_report_latex.sh'):
+                # unzip on Linux must preserve the documented ./scripts/... entry point.
+                entry = zipfile.ZipInfo.from_file(ROOT / rel, arcname=name)
+                entry.create_system = 3
+                entry.external_attr = 0o100755 << 16
+                z.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            else:
+                z.writestr(name, data)
         z.writestr(prefix+'MANIFEST.sha256','\n'.join(hashes)+'\n')
     with zipfile.ZipFile(temp) as z:
         if z.testzip():raise RuntimeError('ZIP corrupt: '+output.name)
@@ -43,11 +53,17 @@ def package():
                 config = json.loads(data)
             except json.JSONDecodeError as exc:
                 raise RuntimeError('Move SQLTools connections to VS Code User Settings before packaging') from exc
-            config.pop('sqltools.connections', None)
+            # Allow only the two published loopback profiles, with no saved credentials.
+            portable = []
+            for role, account in [('runtime', 'app'), ('lab', 'lab')]:
+                template = dict(name='BTL2 '+role, driver='MySQL', server='127.0.0.1',
+                                port=13317, database='quan_net_btl2_vscode',
+                                username='quan_net_vscode_'+account, askForPassword=True)
+                if template in config['sqltools.connections']:
+                    portable.append(template)
+            config['sqltools.connections'] = portable
             # Keep the workspace configuration on this machine; sanitize only the copy in the ZIP.
             data = (json.dumps(config, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
-            if b'sqltools.connections' in data:
-                raise RuntimeError('Move nested SQLTools connections to VS Code User Settings before packaging')
         check=[data]
         if path.suffix=='.docx':
             with zipfile.ZipFile(path) as z:check.extend(z.read(n) for n in z.namelist() if n.endswith('.xml'))

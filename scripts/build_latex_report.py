@@ -69,14 +69,14 @@ def prepare_editorial_tables(bench):
     if benchmark5.exists():
         results = json.loads(benchmark5.read_text())
         lines = [r'\begin{table}[H]\centering\scriptsize',
-                 r'\caption{Năm phép đo trên dữ liệu tổng hợp riêng}',
+                 r'\caption{Năm phép đo trên dữ liệu tổng hợp riêng}\label{tab:nam-chi-muc}',
                  r'\begin{tabular}{lrrr}\toprule Chỉ mục & Số dòng & Trước (ms) & Sau (ms)\\\midrule']
         details = []
         uses = {
             'ix_dich_vu_filter': 'Màn hình đặt dịch vụ: lọc thực đơn theo nhóm, trạng thái và giá.',
-            'ix_don_thoi_diem': 'Chức năng thống kê đơn theo thiết kế: tìm đơn theo khoảng ngày đặt.',
+            'ix_don_thoi_diem': 'Thống kê đơn theo ngày đặt và kênh (Q-P12-03, UC-04): tìm đơn theo khoảng ngày đặt.',
             'ix_bien_lai_thanh_toan': 'Màn hình doanh thu: tìm biên lai theo thời điểm thanh toán.',
-            'ix_vi_nguoi_thoi_diem': 'Chức năng lịch sử ví theo thiết kế: tìm giao dịch hội viên theo thời gian.',
+            'ix_vi_nguoi_thoi_diem': 'Lịch sử ví hội viên (UC-05): tìm giao dịch hội viên theo thời gian.',
             'ix_ca_khoang': 'Màn hình báo cáo lịch ca: tìm các ca giao với khoảng thời gian cần xem.',
         }
         screens = ROOT/'evidence/dbms/index5_20261120'

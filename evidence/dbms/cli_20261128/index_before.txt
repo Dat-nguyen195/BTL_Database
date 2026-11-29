@@ -1,0 +1,9 @@
+EXPLAIN
+-> Sort: d.GiaBanHienHanh DESC, d.MaDichVu  (actual time=3.41..3.44 rows=949 loops=1)
+    -> Stream results  (cost=7.68 rows=44.4) (actual time=2.88..3.09 rows=949 loops=1)
+        -> Inner hash join (dvt.MaDonVi = d.MaDonVi)  (cost=7.68 rows=44.4) (actual time=2.88..2.93 rows=949 loops=1)
+            -> Table scan on dvt  (cost=0.0208 rows=2) (actual time=0.00797..0.00907 rows=2 loops=1)
+            -> Hash
+                -> Filter: ((d.TrangThaiKinhDoanh = 'DangKinhDoanh') and (d.GiaBanHienHanh between 10000 and 50000))  (cost=2.97 rows=22.2) (actual time=0.254..2.71 rows=949 loops=1)
+                    -> Index lookup on d using MaNhomDV (MaNhomDV='NDV01')  (cost=2.97 rows=2000) (actual time=0.25..2.1 rows=2000 loops=1)
+

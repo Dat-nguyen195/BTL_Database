@@ -1,0 +1,7 @@
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`btl2_nhom09_capture_ec59f7`.`MAY_TRAM`, CONSTRAINT `fk_may_tram_0` FOREIGN KEY (`MaNhomMay`) REFERENCES `NHOM_MAY` (`MaNhomMay`) ON DELETE RESTRICT)
+ERROR 3819 (HY000) at line 2: Check constraint 'ck_may_tram_0' is violated.
++-------+--------------+-----------+----------+
+| MaMay | TrangThaiMay | MaNhomMay | MaKhuVuc |
++-------+--------------+-----------+----------+
+| M01   | AVAILABLE    | VIP       | KV01     |
++-------+--------------+-----------+----------+

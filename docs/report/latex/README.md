@@ -20,7 +20,7 @@ Tệp cấu hình ẩn `.latexmkrc` đã chọn XeLaTeX, tự chạy đủ các 
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Từ gốc repository có thể chạy `./scripts/build_report_latex.sh` để biên dịch riêng vào `build/` và cập nhật PDF nộp ngay trong thư mục `docs/report/latex/`.
+Từ gốc repository, chạy `./scripts/build_report_latex.sh` để dựng `main.pdf` cho LaTeX Workshop và sao chép chính tệp đó sang `BTL2_L09_Nhom09_P1_P2_P3.pdf` để nộp. Chạy script này trước khi đóng gói để bản xem và bản nộp cùng nội dung.
 
 ## VS Code / LaTeX Workshop
 

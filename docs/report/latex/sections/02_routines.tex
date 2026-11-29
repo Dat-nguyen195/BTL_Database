@@ -7,6 +7,7 @@ Bảng dữ liệu chính liên quan: \code{KHU_VUC}. Bảng dữ liệu phụ l
 Mô tả: Thêm khu vực mới trong màn hình quản trị mặt bằng quán. Kiểm tra mã không rỗng, tên không trùng. Input: \code{p_ma_khu_vuc}, \code{p_ten_khu_vuc}, \code{p_mo_ta_vi_tri}. Output: \code{ma_khu_vuc}, \code{thao_tac}, \code{so_dong_tac_dong}.
 \flowfigure{diagrams/crud_insert.tex}{Lưu đồ minh họa thao tác xử lý thủ tục INSERT}{fig:flow-crud_insert}
 \sqlinput{sql/insert.sql}{Câu lệnh tạo thủ tục INSERT}
+Tạo KV99, đọc lại bản ghi, rồi gọi INSERT lần thứ hai ngay khi KV99 còn tồn tại để kiểm tra mã 60009. Tiếp tục UPDATE và cuối cùng DELETE trong cùng chuỗi minh họa.
 \sqlinput{sql/demo_img_09_crud_insert.sql}{Câu lệnh kiểm chứng trên MySQL}
 \snapshot{img_09_crud_insert}{Kết quả từ DBMS minh họa kiểm tra thủ tục INSERT (trường hợp báo lỗi và trường hợp đúng)}{fig:img_09_crud_insert}
 \subsection{Thủ tục UPDATE: Cập nhật khu vực (sp\_khu\_vuc\_update)}
@@ -24,7 +25,7 @@ Mô tả: Xóa khu vực không còn hoạt động. Kiểm tra khu vực tồn 
 \snapshot{routines_created}{Kết quả màn hình hiển thị từ DBMS minh họa cho việc tạo các thủ tục CRUD}{fig:routines_created}
 \section{TRIGGER}\label{sec:triggers}
 \subsection{Trigger 1: Bảo vệ biên lai đã thanh toán (T-P12-01)}
-Bảng dữ liệu chính liên quan: \code{BIEN_LAI_TIEN_MAY}. Mô tả: Trigger kiểm tra ràng buộc nghiệp vụ kế toán — không cho phép sửa đổi hoặc xóa biên lai đã ở trạng thái thanh toán (\code{DA_THANH_TOAN}). Được kích hoạt BEFORE UPDATE và BEFORE DELETE. Vẽ flowchart minh họa xử lý.
+Bảng dữ liệu chính liên quan: \code{BIEN_LAI_TIEN_MAY}. Mô tả: Trigger kiểm tra ràng buộc nghiệp vụ kế toán — không cho phép sửa đổi hoặc xóa biên lai đã ở trạng thái thanh toán (\code{DaThanhToan}). Được kích hoạt BEFORE UPDATE và BEFORE DELETE.
 \flowfigure{diagrams/receipt.tex}{Lưu đồ minh họa xử lý Trigger 1 bảo vệ biên lai đã thanh toán}{fig:flow-receipt}
 \sqlinput{sql/trigger_receipt.sql}{Câu lệnh tạo Trigger 1 trên BIEN\_LAI\_TIEN\_MAY}
 \sqlinput{sql/demo_img_12_trigger_t1.sql}{Câu lệnh kiểm chứng trên MySQL}
@@ -68,4 +69,6 @@ Mô tả hàm: Đọc dữ liệu từ bảng \code{CHI_TIET_GOI_DICH_VU}. Sử 
 \flowfigure{diagrams/order.tex}{Lưu đồ minh họa Hàm 2 dùng CURSOR tính tổng tiền đơn hàng}{fig:flow-order}
 \sqlinput{sql/fn_order.sql}{Câu lệnh tạo Hàm 2: fn\_tong\_tien\_don}
 \sqlinput{sql/demo_img_17_fn_tien_don.sql}{Câu lệnh kiểm chứng trên MySQL}
+\sqlinput{sql/dong_don_mau.sql}{Giá và số lượng của ba dòng nguồn}
+\snapshot{dong_don_mau}{Đơn DH\_P12\_01 gồm ba dòng 15.000, 12.000 và 25.000 đồng. Hàm trả 52.000 đồng.}{fig:dong-don-mau}
 \snapshot{img_17_fn_tien_don}{Kết quả DBMS minh họa kiểm tra Hàm 2 (ca đúng trả tổng tiền và ca sai mã trả NULL)}{fig:img_17_fn_tien_don}
