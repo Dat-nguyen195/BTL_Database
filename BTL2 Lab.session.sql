@@ -1,0 +1,8 @@
+SELECT MaDonHang, TongTien, TrangThaiPhucVu, TrangThaiThanhToan
+FROM DON_GOI_DICH_VU
+WHERE MaDonHang = 'O6B34B26899B8A2F4166';
+
+SELECT MaDonHang, MaDichVu, SoLuong, DonGiaBan, ThanhTien
+FROM CHI_TIET_GOI_DICH_VU
+WHERE MaDonHang = 'O6B34B26899B8A2F4166'
+ORDER BY MaDichVu;
