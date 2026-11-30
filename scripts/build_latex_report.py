@@ -65,7 +65,7 @@ def prepare_editorial_tables(bench):
           f"Trước & {bench['before']['mean_ms']:.3f} & {bench['before']['rows']} " + r'\\' + '\n' +
           f"Sau & {bench['after']['mean_ms']:.3f} & {bench['after']['rows']} " + r'\\\bottomrule' + '\n' +
           r'\end{tabular}\end{table}')
-    benchmark5 = ROOT/'evidence/queries/five_index_benchmark.json'
+    benchmark5 = ROOT/'evidence/queries/five_index_benchmark_20261129.json'
     if benchmark5.exists():
         results = json.loads(benchmark5.read_text())
         lines = [r'\begin{table}[H]\centering\scriptsize',
@@ -79,7 +79,7 @@ def prepare_editorial_tables(bench):
             'ix_vi_nguoi_thoi_diem': 'Lịch sử ví hội viên (UC-05): tìm giao dịch hội viên theo thời gian.',
             'ix_ca_khoang': 'Màn hình báo cáo lịch ca: tìm các ca giao với khoảng thời gian cần xem.',
         }
-        screens = ROOT/'evidence/dbms/index5_20261120'
+        screens = ROOT/'evidence/dbms/sqltools_20261129'
         screen_target = OUT/'assets/index5'
         screen_target.mkdir(parents=True, exist_ok=True)
         for case in results['cases']:
@@ -95,11 +95,20 @@ def prepare_editorial_tables(bench):
                 image = screens/(index_name+'_'+phase+'.png')
                 if image.exists():
                     shutil.copy2(image, screen_target/image.name)
-                    details.append(r'\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/'+image.name+r'}\caption{MySQL CLI: kế hoạch '+desc+' chỉ mục '+esc(index_name)+r'}\label{fig:index5-'+index_name+'-'+phase+r'}\end{figure}')
+                    details.append(r'\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/index5/'+image.name+r'}\caption{SQLTools, kế hoạch '+desc+' chỉ mục '+esc(index_name)+r'}\label{fig:index5-'+index_name+'-'+phase+r'}\end{figure}')
                 details.append(r'\sqlinput{sql/measure_'+index_name+'_'+phase+r'.txt}{EXPLAIN ANALYZE '+desc+' khi tạo chỉ mục}')
         lines.append(r'\bottomrule\end{tabular}\end{table}')
         write('generated/five_index_comparison.tex', '\n'.join(lines))
         write('generated/five_index_details.tex', '\n'.join(details))
+
+def prepare_sqltools_evidence():
+    target = OUT / 'assets/sqltools_20261129'
+    target.mkdir(parents=True, exist_ok=True)
+    sections = '\n'.join(path.read_text() for path in (OUT / 'sections').glob('*.tex'))
+    for name in set(re.findall(r'\\snapshot\{([^}]+)\}', sections)):
+        source = ROOT / 'evidence/dbms/sqltools_20261129' / (name + '.png')
+        shutil.copy2(source, target / source.name)
+
 
 def prepare_cli_evidence():
     cli_images = ROOT/'evidence/dbms/cli_20261120'
@@ -184,7 +193,7 @@ def prepare():
     prepare_team_assignments()
     prepare_recent_verification()
     for d in ['assets/dbms','assets/eer','sections','diagrams','sql']: (OUT/d).mkdir(parents=True,exist_ok=True)
-    app_images = ROOT/'evidence/app/p3_20261120'
+    app_images = ROOT/'evidence/app/p3_20261129'
     if app_images.is_dir():
         (OUT/'assets/app').mkdir(parents=True, exist_ok=True)
         for source in app_images.glob('*.png'):
@@ -198,13 +207,13 @@ def prepare():
     routine_file('database/08_triggers/01_history.sql',
                  ['tr_chi_tiet_goi_dich_vu_insert','tr_chi_tiet_goi_dich_vu_update','tr_chi_tiet_goi_dich_vu_delete'],
                  'trigger_total_before.sql')
-    bench=json.loads((ROOT/'evidence/queries/index_benchmark.json').read_text())
+    bench=json.loads((ROOT/'evidence/queries/index_benchmark_20261129.json').read_text())
     for phase in ['before','after']:write('sql/plan_'+phase+'.txt',bench[phase]['plan'])
     for source in (ROOT/'evidence/dbms').glob('*.sql'):
         target = OUT/'sql'/('demo_'+source.name)
         if target.exists() or any('sql/'+target.name in p.read_text() for p in (OUT/'sections').glob('*.tex')):
             shutil.copy2(source, target)
-    prepare_cli_evidence()
+    prepare_sqltools_evidence()
     prepare_editorial_tables(bench)
     # Preserve hand-maintained vector diagrams; rebuilding SQL must not reset their layout.
     for name in ['styles','architecture','crud_insert','crud_update','crud_delete','receipt','order_total','revenue','stock','wallet','order']:

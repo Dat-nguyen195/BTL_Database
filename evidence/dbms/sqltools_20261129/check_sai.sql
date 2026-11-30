@@ -1,0 +1,2 @@
+UPDATE MAY_TRAM SET TrangThaiMay='INVALID'
+WHERE MaMay='M01';

@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-29",
+  "dbms": "MySQL 8.0.46",
+  "groups": {
+    "api": {
+      "pass": 30,
+      "fail": 0,
+      "error": 0,
+      "skip": 0,
+      "seconds": 290.328
+    },
+    "integration": {
+      "pass": 60,
+      "fail": 0,
+      "error": 0,
+      "skip": 0,
+      "seconds": 468.767
+    },
+    "zip": {
+      "pass": 22,
+      "fail": 0,
+      "error": 0,
+      "skip": 0,
+      "seconds": 209.779
+    },
+    "report": {
+      "pass": 1,
+      "fail": 0,
+      "error": 0,
+      "skip": 0,
+      "seconds": 0.018
+    }
+  },
+  "distinct_cases_passed": 113,
+  "zip_scope": "e2e + sql, extracted package",
+  "machine_scope": "one Ubuntu machine",
+  "pdf_images_matched": 71,
+  "historical_run": "113 PASS 2026-11-21 is retained separately",
+  "interrupted_full_run": "no completed result, retained for diagnosis",
+  "corrected_browser_assertion": "Playwright is_disabled on hidden option replaced by direct hidden and disabled property assertions; corrected browser and extracted ZIP tests passed."
+}

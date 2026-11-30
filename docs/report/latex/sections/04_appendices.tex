@@ -31,7 +31,7 @@ Miền chuỗi Cursor trong thủ tục&Khai báo biến tạm VARCHAR(50) ngắ
 Tối ưu hóa chỉ mục thực đơn&Chỉ có các khóa chính và khóa ngoại mặc định theo thiết kế ERD.&Tạo chỉ mục \texttt{ix\_dich\_vu\_filter} trên \texttt{(MaNhomDV, TrangThaiKinhDoanh, GiaBanHienHanh, MaDichVu)}.&Hỗ trợ lọc nhóm, trạng thái và khoảng giá.\\\bottomrule
 \end{longtable}\endgroup
 \chapter{Dữ liệu mẫu và nguồn minh chứng}\label{app:data}
-Các hình dưới là cửa sổ MySQL CLI của cùng lượt chạy với ảnh truy vấn ở Phần 1, ngày 28/11/2026. Các dữ liệu là dữ liệu demo; không sử dụng thông tin cá nhân thật. Phần SQL và kết quả thô đầy đủ đi kèm ở thư mục evidence/dbms.
+Các hình dưới là cửa sổ SQLTools của cùng lượt chạy với ảnh truy vấn ở Phần 1, ngày 29/11/2026. Các dữ liệu là dữ liệu demo; không sử dụng thông tin cá nhân thật. Phần SQL và kết quả thô đầy đủ đi kèm ở thư mục evidence/dbms.
 \snapshot{q01_data}{Các bảng dữ liệu mẫu liên quan Q-P12-01}{fig:q01_data}
 \snapshot{q02_data}{Các bảng dữ liệu mẫu liên quan Q-P12-02}{fig:q02_data}
 \snapshot{q03_data}{Các bảng dữ liệu mẫu liên quan Q-P12-03}{fig:q03_data}
@@ -47,3 +47,4 @@ Các hình dưới là cửa sổ MySQL CLI của cùng lượt chạy với ả
 \item Ảnh sơ đồ EER tại Hình~\ref{fig:eer-overall}: \path{assets/eer/EERD_nhom9_fixed.jpg} của bộ LaTeX.
 \item Nguồn báo cáo: \path{main.tex}, các tệp \path{sections/}, \path{diagrams/} và \path{sql/}. Biên dịch bằng XeLaTeX để giữ nguyên tiếng Việt và phông chữ.
 \end{itemize}
+\snapshot{bang_chi_tiet}{Show Table Records lọc DH\_P12\_01. Ba dòng có thành tiền 15.000, 12.000 và 25.000 đồng.}{fig:table-records}

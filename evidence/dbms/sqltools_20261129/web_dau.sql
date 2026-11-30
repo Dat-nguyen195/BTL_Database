@@ -1,0 +1,3 @@
+SELECT MaDonHang,TongTien,TrangThaiPhucVu,TrangThaiThanhToan
+FROM DON_GOI_DICH_VU
+WHERE MaDonHang='OA36A9B2E9E5D6D3EF36';

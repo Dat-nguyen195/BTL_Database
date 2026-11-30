@@ -1,3 +1,3 @@
--> Sort: GIAO_DICH_VI.ThoiDiemGD  (cost=3008 rows=29838) (actual time=4.95..4.96 rows=112 loops=1)
-    -> Filter: ((GIAO_DICH_VI.MaNguoiChoi = 'U017') and (GIAO_DICH_VI.ThoiDiemGD >= TIMESTAMP'2026-10-01 00:00:00') and (GIAO_DICH_VI.ThoiDiemGD < TIMESTAMP'2026-11-01 00:00:00'))  (cost=3008 rows=29838) (actual time=0.116..4.93 rows=112 loops=1)
-        -> Table scan on GIAO_DICH_VI  (cost=3008 rows=29838) (actual time=0.108..3.56 rows=30000 loops=1)
+-> Sort: GIAO_DICH_VI.ThoiDiemGD  (cost=2983 rows=29584) (actual time=9.26..9.26 rows=112 loops=1)
+    -> Filter: ((GIAO_DICH_VI.MaNguoiChoi = 'U017') and (GIAO_DICH_VI.ThoiDiemGD >= TIMESTAMP'2026-10-01 00:00:00') and (GIAO_DICH_VI.ThoiDiemGD < TIMESTAMP'2026-11-01 00:00:00'))  (cost=2983 rows=29584) (actual time=0.172..9.2 rows=112 loops=1)
+        -> Table scan on GIAO_DICH_VI  (cost=2983 rows=29584) (actual time=0.161..7.06 rows=30000 loops=1)

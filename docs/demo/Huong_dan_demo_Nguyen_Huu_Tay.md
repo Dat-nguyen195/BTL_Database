@@ -20,10 +20,10 @@ Các câu ôn về Phần 3 dùng để trả lời chéo. Xem người phụ tr
 
 ## B. Từ dữ liệu đến kết quả
 
-1. **Bảng và FK (§1.1, tr. 1–10).** Theo đường từ một dòng món trong CHI_TIET_GOI_DICH_VU lên đơn và dịch vụ. Tệp ràng buộc chứa các FOREIGN KEY sau khi các bảng đã được tạo. Ca minh họa trên M01 đặt mã nhóm máy không tồn tại để thấy MySQL bảo vệ cùng nguyên tắc.
-2. **Q05 (§1.3.5, tr. 29; Hình B.5 tr. 72).** Đọc từ truy vấn trong ra ngoài. DISTINCT lấy mã người có giao dịch thành công trong khoảng xét. IN chọn mỗi người một lần trong bảng hội viên để AVG tính trung bình **số dư**. Truy vấn ngoài so số dư của từng hội viên với ngưỡng đó. Hai giao dịch của TK02 vẫn chỉ đóng góp một số dư 100.000.
-3. **T1 (§2.2.1, tr. 39–41).** Hai trigger BEFORE UPDATE/DELETE đọc OLD, tức bản ghi trước thao tác. Biên lai ChuaThanhToan đi tiếp; DaThanhToan phát SIGNAL 60011 để giữ chứng từ đã thu tiền. Trong giao dịch thử, các SELECT thấy thay đổi vừa ghi trên cùng kết nối; ROLLBACK hủy cả việc tạo phiên.
-4. **Chi ví ròng (§2.4.1, tr. 51–53).** Trong [02_functions_p12.sql](../../database/07_functions/02_functions_p12.sql), `fn_tong_chi_vi_rong` nhận mã hội viên và hai mốc thời gian. Hàm kiểm hội viên và khoảng ngày, mở cursor (bộ đọc lần lượt từng hàng). Mỗi FETCH lấy một giao dịch thành công trong khoảng gồm đầu, loại cuối. Nạp tiền giữ nguyên tổng; phí máy/dịch vụ được cộng, hoàn tiền được trừ. Với TK02, nạp 50.000 rồi trừ máy 15.000 cho kết quả 15.000. Khi hết hàng, cờ kết thúc cho vòng lặp thoát. Hàm tổng đơn kế tiếp do Thành Đạt phụ trách.
+1. **Bảng và FK (§1.1, PDF).** Theo đường từ một dòng món trong CHI_TIET_GOI_DICH_VU lên đơn và dịch vụ. Tệp ràng buộc chứa các FOREIGN KEY sau khi các bảng đã được tạo. Ca minh họa trên M01 đặt mã nhóm máy không tồn tại để thấy MySQL bảo vệ cùng nguyên tắc.
+2. **Q05 (§1.3.5, PDF; Hình B.5 PDF).** Đọc từ truy vấn trong ra ngoài. DISTINCT lấy mã người có giao dịch thành công trong khoảng xét. IN chọn mỗi người một lần trong bảng hội viên để AVG tính trung bình **số dư**. Truy vấn ngoài so số dư của từng hội viên với ngưỡng đó. Hai giao dịch của TK02 vẫn chỉ đóng góp một số dư 100.000.
+3. **T1 (§2.2.1, PDF).** Hai trigger BEFORE UPDATE/DELETE đọc OLD, tức bản ghi trước thao tác. Biên lai ChuaThanhToan đi tiếp; DaThanhToan phát SIGNAL 60011 để giữ chứng từ đã thu tiền. Trong giao dịch thử, các SELECT thấy thay đổi vừa ghi trên cùng kết nối; ROLLBACK hủy cả việc tạo phiên.
+4. **Chi ví ròng (§2.4.1, PDF hiện hành).** Trong [02_functions_p12.sql](../../database/07_functions/02_functions_p12.sql), `fn_tong_chi_vi_rong` nhận mã hội viên và hai mốc thời gian. Hàm kiểm hội viên và khoảng ngày, mở cursor (bộ đọc lần lượt từng hàng). Mỗi FETCH lấy một giao dịch thành công trong khoảng gồm đầu, loại cuối. Nạp tiền giữ nguyên tổng; phí máy/dịch vụ được cộng, hoàn tiền được trừ. Với TK02, nạp 50.000 rồi trừ máy 15.000 cho kết quả 15.000. Khi hết hàng, cờ kết thúc cho vòng lặp thoát. Hàm tổng đơn kế tiếp do Thành Đạt phụ trách.
 
 ## C. Chạy demo và đối chiếu
 
@@ -35,11 +35,11 @@ Mở [hướng dẫn cài đặt và SQLTools](Huong_dan_demo_MySQL_SQLTools.md)
 
 ### Thao tác tại lớp
 
-**1. Khóa ngoại (PDF tr. 7–10).** Trong SQLTools **lab**, mở [01b_check_sai.sql](../../database/demo/01b_check_sai.sql). Chạy SELECT đầu. Chọn **chỉ UPDATE đặt `MaNhomMay='ZZ_NO'`**, đọc lỗi FK **SQLSTATE 23000**. Lượt MySQL 8.0.46 ghi **1216** bằng lab và **1452** bằng quyền cài đặt; dùng runtime có thể dừng ở **1142** do thiếu quyền UPDATE. Chạy lại SELECT và đọc `MaNhomMay='VIP'` của M01. Mở [01_constraints.sql](../../database/02_constraints/01_constraints.sql), tìm `fk_may_tram_0` và chỉ quan hệ tới `NHOM_MAY`. Để minh họa FK trong phần mình hiện thực, tìm thêm FK từ bảng chi tiết đến đầu đơn trong cùng tệp.
+**1. Khóa ngoại (PDF).** Trong SQLTools **lab**, mở [01b_check_sai.sql](../../database/demo/01b_check_sai.sql). Chạy SELECT đầu. Chọn **chỉ UPDATE đặt `MaNhomMay='ZZ_NO'`**, đọc lỗi FK **SQLSTATE 23000**. Lượt MySQL 8.0.46 ghi **1216** bằng lab và **1452** bằng quyền cài đặt; dùng runtime có thể dừng ở **1142** do thiếu quyền UPDATE. Chạy lại SELECT và đọc `MaNhomMay='VIP'` của M01. Mở [01_constraints.sql](../../database/02_constraints/01_constraints.sql), tìm `fk_may_tram_0` và chỉ quan hệ tới `NHOM_MAY`. Để minh họa FK trong phần mình hiện thực, tìm thêm FK từ bảng chi tiết đến đầu đơn trong cùng tệp.
 
 > “FK giữ cho mỗi dòng con tham chiếu tới bản ghi cha có thật. MySQL báo lỗi với mã nhóm giả nên M01 vẫn thuộc VIP.”
 
-**2. Q-P12-05 (PDF tr. 29, 72).** Chuyển **runtime**. Trong [03_du_lieu_truy_van.sql](../../database/demo/03_du_lieu_truy_van.sql), chọn SELECT cuối về giao dịch ví và SELECT ngay trước nó về số dư hội viên. Chỉ TK02 xuất hiện hai lần và TK09 một lần. Sau đó chọn **SELECT thứ hai, Q-P12-05** trong [02_reports.sql](../../database/05_queries/02_reports.sql), kể cả hai subquery lồng bên trong.
+**2. Q-P12-05 (PDF).** Chuyển **runtime**. Trong [03_du_lieu_truy_van.sql](../../database/demo/03_du_lieu_truy_van.sql), chọn SELECT cuối về giao dịch ví và SELECT ngay trước nó về số dư hội viên. Chỉ TK02 xuất hiện hai lần và TK09 một lần. Sau đó chọn **SELECT thứ hai, Q-P12-05** trong [02_reports.sql](../../database/05_queries/02_reports.sql), kể cả hai subquery lồng bên trong.
 
 | Bước truy vấn | Tính tay trên seed |
 |---|---|
@@ -49,7 +49,7 @@ Mở [hướng dẫn cài đặt và SQLTools](Huong_dan_demo_MySQL_SQLTools.md)
 
 > “Subquery trong cùng chọn hội viên có giao dịch thành công. Subquery kế tiếp tính trung bình số dư của nhóm đó. Truy vấn ngoài so tất cả hội viên với ngưỡng, nên mốc là số dư 175.000 đồng chứ không phải trung bình giá trị giao dịch.”
 
-**3. Trigger T1 (PDF tr. 39–41).** Chọn **BTL2 lab**, mở [05_trigger_t1.sql](../../database/demo/05_trigger_t1.sql). Khi hai mã thử đều chưa tồn tại, chọn từ START TRANSACTION đến hết SELECT sau ROLLBACK rồi chạy **Run Selected Query một lần**. Mở các tab kết quả theo thứ tự. Nếu driver chỉ chạy được một câu mỗi lượt, dùng cách một phiên ở mục 4 của hướng dẫn chung, nhập mật khẩu lab.
+**3. Trigger T1 (PDF).** Chọn **BTL2 lab**, mở [05_trigger_t1.sql](../../database/demo/05_trigger_t1.sql). Khi hai mã thử đều chưa tồn tại, chọn từ START TRANSACTION đến hết SELECT sau ROLLBACK rồi chạy **Run Selected Query một lần**. Mở các tab kết quả theo thứ tự. Nếu driver chỉ chạy được một câu mỗi lượt, dùng cách một phiên ở mục 4 của hướng dẫn chung, nhập mật khẩu lab.
 
 Đọc số theo thứ tự: `BeforeInsert=0`; biên lai thử `BL_SQL_T1` được thêm với trạng thái `ChuaThanhToan`, tiền nhận/hoàn **0/0**; UPDATE thành **1/1**; sau DELETE, `AfterDelete=0`; `AfterRollback=0` cho phiên thử `P_SQL_T1`. File dùng giao dịch để dọn cả phiên và biên lai. Nếu chạy từng phần và dừng trước cuối, ROLLBACK trên đúng kết nối đó trước khi chuyển người.
 
@@ -57,7 +57,7 @@ Trong SQLTools **lab**, mở [05b_trigger_t1_sai.sql](../../database/demo/05b_tr
 
 > “T1 kiểm tra trạng thái cũ qua OLD ở BEFORE UPDATE/DELETE. Biên lai đã thanh toán phải giữ lịch sử, còn biên lai chưa thanh toán có thể điều chỉnh.”
 
-**4. Hàm chi ví (PDF tr. 51–53).** Với **runtime**, mở [08_ham.sql](../../database/demo/08_ham.sql) và chạy **hai SELECT đầu**. Giao dịch TK02 có nạp 50.000 đồng và trừ tiền máy 15.000 đồng. Với khoảng `[01/10, 01/11)`, hàm trả **15.000** cho TK02 và **NULL** cho `TK_NONE`. Chạy lại SELECT đọc giao dịch nếu muốn chứng minh việc gọi hàm không sửa ví.
+**4. Hàm chi ví (PDF).** Với **runtime**, mở [08_ham.sql](../../database/demo/08_ham.sql) và chạy **hai SELECT đầu**. Giao dịch TK02 có nạp 50.000 đồng và trừ tiền máy 15.000 đồng. Với khoảng `[01/10, 01/11)`, hàm trả **15.000** cho TK02 và **NULL** cho `TK_NONE`. Chạy lại SELECT đọc giao dịch nếu muốn chứng minh việc gọi hàm không sửa ví.
 
 > “Trong hàm, CURSOR duyệt giao dịch thành công trong khoảng nửa mở. Nạp tiền bị bỏ qua; trừ tiền máy/dịch vụ được cộng, hoàn tiền được trừ. Mã hội viên không tồn tại hoặc khoảng thời gian không hợp lệ trả NULL.”
 
@@ -77,3 +77,15 @@ Trong SQLTools **lab**, mở [05b_trigger_t1_sai.sql](../../database/demo/05b_tr
 | Hỏi chéo với Nguyễn Phúc Bảo Đạt: khoản 15.000 có xuất hiện hai lần trong doanh thu ngày không? | Tiền trừ ví giải thích cách khách trả. Báo cáo doanh thu lấy 15.000 từ biên lai đã thanh toán, không cộng lại luồng trừ ví thành một nguồn thu thứ hai. |
 
 Minh chứng đã lưu: [CLI trước/sau](../../evidence/dbms/vscode_20261121/demo_cli.txt) · [lỗi SQLTools](../../evidence/dbms/vscode_20261121/sqltools_errors.txt) · [test SQL](../../tests/sql/test_p12_database.py).
+
+## Hình và trang PDF đã đối chiếu
+
+Số trang in ở chân trang của PDF build ngày 29/11.
+
+| Nội dung | Hình | Trang |
+|---|---|---|
+| Q05, hội viên và ví | 1.19 | 28 |
+| T1 chặn sửa biên lai | 2.9 | 40 |
+| T1 cho phép biên lai chưa thu | 2.10 | 41 |
+| Hàm chi ví ròng | 2.21 | 54 |
+| Dữ liệu nguồn Q05 | B.5 | 71 |

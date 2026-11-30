@@ -1,2 +1,2 @@
--> Filter: ((DICH_VU.TrangThaiKinhDoanh = 'DangKinhDoanh') and (DICH_VU.MaNhomDV = 'N01') and (DICH_VU.GiaBanHienHanh between 10000 and 30000))  (cost=57.3 rows=250) (actual time=0.0143..0.0978 rows=250 loops=1)
-    -> Covering index range scan on DICH_VU using ix_dich_vu_filter over (MaNhomDV = 'N01' AND TrangThaiKinhDoanh = 'DangKinhDoanh' AND 10000 <= GiaBanHienHanh <= 30000)  (cost=57.3 rows=250) (actual time=0.0127..0.0616 rows=250 loops=1)
+-> Filter: ((DICH_VU.TrangThaiKinhDoanh = 'DangKinhDoanh') and (DICH_VU.MaNhomDV = 'N01') and (DICH_VU.GiaBanHienHanh between 10000 and 30000))  (cost=57.3 rows=250) (actual time=0.0183..0.135 rows=250 loops=1)
+    -> Covering index range scan on DICH_VU using ix_dich_vu_filter over (MaNhomDV = 'N01' AND TrangThaiKinhDoanh = 'DangKinhDoanh' AND 10000 <= GiaBanHienHanh <= 30000)  (cost=57.3 rows=250) (actual time=0.0162..0.0887 rows=250 loops=1)

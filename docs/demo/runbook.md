@@ -31,3 +31,5 @@ Mỗi thành viên lưu một bản ghi gồm họ tên, tên máy, ngày chạy
 4. Chạy A thêm/sửa/xóa một khu thử, B thêm/sửa/xóa một dòng (15.000 → 39.000 → 27.000 → 15.000), C đọc doanh thu 20–22/10 (67.000, 50.000, 0). So với [SQL cùng schema](../../database/demo/09_web_doi_chieu.sql); lưu ảnh hoặc log đã che mật khẩu.
 
 Đối chiếu đủ năm bản ghi của Nguyễn Thành Đạt, Nguyễn Minh Đạt, Nguyễn Phúc Bảo Đạt, Nguyễn Hữu Tây và Trần Tiến Thành trước khi xác nhận cả nhóm dùng cùng phiên bản.
+
+Các luồng đã chạy và trang PDF mới tại [nghiệm thu ngày 29/11](nghiem_thu_local.md). B tự mở đơn vừa tạo. Khi mở lại, bấm Chi tiết đơn dịch vụ, chọn mã rồi Đọc đơn. Sau tiếp nhận, các nút sửa bị khóa và có lý do.

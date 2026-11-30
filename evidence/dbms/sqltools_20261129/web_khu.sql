@@ -1,0 +1,2 @@
+SELECT MaKhuVuc,TenKhuVuc,MoTaViTri FROM KHU_VUC
+WHERE MaKhuVuc='KV99';

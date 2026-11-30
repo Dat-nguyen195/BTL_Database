@@ -1,4 +1,33 @@
 % !TeX root = ../main.tex
-\chapter{Minh chứng MySQL CLI ngày 20/11/2026}\label{app:cli}
-Các ảnh dưới là cửa sổ ứng dụng mysql CLI kết nối MySQL 8.4.13 trên database thử nghiệm được tạo riêng từ schema và seed. SQL được đưa dưới dạng văn bản; đầu ra đầy đủ được lưu cùng ảnh tại \path{evidence/dbms/cli_20261120/}. Những dòng ERROR trong các ca sai là kết quả từ chối được chủ động kiểm tra. Lượt CLI ngày 28/11 ở Phần 1–2 có SQL và đầu ra riêng tại \path{evidence/dbms/cli_20261128/}.
-\input{generated/cli_details.tex}
+\chapter{Các ca đối chiếu trong SQLTools}\label{app:cli}
+Các ảnh dùng kết nối lab trên schema \code{quan_net_btl2_vscode}. Mỗi ảnh có câu SQL đi kèm tại \path{evidence/dbms/sqltools_20261129/}. Ca T2 hợp lệ dùng một kết nối từ START TRANSACTION đến ROLLBACK. Đơn web là một giao dịch khác, xem Phụ lục~\ref{app:vscode-demo}. Ảnh CLI của các lượt trước được lưu trong thư mục minh chứng gốc.
+\section{Khu vực và ràng buộc}
+\snapshot{fk_sai}{Đổi nhóm máy M01 sang một mã thiếu bị khóa ngoại từ chối.}{fig:current-fk_sai}
+\snapshot{m01_sau}{Đọc lại M01 sau ca sai. Máy vẫn ở KV01, nhóm VIP.}{fig:current-m01_sau}
+\snapshot{kv_trung}{Thêm KVSQL09 lần thứ hai khi mã còn tồn tại bị từ chối.}{fig:current-kv_trung}
+\snapshot{kv_thieu}{Cập nhật khu vực thiếu mã bị từ chối.}{fig:current-kv_thieu}
+\snapshot{kv_phu_thuoc}{KV01 có dữ liệu phụ thuộc nên thủ tục từ chối xóa.}{fig:current-kv_phu_thuoc}
+\section{Biên lai và ví của hội viên}
+\snapshot{t1_truoc}{Biên lai mẫu trước khi thử sửa hoặc xóa.}{fig:current-t1_truoc}
+\snapshot{t1_xoa}{DELETE biên lai đã thanh toán bị từ chối.}{fig:current-t1_xoa}
+\snapshot{t1_sau}{Đọc lại biên lai sau hai ca lỗi. Trạng thái và số tiền được bảo toàn.}{fig:current-t1_sau}
+\snapshot{t1_efface}{Với biên lai thử chưa thu, số bản ghi sau DELETE bằng 0.}{fig:current-t1_efface}
+\snapshot{t1_rollback}{ROLLBACK hoàn tác cả phiên được tạo cho ca T1.}{fig:current-t1_rollback}
+\section{Bốn mốc tổng đơn trong cùng một giao dịch}
+\snapshot{t2_kiem_tra}{Trước khi chạy, DV01 giá 15.000 đồng và mã đơn thử chưa có.}{fig:current-t2_kiem_tra}
+\snapshot{t2_zero}{Tạo đầu đơn thử. Tổng bằng 0.}{fig:current-t2_zero}
+\snapshot{t2_30000}{Thêm hai DV01. Tổng đầu đơn bằng 30.000 đồng.}{fig:current-t2_30000}
+\snapshot{t2_45000}{Đổi số lượng thành ba. Tổng tăng thêm 15.000 đồng, đạt 45.000 đồng.}{fig:current-t2_45000}
+\snapshot{t2_supprime}{Xóa dòng DV01. Đầu đơn vẫn tồn tại với tổng 0 đồng.}{fig:current-t2_supprime}
+\snapshot{t2_rollback}{Sau ROLLBACK, truy vấn mã đơn thử trả 0 dòng.}{fig:current-t2_rollback}
+\section{Ba thao tác bị chặn trên đơn đã khóa}
+\snapshot{khoa_dau}{Trước ca sai, đơn mẫu có tổng 52.000 đồng.}{fig:current-khoa_dau}
+\snapshot{khoa_dong}{Ba dòng chi tiết ban đầu của đơn mẫu.}{fig:current-khoa_dong}
+\snapshot{khoa_them}{Thử INSERT món mới trên đơn đã khóa. MySQL từ chối ghi chứng từ khóa.}{fig:current-khoa_them}
+\snapshot{khoa_sua}{Thử UPDATE số lượng trên cùng đơn. MySQL từ chối.}{fig:current-khoa_sua}
+\snapshot{khoa_xoa}{Thử DELETE dòng DV01 trên cùng đơn. MySQL từ chối.}{fig:current-khoa_xoa}
+\snapshot{khoa_dong_sau}{Đọc lại sau ba lỗi. Cả ba món và số lượng ban đầu vẫn còn.}{fig:current-khoa_dong_sau}
+\snapshot{khoa_dau_sau}{Đầu đơn sau ba lần từ chối vẫn có tổng 52.000 đồng.}{fig:current-khoa_dau_sau}
+\section{Ngày và ngưỡng tồn kho}
+\snapshot{ngay_sai}{Kỳ 01/10–01/11 vượt độ chênh tối đa 30 ngày và bị từ chối.}{fig:current-ngay_sai}
+\snapshot{nguong_sai}{Thủ tục tồn kho từ chối ngưỡng âm.}{fig:current-nguong_sai}

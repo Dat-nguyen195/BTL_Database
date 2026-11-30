@@ -15,21 +15,18 @@
 \end{figure}
 
 \section{Kết quả thao tác SQLTools}
-SQLTools 0.28.6 với driver MySQL 0.6.7 trả nhiều tab kết quả cho một vùng chứa nhiều câu. Thử gửi \code{DELIMITER} báo lỗi cú pháp từ MySQL, nên phần cài và định nghĩa routine chạy trong mysql CLI. Trong phép thử lab, hai lần chạy liên tiếp dùng cùng \code{CONNECTION_ID()}, đọc thấy giá trị chưa chốt mà kết nối độc lập chưa thấy. Sau \code{ROLLBACK}, giá trị trở về ban đầu. Một vùng chạy có câu lỗi ở giữa dừng ở đó trong phép thử biến phiên. Hai khối T1/T2 của kịch bản dùng một batch CLI để giữ cùng kết nối từ đầu đến rollback.
+SQLTools 0.28.6 với driver MySQL 0.6.7 trả nhiều tab kết quả cho một vùng chứa nhiều câu. Thử gửi \code{DELIMITER} báo lỗi cú pháp từ MySQL, nên phần cài và định nghĩa routine chạy trong mysql CLI. Trong phép thử lab, hai lần chạy liên tiếp dùng cùng \code{CONNECTION_ID()}, đọc thấy giá trị chưa chốt mà kết nối độc lập chưa thấy. Sau \code{ROLLBACK}, giá trị trở về ban đầu. Một vùng chạy có câu lỗi ở giữa dừng ở đó trong phép thử biến phiên. Trong SQLTools, chọn cả tệp T1 hoặc T2 cho ca đúng. Mở từng tab kết quả trong lượt chạy đó. Với tệp ca sai, chọn riêng từng lệnh.
 
 \section{Đối chiếu web trên schema cài từ SQL}
 SQLTools đọc khu vực trước và sau các thao tác A. Với B, số lượng chi tiết và tổng đầu đơn lần lượt là 1 dòng/15.000, 2 dòng/39.000, 2 dòng/27.000 và 1 dòng/15.000. Sau tiếp nhận, yêu cầu thêm bị từ chối và dữ liệu giữ nguyên. Với C, kết quả CALL đúng cả năm trường theo từng ngày khi đối chiếu với dữ liệu web.
-\begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{assets/vscode/zip_B_inserted.png}
-\caption{SQLTools đọc đầu đơn và hai dòng chi tiết sau thao tác thêm trên web. Tổng đầu đơn là 39.000 đồng.}
-\label{fig:vscode-order}
-\end{figure}
-\begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=.62\textheight,keepaspectratio]{assets/vscode/zip_C_revenue.png}
-\caption{Cùng câu CALL trong VS Code dùng để so sánh với dữ liệu doanh thu qua web.}
-\label{fig:vscode-revenue}
-\end{figure}
-SQL thực thi và kết quả đối chiếu ở \path{evidence/dbms/vscode_20261121/zip_web.sql} và \path{evidence/dbms/vscode_20261121/zip_web.json}.
+\snapshot{web_khu}{Cùng KV99 sau UPDATE trên web ở Hình~\ref{fig:p3-area}. SQLTools đọc tên Khu đã sửa trước khi xóa.}{fig:vscode-area}
+\snapshot{web_dau}{Đọc đầu đơn bằng mã do web trả ở Hình~\ref{fig:p3-lines}. Sau khi sửa DV02 còn một, tổng là 27.000 đồng.}{fig:vscode-order}
+\snapshot{web_dong}{Cùng mã đơn web. Hai dòng DV01 và DV02 có số lượng một, thành tiền 15.000 và 12.000 đồng.}{fig:vscode-lines}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/app/locked_order.png}\caption{Thu ngân mở lại đơn sau khi pha chế tiếp nhận. Các nút sửa bị khóa.}\label{fig:web-lock}\end{figure}
+\snapshot{doanh_thu}{Cùng tham số 20–22/10 như màn hình C. Flask giải mã kết quả CALL thành ba dòng.}{fig:vscode-revenue}
+\snapshot{khong_thu}{CALL riêng ngày 22/10. Web và MySQL trả cùng một ngày có các khoản thu và hoàn bằng 0.}{fig:vscode-empty}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{assets/app/empty_day.png}\caption{Chỉ chọn ngày 22/10 trên web. Bốn cột tiền bằng 0 đồng.}\label{fig:web-empty}\end{figure}
+Kết quả theo vai trò, mã đơn, kỳ báo cáo và đối chiếu năm trường được ghi ở \path{evidence/app/p3_20261129/verification.json}.
 
 \begin{table}[H]\centering\small
 \caption{Doanh thu theo ngày trên seed. Web và SQLTools khớp cả năm trường.}

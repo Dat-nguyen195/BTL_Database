@@ -1,0 +1,2 @@
+UPDATE NHAN_VIEN SET LuongCoBan=-1
+WHERE MaTaiKhoan='TK03';

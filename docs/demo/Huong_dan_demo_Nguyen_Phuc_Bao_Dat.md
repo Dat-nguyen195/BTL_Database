@@ -20,10 +20,10 @@ Phần thêm 3 do Nguyễn Thành Đạt (2410709) phụ trách. Phần giải t
 
 ## B. Từ dữ liệu đến kết quả
 
-1. **Q02–Q03 (§1.3.2–3, tr. 25–26).** Từ bảng dịch vụ, Q02 nối tên nhóm, lọc nhóm/trạng thái/khoảng giá rồi xếp giá giảm dần. Q03 đọc đơn đã thanh toán, nhóm theo ngày **đặt** và kênh. COUNT đếm đơn và SUM cộng tổng tiền từng nhóm.
-2. **Bốn chỉ mục vận hành (§1.2, tr. 15, 17, 19, 21).** Trong tệp chỉ mục, tìm bốn dòng CREATE INDEX cho đơn, biên lai, ví và ca. Đơn và biên lai lọc theo một mốc thời gian. Ví tìm đúng người rồi mới giới hạn khoảng ngày. Với ca trực, kiểm hai đầu để tìm ca giao với khoảng xét. EXPLAIN ANALYZE chạy câu đọc và hiển thị cách MySQL tìm dòng, cùng số dòng và thời gian.
-3. **Thủ tục doanh thu (§2.3.1, tr. 45–47).** Trong [05_reports_p12.sql](../../database/06_procedures/05_reports_p12.sql), bắt đầu ở `sp_bao_cao_doanh_thu_ngay`; thủ tục tồn kho kế tiếp thuộc Tiến Thành. IF kiểm hai ngày và giới hạn 31 ngày lịch (Hình 2.16 tr. 46). WHILE xét từng ngày; SUM cộng tiền giờ trên biên lai, tiền đơn theo ngày thanh toán, tiền hoàn theo ngày hoàn. COALESCE đổi tổng trống thành 0. Ngày 20/10 thêm vào mảng một mục có thu ròng 67.000; ngày 22/10 thêm một mục có giá trị 0. SELECT cuối trả **một hàng SQL chứa mảng JSON**.
-4. **Màn hình C (§3.2.3, tr. 62).** Nút Xem báo cáo ở [JavaScript, report-form](../../apps/frontend/src/main.js) gửi hai ngày tới [route get_daily_revenue_report](../../apps/backend/src/routes/read_routes.py). [Service](../../apps/backend/src/services/report_service.py) kiểm quyền và khoảng ngày; [repository get_daily_revenue](../../apps/backend/src/repositories/report_repo.py) gọi thủ tục, lấy hàng qua `stored_results()/fetchall()`, giải mã ô JSON bằng `json.loads`. Route trả dữ liệu về vùng `#report-result`.
+1. **Q02–Q03 (§1.3.2–3, PDF).** Từ bảng dịch vụ, Q02 nối tên nhóm, lọc nhóm/trạng thái/khoảng giá rồi xếp giá giảm dần. Q03 đọc đơn đã thanh toán, nhóm theo ngày **đặt** và kênh. COUNT đếm đơn và SUM cộng tổng tiền từng nhóm.
+2. **Bốn chỉ mục vận hành (§1.2, PDF).** Trong tệp chỉ mục, tìm bốn dòng CREATE INDEX cho đơn, biên lai, ví và ca. Đơn và biên lai lọc theo một mốc thời gian. Ví tìm đúng người rồi mới giới hạn khoảng ngày. Với ca trực, kiểm hai đầu để tìm ca giao với khoảng xét. EXPLAIN ANALYZE chạy câu đọc và hiển thị cách MySQL tìm dòng, cùng số dòng và thời gian.
+3. **Thủ tục doanh thu (§2.3.1, PDF).** Trong [05_reports_p12.sql](../../database/06_procedures/05_reports_p12.sql), bắt đầu ở `sp_bao_cao_doanh_thu_ngay`; thủ tục tồn kho kế tiếp thuộc Tiến Thành. IF kiểm hai ngày và giới hạn 31 ngày lịch (Hình 2.16 PDF). WHILE xét từng ngày; SUM cộng tiền giờ trên biên lai, tiền đơn theo ngày thanh toán, tiền hoàn theo ngày hoàn. COALESCE đổi tổng trống thành 0. Ngày 20/10 thêm vào mảng một mục có thu ròng 67.000; ngày 22/10 thêm một mục có giá trị 0. SELECT cuối trả **một hàng SQL chứa mảng JSON**.
+4. **Màn hình C (§3.2.3, PDF).** Nút Xem báo cáo ở [JavaScript, report-form](../../apps/frontend/src/main.js) gửi hai ngày tới [route get_daily_revenue_report](../../apps/backend/src/routes/read_routes.py). [Service](../../apps/backend/src/services/report_service.py) kiểm quyền và khoảng ngày; [repository get_daily_revenue](../../apps/backend/src/repositories/report_repo.py) gọi thủ tục, lấy hàng qua `stored_results()/fetchall()`, giải mã ô JSON bằng `json.loads`. Route trả dữ liệu về vùng `#report-result`.
 
 ## C. Chạy demo và đối chiếu
 
@@ -35,7 +35,7 @@ Mở [hướng dẫn cài đặt và SQLTools](Huong_dan_demo_MySQL_SQLTools.md)
 
 ### Thao tác tại lớp
 
-**1. Hai truy vấn, hai màn hình nghiệp vụ (PDF tr. 25–26).** Trong [03_du_lieu_truy_van.sql](../../database/demo/03_du_lieu_truy_van.sql), chọn SELECT từ `DICH_VU`, rồi chọn SELECT từ `DON_GOI_DICH_VU` để thấy dữ liệu gốc. Sang [01_operations.sql](../../database/05_queries/01_operations.sql), chọn lần lượt câu thứ hai và thứ ba.
+**1. Hai truy vấn, hai màn hình nghiệp vụ (PDF).** Trong [03_du_lieu_truy_van.sql](../../database/demo/03_du_lieu_truy_van.sql), chọn SELECT từ `DICH_VU`, rồi chọn SELECT từ `DON_GOI_DICH_VU` để thấy dữ liệu gốc. Sang [01_operations.sql](../../database/05_queries/01_operations.sql), chọn lần lượt câu thứ hai và thứ ba.
 
 | Câu | Tính tay và kết quả |
 |---|---|
@@ -44,7 +44,7 @@ Mở [hướng dẫn cài đặt và SQLTools](Huong_dan_demo_MySQL_SQLTools.md)
 
 > “Q02 lọc thực đơn rồi sắp thứ tự theo giá. Q03 gom đơn đã thanh toán theo **ngày đặt và kênh đặt** để thống kê bán hàng. Kết quả này chưa bao gồm tiền giờ hoặc khoản hoàn.”
 
-**2. Chỉ mục vận hành và thiết kế phép đo (PDF tr. 15, 17, 19, 21).** Trong [02_chi_muc.sql](../../database/demo/02_chi_muc.sql), chọn lần lượt mỗi khối theo bảng dưới. Chạy `SHOW INDEX` rồi hai dòng EXPLAIN tương ứng. Ví dụ khối thứ hai so sánh cùng một khoảng `ThoiDiemDat` khi loại trừ và khi cho phép chỉ mục. Chỉ vào loại scan, điều kiện lọc, `actual rows` và `Sort` nếu xuất hiện. Seed ít dòng có thể vẫn quét bảng.
+**2. Chỉ mục vận hành và thiết kế phép đo (PDF).** Trong [02_chi_muc.sql](../../database/demo/02_chi_muc.sql), chọn lần lượt mỗi khối theo bảng dưới. Chạy `SHOW INDEX` rồi hai dòng EXPLAIN tương ứng. Ví dụ khối thứ hai so sánh cùng một khoảng `ThoiDiemDat` khi loại trừ và khi cho phép chỉ mục. Chỉ vào loại scan, điều kiện lọc, `actual rows` và `Sort` nếu xuất hiện. Seed ít dòng có thể vẫn quét bảng.
 
 | Chỉ mục | Điều kiện thực tế trong file 02 |
 |---|---|
@@ -53,11 +53,11 @@ Mở [hướng dẫn cài đặt và SQLTools](Huong_dan_demo_MySQL_SQLTools.md)
 | `ix_vi_nguoi_thoi_diem` | `MaNguoiChoi` bằng TK02, sau đó lọc khoảng `ThoiDiemGD` |
 | `ix_ca_khoang` | `ThoiDiemBatDau < cuối khoảng` và `ThoiDiemKetThuc > đầu khoảng` |
 
-Chỉ phần `CASES` và vòng lặp trong [script benchmark](../../scripts/benchmark_five_indexes.py). Mở JSON kết quả đã lưu để chứng minh mỗi bảng tổng hợp có **30.000 dòng**, mỗi cấu hình đọc **10 lượt**. Trong ca đơn hàng, cả hai lượt trả **720 dòng**. Tệp lưu hash đầu ra để đối chiếu tập kết quả. Script tạo schema tổng hợp riêng và ghi lại kết quả benchmark, nên trên lớp có thể dùng [bản kết quả đã lưu](../../evidence/queries/five_index_benchmark.json) để giải thích kịch bản.
+Chỉ phần `CASES` và vòng lặp trong [script benchmark](../../scripts/benchmark_five_indexes.py). Mở JSON kết quả đã lưu để chứng minh mỗi bảng tổng hợp có **30.000 dòng**, mỗi cấu hình đọc **10 lượt**. Trong ca đơn hàng, cả hai lượt trả **720 dòng**. Tệp lưu hash đầu ra để đối chiếu tập kết quả. Script tạo schema tổng hợp riêng và ghi lại kết quả benchmark, nên trên lớp có thể dùng [bản kết quả đã lưu](../../evidence/queries/five_index_benchmark_20261129.json) để giải thích kịch bản.
 
 > “Em chuẩn bị cùng dữ liệu, cùng bộ lọc và cùng truy vấn cho hai lượt. Em kiểm tra số dòng và hash kết quả trước khi so kế hoạch và thời gian. So EXPLAIN trên seed chỉ minh họa đường truy cập.”
 
-**3. Doanh thu theo ngày (PDF tr. 45–47).** Với **runtime**, ở [07_bao_cao.sql](../../database/demo/07_bao_cao.sql) chạy hai SELECT nguồn rồi chọn `CALL sp_bao_cao_doanh_thu_ngay('2026-10-20','2026-10-22')`. Mở cột JSON `BaoCaoDoanhThuNgay` trong kết quả:
+**3. Doanh thu theo ngày (PDF).** Với **runtime**, ở [07_bao_cao.sql](../../database/demo/07_bao_cao.sql) chạy hai SELECT nguồn rồi chọn `CALL sp_bao_cao_doanh_thu_ngay('2026-10-20','2026-10-22')`. Mở cột JSON `BaoCaoDoanhThuNgay` trong kết quả:
 
 | Ngày | Thu máy | Thu dịch vụ | Hoàn dịch vụ | Doanh thu ròng |
 |---|---:|---:|---:|---:|
@@ -71,7 +71,7 @@ Chọn CALL `'2026-10-01','2026-10-31'` để thấy mảng 31 ngày. Sang [07b_
 
 **Mở web cho ca này.** Trong VS Code mở bản luyện tập, kiểm tra `.env` ở thư mục gốc: `DB_HOST` và `DB_PORT` trùng SQLTools, `DB_NAME=quan_net_btl2_vscode`, `DB_USER=quan_net_vscode_app`, `DB_PASSWORD` là mật khẩu **runtime**. Chọn **Run and Debug → BTL2: Chạy web (schema đã cài) → F5**. Nếu vừa đổi .env, dừng rồi chạy lại. Mở địa chỉ Flask in trong terminal (mặc định `http://127.0.0.1:5000`), đăng nhập web bằng `admin` / `MatKhau123!`. Trong SQLTools runtime, chạy `SELECT DATABASE(), CURRENT_USER();` và so với cấu hình vừa mở. Dùng mã hoặc kỳ báo cáo bên dưới để đối chiếu cả kết quả web và SQL. [Cài Python và chuẩn bị .env lần đầu](Huong_dan_demo_MySQL_SQLTools.md#5-chạy-web-bằng-nút-vs-code-và-đối-chiếu-abc).
 
-**4. Demo màn hình C (PDF tr. 62).** Sau khi chạy web cùng schema theo [hướng dẫn chung](Huong_dan_demo_MySQL_SQLTools.md), vào **Báo cáo**, chọn **Doanh thu theo ngày (thủ tục)**, nhập **20–22/10/2026**, bấm **Xem báo cáo**. Đối từng trường với CALL trong [09_web_doi_chieu.sql](../../database/demo/09_web_doi_chieu.sql). Chỉ đoạn đọc JSON từ CALL trong [report_repo.py](../../apps/backend/src/repositories/report_repo.py). Cả hai nơi dùng cùng procedure.
+**4. Demo màn hình C (PDF).** Sau khi chạy web cùng schema theo [hướng dẫn chung](Huong_dan_demo_MySQL_SQLTools.md), vào **Báo cáo**, chọn **Doanh thu theo ngày (thủ tục)**, nhập **20–22/10/2026**, bấm **Xem báo cáo**. Đối từng trường với CALL trong [09_web_doi_chieu.sql](../../database/demo/09_web_doi_chieu.sql). Chỉ đoạn đọc JSON từ CALL trong [report_repo.py](../../apps/backend/src/repositories/report_repo.py). Cả hai nơi dùng cùng procedure.
 
 ## D. Kịch bản nói và vấn đáp
 
@@ -87,3 +87,20 @@ Chọn CALL `'2026-10-01','2026-10-31'` để thấy mảng 31 ngày. Sang [07b_
 | Hỏi chéo với Nguyễn Hữu Tây: trừ ví tiền máy có được cộng vào doanh thu lần nữa không? | Không cộng lần nữa. Biên lai là nguồn xác nhận khoản thu máy. Dữ liệu ví mô tả cách khách đã thanh toán. |
 
 Minh chứng đã lưu: [CLI](../../evidence/dbms/vscode_20261121/demo_cli.txt) · [lỗi SQLTools](../../evidence/dbms/vscode_20261121/sqltools_errors.txt) · [đối chiếu web C](../../evidence/dbms/vscode_20261121/zip_web.json).
+
+## Ngày không phát sinh
+
+Đăng nhập admin, bấm **Báo cáo**, chọn **Doanh thu theo ngày (thủ tục)**. Chọn hai ngày cùng là 22/10/2026 rồi bấm **Xem báo cáo**. Một dòng, bốn cột tiền bằng 0 ₫. Trong SQLTools runtime, chọn riêng CALL sp_bao_cao_doanh_thu_ngay('2026-10-22','2026-10-22'); và Run Selected Query. So năm trường với bảng web. Thu ngân chỉ có báo cáo tồn kho.
+
+## Hình và trang PDF đã đối chiếu
+
+Số trang in ở chân trang của PDF build ngày 29/11.
+
+| Nội dung | Hình | Trang |
+|---|---|---|
+| Q02, thực đơn | 1.16 | 23 |
+| Q03, tổng hợp đơn | 1.17 | 25 |
+| Lưu đồ doanh thu | 2.16 | 46 |
+| CALL doanh thu theo ngày | 2.17 | 48 |
+| Màn hình C | 3.7 | 62 |
+| Ngày không phát sinh | D.8 | 90 |

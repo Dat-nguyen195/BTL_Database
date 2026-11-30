@@ -26,3 +26,5 @@ Fixture dùng MySQL thật; mỗi ca tạo database `quan_net_test_<random>` và
 Ca trình duyệt cần Playwright và Chrome/Chromium. Kiểm thử bộ SQL độc lập cần chương trình `mysql` trong PATH. Thiếu TD_TEST_DB_PORT hoặc trình duyệt sẽ được ghi SKIP, không coi là PASS. Kết quả chính thức cần không SKIP. Clock cố định riêng cho ca trình duyệt để đối chiếu tiền; các ca biên thời gian có kiểm tra riêng.
 
 Kết quả toàn bộ bản hiện hành: `evidence/final_verification/all_20261121.xml` và `all_20261121.txt`. Kết quả lưu ngày 20/11/2026: `evidence/final_verification/all_20261120.xml` và `all_20261120.txt`. Minh chứng API/Chrome được ghi vào `evidence/app/` khi đặt TD_BROWSER_EVIDENCE_DIR.
+
+Kiểm tra giao diện và SQL ngày 29/11/2026 từ ZIP mới có 22 PASS, 0 FAIL, 0 SKIP. JUnit tại `evidence/final_verification/zip_20261129.xml`. Hai nhóm API và integration có log riêng cùng ngày. Lượt chạy toàn bộ bị ngắt trước tổng kết được lưu tại `interrupted_full_20261129.txt`, dùng để chẩn đoán.

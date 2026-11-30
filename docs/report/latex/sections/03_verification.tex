@@ -12,7 +12,7 @@ Bộ nguồn vector dùng chung kiểu nút và nhãn nhánh trong \path{diagram
 
 \section{Thêm 3 — Bộ đo chỉ mục có thể chạy lại}
 \textbf{Nguyễn Thành Đạt — MSSV 2410709.}
-\path{scripts/benchmark_five_indexes.py} tạo database riêng, sinh 30.000 hàng cho mỗi bảng theo mã tuần tự, thời điểm tăng từng hai phút và các quy tắc cố định cho nhóm, giá và chủ ví. Mỗi cặp dùng cùng SELECT trên cùng dữ liệu, đọc hết kết quả 10 lần trước và 10 lần sau CREATE INDEX. Chương trình lưu kế hoạch thực thi, số dòng, thời gian trung bình và SHA-256 của kết quả có thứ tự. Cả năm cặp trong \path{evidence/queries/five_index_benchmark.json} khớp hash. Ví dụ truy vấn đơn trả 720 dòng ở cả hai pha. Xem Bảng~\ref{tab:nam-chi-muc} và các hình kế hoạch ngay sau bảng.
+\path{scripts/benchmark_five_indexes.py} tạo database riêng, sinh 30.000 hàng cho mỗi bảng theo mã tuần tự, thời điểm tăng từng hai phút và các quy tắc cố định cho nhóm, giá và chủ ví. Mỗi cặp dùng cùng SELECT trên cùng dữ liệu, đọc hết kết quả 10 lần trước và 10 lần sau CREATE INDEX. Chương trình lưu kế hoạch thực thi, số dòng, thời gian trung bình và SHA-256 của kết quả có thứ tự. Cả năm cặp trong \path{evidence/queries/five_index_benchmark_20261129.json} khớp hash. Ví dụ truy vấn đơn trả 720 dòng ở cả hai pha. Xem Bảng~\ref{tab:nam-chi-muc} và các hình kế hoạch ngay sau bảng.
 
 \section{Kiến trúc và giao dịch}
 Giao diện HTML/CSS/JavaScript gọi REST API Flask trên cùng origin. Backend tách tuyến HTTP, dịch vụ nghiệp vụ và lớp truy cập dữ liệu. Dịch vụ nắm ranh giới BEGIN/COMMIT/ROLLBACK trên một kết nối; routine được gọi trong giao dịch đó, không tự chốt độc lập. Runtime dùng tài khoản hạn quyền, không cấp trực tiếp quyền cập nhật số dư ví hoặc tồn kho.
@@ -37,7 +37,7 @@ Nguồn minh chứng báo cáo &1\\
 \midrule
 \textbf{Tổng, 0 FAIL, 0 ERROR, 0 SKIP}&\textbf{113}\\\bottomrule
 \end{tabularx}\end{table}
-Lượt chạy ngày 21/11/2026 dùng MySQL 8.4.13 riêng và có cảnh báo deprecation từ MySQL Connector/Python. JUnit và log hiện hành tại \path{evidence/final_verification/all_20261121.xml} và \path{all_20261121.txt}. Lượt 107 ca ngày 20/11/2026 được lưu riêng như lịch sử kiểm thử. Dữ liệu test và tài khoản test được tạo riêng rồi dọn sau từng ca.
+Lượt chạy ngày 21/11/2026 dùng MySQL 8.4.13 riêng và có cảnh báo deprecation từ MySQL Connector/Python. JUnit và log của lượt này tại \path{evidence/final_verification/all_20261121.xml} và \path{all_20261121.txt}. Lượt 107 ca ngày 20/11/2026 được lưu riêng như lịch sử kiểm thử. Dữ liệu test và tài khoản test được tạo riêng rồi dọn sau từng ca.
 \subsection{Các ca biên có ảnh hưởng trực tiếp đến tính đúng}
 \begin{itemize}
 \item Đơn đặt, thanh toán và hoàn ở ba ngày khác nhau được phân bổ đúng mốc thu/hoàn.
@@ -51,3 +51,10 @@ Lượt 20/11/2026 giải nén gói vào thư mục mới, cài dependency theo 
 Quy trình tổng duyệt ngày 21/11/2026 cài cơ sở dữ liệu từ SQL, dùng SQLTools cho Phần 1–2 và khởi động Flask từ Run and Debug của VS Code cho Phần 3. Xem Phụ lục~\ref{app:vscode-demo} và \path{docs/demo/Huong_dan_demo_MySQL_SQLTools.md}.
 \section{Phạm vi chưa đưa vào demo}
 Ứng dụng chưa khóa máy vật lý. API chưa bao gồm đầy đủ hủy/hoàn, quản trị tài khoản, danh mục và ca trực. Các thao tác SQL quản trị ngoài API cần được đối chiếu riêng với toàn bộ quy tắc BTL1.
+
+\section{Đối chiếu ngày 29/11/2026}
+Chrome 1366 × 768 chạy A/B/C trên MySQL 8.0.46 riêng. Quản lý thực hiện CRUD khu vực và doanh thu. Thu ngân chỉnh dòng, pha chế tiếp nhận, hội viên bị từ chối xem đơn của người khác. Các lỗi quyền trả HTTP 403. Sửa đơn sau tiếp nhận trả HTTP 409 với mã \code{INVALID_STATE}. Kết quả và mã đơn tại \path{evidence/app/p3_20261129/verification.json}. Ca 01–31/10 trả 31 ngày; 01/10–01/11 báo 60001. Log tại \path{evidence/final_verification/sql_20261129.json}.
+
+Bản ZIP ngày 29/11 được giải nén vào thư mục mới và chạy 22 ca Chrome cùng SQL. Kết quả là 22 PASS, 0 FAIL, 0 SKIP. JUnit và log tại \path{evidence/final_verification/zip_20261129.xml} và \path{zip_20261129.txt}. Các nhóm API và tích hợp của lượt mới có hồ sơ riêng cùng ngày.
+
+Hai lượt API và tích hợp ngày 29/11 đạt lần lượt 30 và 60 ca, đều 0 FAIL, 0 ERROR, 0 SKIP. Cùng 22 ca từ ZIP và một ca bảo toàn nguồn minh chứng báo cáo, đã kiểm tra đủ 113 ca khác nhau. Tổng hợp tại \path{evidence/final_verification/summary_20261129.json}.

@@ -1,0 +1,1 @@
+CALL sp_khu_vuc_delete('KVSQL09');

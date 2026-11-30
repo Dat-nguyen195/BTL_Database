@@ -1,0 +1,3 @@
+EXPLAIN SELECT MaDichVu FROM DICH_VU
+WHERE MaNhomDV='N01' AND TrangThaiKinhDoanh='DangKinhDoanh' AND GiaBanHienHanh BETWEEN 10000 AND 30000
+ORDER BY GiaBanHienHanh, MaDichVu;

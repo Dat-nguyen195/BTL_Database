@@ -1,0 +1,1 @@
+SELECT COUNT(*) AS AfterRollback FROM PHIEN_SU_DUNG WHERE MaPhien='P_SQL_T1';

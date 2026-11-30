@@ -1,0 +1,2 @@
+UPDATE MAY_TRAM SET MaNhomMay='ZZ_NO'
+WHERE MaMay='M01';

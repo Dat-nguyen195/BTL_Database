@@ -1,3 +1,3 @@
--> Sort: DON_GOI_DICH_VU.ThoiDiemDat  (cost=3071 rows=30465) (actual time=6.87..6.92 rows=720 loops=1)
-    -> Filter: ((DON_GOI_DICH_VU.ThoiDiemDat >= TIMESTAMP'2026-10-05 00:00:00') and (DON_GOI_DICH_VU.ThoiDiemDat < TIMESTAMP'2026-10-06 00:00:00'))  (cost=3071 rows=30465) (actual time=0.618..6.78 rows=720 loops=1)
-        -> Table scan on DON_GOI_DICH_VU  (cost=3071 rows=30465) (actual time=0.163..4.71 rows=30000 loops=1)
+-> Sort: DON_GOI_DICH_VU.ThoiDiemDat  (cost=3001 rows=30000) (actual time=5.15..5.17 rows=720 loops=1)
+    -> Filter: ((DON_GOI_DICH_VU.ThoiDiemDat >= TIMESTAMP'2026-10-05 00:00:00') and (DON_GOI_DICH_VU.ThoiDiemDat < TIMESTAMP'2026-10-06 00:00:00'))  (cost=3001 rows=30000) (actual time=0.68..5.08 rows=720 loops=1)
+        -> Table scan on DON_GOI_DICH_VU  (cost=3001 rows=30000) (actual time=0.191..3.75 rows=30000 loops=1)

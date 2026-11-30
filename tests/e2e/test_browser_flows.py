@@ -37,6 +37,7 @@ def test_three_flows_in_browser(app,sql,monkeypatch):
             page.locator('#dashboard').wait_for(state='visible')
             page.wait_for_function("document.querySelector('#machine-select').options.length>0")
             # D1: Open and settle a member session, verify actual receipt/machine.
+            page.locator('#open-sessions').click()
             opened=submit('#session-form','/sessions')
             session_id=opened['data']['MaPhien']
             page.wait_for_function("document.querySelector('#close-session-id').value !== ''")
@@ -44,13 +45,16 @@ def test_three_flows_in_browser(app,sql,monkeypatch):
             assert sql('SELECT COUNT(*) AS n FROM BIEN_LAI_TIEN_MAY WHERE MaPhien=%s',(session_id,))[0]['n']==1
             assert sql("SELECT TrangThaiMay FROM MAY_TRAM WHERE MaMay='M01'")[0]['TrangThaiMay']=='AVAILABLE'
             # D2: Topup replay, draft → acceptance → wallet payment.
+            page.locator('#open-wallet').click()
             topup=submit('#topup-form','/wallet/topups')
             repeated=submit('#topup-form','/wallet/topups')
             assert repeated['meta']['replayed']
             assert topup['data']['MaGiaoDich']==repeated['data']['MaGiaoDich']
+            page.locator('#open-sessions').click()
             page.locator('[data-new="session-form"]').click()
             page.wait_for_function("document.querySelector('#machine-select').options.length>0")
             submit('#session-form','/sessions')
+            page.locator('#open-create').click()
             page.locator('#order-form [name=KenhDat]').select_option('TaiMay')
             created=submit('#order-form','/orders')
             order_id=created['data']['MaDonHang']
@@ -64,6 +68,7 @@ def test_three_flows_in_browser(app,sql,monkeypatch):
             assert sql("SELECT SoLuongTon FROM DICH_VU WHERE MaDichVu='DV01'")[0]['SoLuongTon']==48
             assert sql("SELECT SoDuVi FROM NGUOI_CHOI WHERE MaTaiKhoan='TK02'")[0]['SoDuVi']==170000
             # D3: Draft does not change stock; post changes once; reports are real.
+            page.locator('#open-inventory').click()
             document=submit('#inventory-form','/inventory-documents')
             document_id=document['data']['MaPhieuKho']
             assert sql("SELECT SoLuongTon FROM DICH_VU WHERE MaDichVu='DV01'")[0]['SoLuongTon']==48
@@ -72,6 +77,7 @@ def test_three_flows_in_browser(app,sql,monkeypatch):
             replay=submit('#post-form',f'/inventory-documents/{document_id}/post')
             assert replay['meta']['replayed']
             assert sql("SELECT SoLuongTon FROM DICH_VU WHERE MaDichVu='DV01'")[0]['SoLuongTon']==68
+            page.locator('#open-report').click()
             page.locator('#report-form [name=report]').select_option('revenue')
             page.locator('#report-form [name=FromDate]').fill('2026-10-26')
             page.locator('#report-form [name=ToDate]').fill('2026-10-26')

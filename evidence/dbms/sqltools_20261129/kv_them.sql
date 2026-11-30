@@ -1,0 +1,1 @@
+CALL sp_khu_vuc_insert('KVSQL09','Khu thử SQLTools','Tầng 2');

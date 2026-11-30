@@ -1,0 +1,65 @@
+......................                                                   [100%]
+=============================== warnings summary ===============================
+tests/e2e/test_browser_flows.py: 7 warnings
+tests/e2e/test_browser_p3.py: 1 warning
+tests/e2e/test_e2e_scenarios.py: 7 warnings
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/apps/backend/src/services/transaction.py:12: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    results = [result.fetchall() for result in cursor.stored_results()]
+
+tests/e2e/test_browser_flows.py: 20 warnings
+tests/e2e/test_browser_p3.py: 8 warnings
+tests/e2e/test_e2e_scenarios.py: 18 warnings
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/apps/backend/src/repositories/core.py:52: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    sets=[result.fetchall() for result in cur.stored_results()]
+
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/apps/backend/src/services/area_service.py:34: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    results = [result.fetchall() for result in cur.stored_results()]
+
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/apps/backend/src/services/order_service.py:126: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    for result in cur.stored_results():
+
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/apps/backend/src/repositories/report_repo.py:10: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    result_sets = [result.fetchall() for result in cursor.stored_results()]
+
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/tests/e2e/test_browser_p3.py:89: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    expected = json.loads(next(cur.stored_results()).fetchone()[0])
+
+tests/sql/test_p12_database.py::test_crud_khu_vuc
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/tests/sql/test_p12_database.py:171: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    result = next(cur.stored_results()).fetchall()[0]
+
+tests/sql/test_p12_database.py::test_crud_khu_vuc
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/tests/sql/test_p12_database.py:188: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    result = next(cur.stored_results()).fetchall()[0]
+
+tests/sql/test_p12_database.py::test_crud_khu_vuc
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/tests/sql/test_p12_database.py:210: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    result = next(cur.stored_results()).fetchall()[0]
+
+tests/sql/test_p12_database.py::test_procedures_p12_reports
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/tests/sql/test_p12_database.py:272: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    res = next(cur.stored_results()).fetchall()[0][0]
+
+tests/sql/test_p12_database.py::test_procedures_p12_reports
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/tests/sql/test_p12_database.py:288: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    res2 = next(cur.stored_results()).fetchall()[0][0]
+
+tests/sql/test_p12_database.py::test_revenue_report_date_separation
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/tests/sql/test_p12_database.py:345: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    raw = next(cur.stored_results()).fetchall()[0][0]
+
+tests/sql/test_p12_database.py::test_sp_bao_cao_ton_dich_vu_long_name
+  /tmp/btl2-demoweb.z99GSj/newzip/BTL2_L09_Nhom09/tests/sql/test_p12_database.py:400: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    raw = next(cur.stored_results()).fetchall()[0][0]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 77 warnings in 209.78s (0:03:29)

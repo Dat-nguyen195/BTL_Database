@@ -1,0 +1,18 @@
+..............................                                           [100%]
+=============================== warnings summary ===============================
+tests/api/test_prepaid_and_worker.py::test_worker_closes_at_deadline_not_scan_time
+tests/api/test_prepaid_and_worker.py::test_worker_closes_at_deadline_not_scan_time
+tests/api/test_write_and_idempotency.py::test_open_session_and_replay
+tests/api/test_write_and_idempotency.py::test_open_session_and_replay
+tests/api/test_write_and_idempotency.py::test_topup_and_replay
+tests/api/test_write_and_idempotency.py::test_order_atomic_creation_and_lines_validation
+  /media/nguyen-dat/New Volume/HK1_261/Database/Assignment/Assignment/BTL2_Database_HK261/apps/backend/src/services/transaction.py:12: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    results = [result.fetchall() for result in cursor.stored_results()]
+
+tests/api/test_prepaid_and_worker.py: 3 warnings
+tests/api/test_write_and_idempotency.py: 13 warnings
+  /media/nguyen-dat/New Volume/HK1_261/Database/Assignment/Assignment/BTL2_Database_HK261/apps/backend/src/repositories/core.py:52: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    sets=[result.fetchall() for result in cur.stored_results()]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 22 warnings in 290.33s (0:04:50)

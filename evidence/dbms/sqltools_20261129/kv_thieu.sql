@@ -1,0 +1,1 @@
+CALL sp_khu_vuc_update('KV_NONE','Không có',NULL);

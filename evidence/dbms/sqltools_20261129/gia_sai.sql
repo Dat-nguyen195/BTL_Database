@@ -1,0 +1,2 @@
+UPDATE DICH_VU SET GiaBanHienHanh=-1
+WHERE MaDichVu='DV01';

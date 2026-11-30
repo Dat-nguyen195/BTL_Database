@@ -1,0 +1,1 @@
+CALL sp_bao_cao_doanh_thu_ngay('2026-10-22','2026-10-22');

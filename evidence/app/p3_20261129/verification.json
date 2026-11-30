@@ -1,0 +1,111 @@
+{
+  "admin": {
+    "area": true,
+    "edit": true,
+    "accept": true,
+    "post": true,
+    "inventory": true,
+    "reports": true,
+    "create": true,
+    "daily": true
+  },
+  "A": "KV99 INSERT, select row, UPDATE, DELETE verified",
+  "C": [
+    {
+      "DoanhThuRong": 67000,
+      "HoanDichVu": 0,
+      "Ngay": "2026-10-20",
+      "ThuDichVu": 52000,
+      "ThuTienMay": 15000
+    },
+    {
+      "DoanhThuRong": 50000,
+      "HoanDichVu": 0,
+      "Ngay": "2026-10-21",
+      "ThuDichVu": 50000,
+      "ThuTienMay": 0
+    },
+    {
+      "DoanhThuRong": 0,
+      "HoanDichVu": 0,
+      "Ngay": "2026-10-22",
+      "ThuDichVu": 0,
+      "ThuTienMay": 0
+    }
+  ],
+  "C_empty": [
+    {
+      "DoanhThuRong": 0,
+      "HoanDichVu": 0,
+      "Ngay": "2026-10-22",
+      "ThuDichVu": 0,
+      "ThuTienMay": 0
+    }
+  ],
+  "cashier1": {
+    "area": false,
+    "edit": true,
+    "accept": true,
+    "post": false,
+    "inventory": true,
+    "reports": true,
+    "create": true,
+    "daily": false,
+    "areas_api": [
+      403,
+      "FORBIDDEN"
+    ],
+    "daily_api": [
+      403,
+      "FORBIDDEN"
+    ],
+    "post_api": [
+      403,
+      "FORBIDDEN"
+    ]
+  },
+  "B": {
+    "key": "OA36A9B2E9E5D6D3EF36",
+    "totals": [
+      15000,
+      39000,
+      27000,
+      15000
+    ],
+    "locked": [
+      409,
+      "INVALID_STATE"
+    ]
+  },
+  "barista": {
+    "area": false,
+    "edit": false,
+    "accept": true,
+    "post": false,
+    "inventory": false,
+    "reports": false,
+    "create": false,
+    "daily": false,
+    "edit_api": [
+      403,
+      "FORBIDDEN"
+    ]
+  },
+  "player1": {
+    "area": false,
+    "edit": false,
+    "accept": false,
+    "post": false,
+    "inventory": false,
+    "reports": false,
+    "create": true,
+    "daily": false,
+    "foreign_order": [
+      403,
+      "FORBIDDEN"
+    ]
+  },
+  "mysql": "8.0.46-0ubuntu0.24.04.5",
+  "browser": "158.0.8127.88",
+  "viewport": "1366x768"
+}

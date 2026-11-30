@@ -19,20 +19,45 @@ function stable(form,payload,prefix) {
   if (!saved || saved.serialized!==serialized) keys.set(form,{serialized,key:code(prefix),request:'nap:'+crypto.randomUUID()});
   return keys.get(form);
 }
-async function run(action) {
-  try { await action(); } catch(error) { notice(error.message,true); }
+function feedback(origin, message, error=false) {
+  const element = origin && $(origin);
+  const panel = element?.closest('section');
+  let status = panel?.querySelector(':scope > .status');
+  if (!status && element) {
+    const form = element.closest('form') || element;
+    status = form.nextElementSibling?.matches('.status') ? form.nextElementSibling : document.createElement('p');
+    status.className='status';
+    status.setAttribute('role','status');
+    if (!status.isConnected) form.after(status);
+
+  }
+  if (status) { status.textContent=message; status.dataset.error=error; }
+  notice(message,error);
+}
+async function run(action, origin) {
+  try { await action(); } catch(error) {
+    feedback(origin,error instanceof TypeError ? 'Không kết nối được web. Kiểm tra Flask và mạng.' : error.message,true);
+  }
 }
 function bind(id,action) {
-  $(id).addEventListener('submit',event=>{ event.preventDefault(); run(async()=>{
-    const button=$(id+' button');button.disabled=true;
-    try { await action(value(id)); } finally {button.disabled=false;}
-  }); });
+  $(id).addEventListener('submit',event=>{
+    event.preventDefault();
+    const button=event.submitter;
+    run(async()=>{
+      if (button) button.disabled=true;
+      try { await action(value(id)); }
+      finally { if (button) button.disabled=false; syncLineButtons(); }
+    },id);
+  });
 }
-function result(id,response) {show(id,response.data);notice(response.meta.replayed?'Yêu cầu đã được xử lý trước đó; không ghi thêm lần nữa.':'Thao tác thành công.');}
+function result(id,response) {
+  show(id,response.data);
+  feedback(id,response.meta.replayed?'Yêu cầu đã được xử lý trước đó.':'Thao tác thành công.');
+}
 function option(select,items,label) {
   const old=select.value;select.replaceChildren();
   for(const [key,title] of items) {const opt=document.createElement('option');opt.value=key;opt.textContent=title;select.append(opt);}
-  if([...select.options].some(x=>x.value===old))select.value=old;
+  if(select.tagName==='SELECT' && [...select.options].some(x=>x.value===old))select.value=old;
 }
 async function refresh() {
   const [machines,services,sessions,orders]=await Promise.all(['/workstations','/services','/sessions','/orders'].map(x=>api(x)));
@@ -42,38 +67,141 @@ async function refresh() {
   }
   $('#machines').replaceChildren(table);
   option($('#machine-select'),machines.data.filter(x=>x.TrangThaiMay==='AVAILABLE').map(x=>[x.MaMay,x.TenMay]));
-  for(const id of ['#order-service','#inventory-service'])option($(id),services.data.map(x=>[x.MaDichVu,`${x.TenDichVu} · ${x.GiaBanHienHanh.toLocaleString('vi-VN')}đ · tồn ${x.SoLuongTon}`]));
+  for(const id of ['#order-service','#inventory-service','#line-form [name=MaDichVu]'])option($(id),services.data.map(x=>[x.MaDichVu,`${x.TenDichVu} · ${x.GiaBanHienHanh.toLocaleString('vi-VN')}đ · tồn ${x.SoLuongTon}`]));
+  option($('#available-orders'),orders.data.map(x=>[x.MaDonHang,x.TrangThaiPhucVu]));
   show('#overview',{Phien:sessions.data,Don:orders.data});
 }
 async function signedIn(identity) {
   user=identity;$('#login-panel').hidden=true;$('#dashboard').hidden=false;$('#logout').hidden=false;
   $('#account').textContent=`${user.TenDangNhap} · ${user.roles.join(', ')}`;
   for(const element of document.querySelectorAll('[data-staff]')) element.hidden=!element.dataset.staff.split(',').some(x=>user.roles.includes(x));
-  selectManagementScreen(user.roles.includes('QuanLy') ? 'area' : 'lines');
-  if(!user.roles.some(x=>['QuanLy','ThuNgan'].includes(x))) {
-    $('#session-form [name=MaNguoiChoi]').value=user.MaTaiKhoan;
-    $('#session-form [name=MaNguoiChoi]').readOnly=true;
+  for(const opt of document.querySelectorAll('option[hidden]')) opt.disabled=true;
+  const player=user.roles.includes('NguoiChoi') && !canEdit();
+  if(player) {
+    const owner=$('#session-form [name=MaNguoiChoi]');
+    owner.value=user.MaTaiKhoan; owner.readOnly=true;
   }
-  await refresh();notice('Đã đăng nhập.');
+  $('#report-form [name=report]').value=user.roles.includes('QuanLy')?'revenue-daily':'stock';
+  await showPage();
+  await refresh();
+  notice('Đã đăng nhập.');
 }
-function selectManagementScreen(screen) {
-  $('#area-screen').hidden=screen!=='area' || !user.roles.includes('QuanLy');
-  $('#order-lines-screen').hidden=screen!=='lines' || !user.roles.some(x=>['ThuNgan','QuanLy'].includes(x));
+function canEdit() { return user?.roles.some(x=>['ThuNgan','QuanLy'].includes(x)); }
+
+async function showPage() {
+  if (!user) return;
+  const links = [...document.querySelectorAll('.panel-nav a')];
+  const player = user.roles.includes('NguoiChoi') && !user.roles.includes('NhanVien');
+  const home = user.roles.includes('QuanLy') ? $('#open-areas') : player ? $('#open-sessions') : $('#open-lines');
+  const active = links.find(link => !link.hidden && link.hash === location.hash) || home;
+  if (location.hash !== active.hash) history.replaceState(null, '', active.hash);
+  for (const link of links) {
+    if (link === active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  for (const page of document.querySelectorAll('[data-page]')) {
+    page.hidden = page.dataset.page !== active.hash.slice(2);
+  }
+  document.title = active.textContent + ' · Quản lý quán Net';
+  window.scrollTo(0, 0);
+  if (active === $('#open-areas')) await loadAreas();
 }
-$('#open-areas').onclick=()=>selectManagementScreen('area');
-$('#open-lines').onclick=()=>selectManagementScreen('lines');
+window.addEventListener('hashchange', () => run(showPage));
 bind('#login-form',async data=>signedIn((await api('/auth/login',data)).data));
-$('#logout').onclick=()=>run(async()=>{await api('/auth/logout',{});location.reload();});
-$('#refresh').onclick=()=>run(refresh);
-$('#areas-refresh').onclick=()=>run(async()=>show('#areas-list',(await api('/areas')).data));
-bind('#area-form',async data=>{show('#areas-list',(await api('/areas',data)).data);notice('Đã thêm khu vực.');});
-$('#area-update').onclick=()=>run(async()=>{const d=value('#area-form');const key=d.MaKhuVuc;delete d.MaKhuVuc;show('#areas-list',(await api('/areas/'+encodeURIComponent(key),d,'PATCH')).data);notice('Đã cập nhật khu vực.');});
-$('#area-delete').onclick=()=>run(async()=>{const d=value('#area-form');show('#areas-list',(await api('/areas/'+encodeURIComponent(d.MaKhuVuc),{},'DELETE')).data);notice('Đã xóa khu vực.');});
-async function editLine(method) {const d=value('#line-form');const path='/orders/'+encodeURIComponent(d.MaDonHang)+'/lines/'+encodeURIComponent(d.MaDichVu);result('#line-result',await api(path,method==='DELETE'?{}:{SoLuong:Number(d.SoLuong)},method));}
-$('#line-read').onclick=()=>run(async()=>{const d=value('#line-form');show('#line-result',(await api('/orders/'+encodeURIComponent(d.MaDonHang))).data);});
-bind('#line-form',async()=>editLine('POST'));
-$('#line-update').onclick=()=>run(()=>editLine('PATCH'));
-$('#line-delete').onclick=()=>run(()=>editLine('DELETE'));
+$('#logout').onclick=()=>run(async()=>{await api('/auth/logout',{});history.replaceState(null,'',location.pathname);location.reload();});
+$('#refresh').onclick=()=>run(refresh,'#refresh');
+function dataTable(headers, rows) {
+  const table=document.createElement('table');
+  const head=table.createTHead().insertRow();
+  for (const title of headers) {
+    const th=document.createElement('th');th.textContent=title;head.append(th);
+  }
+  const body=table.createTBody();
+  for(const fields of rows) {
+    const row=body.insertRow();
+    for (const field of fields) {
+      const cell=row.insertCell();
+      if (field instanceof Node) cell.append(field); else cell.textContent=field;
+    }
+  }
+  return table;
+}
+async function loadAreas() {
+  const {data}=await api('/areas');
+  const rows=data.map(area=>{
+    const pick=document.createElement('button');
+    pick.type='button';pick.className='pick';pick.textContent=area.MaKhuVuc;
+    pick.onclick=()=>{
+      for(const key of ['MaKhuVuc','TenKhuVuc','MoTaViTri']) $('#area-form').elements[key].value=area[key] || '';
+      feedback('#area-form','Đã chọn '+area.MaKhuVuc+'.');
+    };
+    return [pick,area.TenKhuVuc,area.MoTaViTri];
+  });
+  $('#areas-list').replaceChildren(dataTable(['Chọn mã','Tên khu vực','Vị trí'],rows));
+}
+async function changeArea(method) {
+  const data=value('#area-form');
+  const key=data.MaKhuVuc;
+  const path=method==='POST'?'/areas':'/areas/'+encodeURIComponent(key);
+  if(method!=='POST') delete data.MaKhuVuc;
+  await api(path,method==='DELETE'?{}:data,method);
+  if(method==='DELETE') $('#area-form').reset();
+  await loadAreas();
+  feedback('#area-form',({POST:'Đã thêm ',PATCH:'Đã cập nhật ',DELETE:'Đã xóa '})[method]+key+'.');
+}
+$('#areas-refresh').onclick=()=>run(loadAreas,'#area-form');
+bind('#area-form',()=>changeArea('POST'));
+$('#area-update').onclick=()=>run(()=>changeArea('PATCH'),'#area-form');
+$('#area-delete').onclick=()=>run(()=>changeArea('DELETE'),'#area-form');
+let currentOrder;
+let readSequence=0;
+const money=n=>Number(n).toLocaleString('vi-VN')+' ₫';
+const states={MoiDat:'Mới đặt',DaTiepNhan:'Đã tiếp nhận',DangCheBien:'Đang chế biến',DaGiao:'Đã giao',DaHuy:'Đã hủy',ChuaThanhToan:'Chưa thanh toán',DaThanhToan:'Đã thanh toán'};
+function editableOrder() {
+  return currentOrder && currentOrder.MaDonHang===$('#read-key').value.trim() && canEdit()
+    && currentOrder.TrangThaiPhucVu==='MoiDat' && currentOrder.TrangThaiThanhToan==='ChuaThanhToan';
+}
+function syncLineButtons() {
+  for(const b of $('#line-form').querySelectorAll('button')) b.disabled=!editableOrder();
+}
+async function readOrder(key) {
+  const sequence=++readSequence;
+  if (currentOrder?.MaDonHang !== key) $('#action-result').hidden=true;
+  $('#read-key').value=key;
+  currentOrder=null;syncLineButtons();
+  $('#line-result').textContent='Đang đọc đơn '+key+'…';
+  let data;
+  try { ({data}=await api('/orders/'+encodeURIComponent(key))); }
+  catch(error) {
+    if(sequence!==readSequence) return;
+    $('#line-result').textContent='Chưa tải được chi tiết đơn.';
+    throw error;
+  }
+  if(sequence!==readSequence || key!==$('#read-key').value.trim()) return;
+  currentOrder=data;
+  $('#action-order-id').value=key;
+  const title=document.createElement('strong');
+  title.textContent=key+' · '+(states[data.TrangThaiPhucVu]||data.TrangThaiPhucVu)+' · '+(states[data.TrangThaiThanhToan]||data.TrangThaiThanhToan);
+  const table=dataTable(['Mã món','Tên món','Số lượng','Đơn giá','Thành tiền'],data.Lines.map(x=>[x.MaDichVu,x.TenDichVu,x.SoLuong,money(x.DonGiaBan),money(x.ThanhTien)]));
+  const total=document.createElement('p');total.className='total';total.textContent='Tổng tiền đơn '+money(data.TongTien);
+  $('#line-result').replaceChildren(title,table,total);
+  syncLineButtons();
+  const reason=!canEdit()?'Vai trò hiện tại chỉ được xem chi tiết.':(!editableOrder()?'Đơn đã khóa. Chỉ sửa được đơn mới đặt và chưa thanh toán.':'Đã đọc chi tiết từ MySQL.');
+  feedback('#read-form',reason);
+}
+$('#read-key').oninput=()=>{++readSequence;currentOrder=null;syncLineButtons();$('#line-result').textContent='Bấm Đọc đơn để xem mã đã chọn.';};
+bind('#read-form',data=>readOrder(data.MaDonHang.trim()));
+async function editLine(method) {
+  if(!editableOrder()) return;
+  const {MaDichVu,SoLuong}=value('#line-form');
+  const key=currentOrder.MaDonHang;
+  await api('/orders/'+encodeURIComponent(key)+'/lines/'+encodeURIComponent(MaDichVu),method==='DELETE'?{}:{SoLuong:Number(SoLuong)},method);
+  await readOrder(key);
+  feedback('#line-form','Đã cập nhật dòng '+MaDichVu+' và đọc lại tổng đơn.');
+}
+bind('#line-form',()=>editLine('POST'));
+$('#line-update').onclick=()=>run(()=>editLine('PATCH'),'#line-form');
+$('#line-delete').onclick=()=>run(()=>editLine('DELETE'),'#line-form');
 for(const button of document.querySelectorAll('[data-new]'))button.onclick=()=>{keys.delete('#'+button.dataset.new);notice('Đã tạo ngữ cảnh yêu cầu mới.');};
 bind('#session-form',async data=>{
   data.MaNguoiChoi=data.MaNguoiChoi||null;data.TienNapTruoc=Number(data.TienNapTruoc);
@@ -92,17 +220,21 @@ bind('#topup-form',async data=>{
 bind('#order-form',async data=>{
   const payload={KenhDat:data.KenhDat,MaPhien:data.KenhDat==='TaiMay'?data.MaPhien:null,Lines:[{MaDichVu:data.MaDichVu,SoLuong:Number(data.SoLuong)}]};
   payload.MaDonHang=stable('#order-form',payload,'O').key;
-  const response=await api('/orders',payload);result('#order-result',response);$('#action-order-id').value=payload.MaDonHang;await refresh();
+  const response=await api('/orders',payload);result('#order-result',response);location.hash=$('#open-lines').hash;await readOrder(response.data.MaDonHang);await refresh();
 });
-$('#accept-order').onclick=()=>run(async()=>{const key=$('#action-order-id').value;result('#order-result',await api('/orders/'+encodeURIComponent(key)+'/accept',{}));await refresh();});
-bind('#order-action-form',async data=>{result('#order-result',await api('/orders/'+encodeURIComponent(data.MaDonHang)+'/pay',{HinhThucThanhToan:data.HinhThucThanhToan}));await refresh();});
+$('#accept-order').onclick=()=>run(async()=>{const key=$('#action-order-id').value;$('#action-result').hidden=false;result('#action-result',await api('/orders/'+encodeURIComponent(key)+'/accept',{}));if(currentOrder?.MaDonHang===key) await readOrder(key);await refresh();},'#order-action-form');
+bind('#order-action-form',async data=>{$('#action-result').hidden=false;result('#action-result',await api('/orders/'+encodeURIComponent(data.MaDonHang)+'/pay',{HinhThucThanhToan:data.HinhThucThanhToan}));if(currentOrder?.MaDonHang===data.MaDonHang) await readOrder(data.MaDonHang);await refresh();});
 bind('#inventory-form',async data=>{
   const line={MaDichVu:data.MaDichVu,DonGiaVon:Number(data.DonGiaVon),[data.LoaiPhieu==='KiemKe'?'SoLuongThucTe':'SoLuong']:Number(data.SoLuong)};
   const payload={LoaiPhieu:data.LoaiPhieu,GhiChuLyDo:data.GhiChuLyDo||null,Lines:[line]};payload.MaPhieuKho=stable('#inventory-form',payload,'K').key;
   const response=await api('/inventory-documents',payload);result('#inventory-result',response);$('#post-document-id').value=payload.MaPhieuKho;await refresh();
 });
 bind('#post-form',async data=>{result('#inventory-result',await api('/inventory-documents/'+encodeURIComponent(data.MaPhieuKho)+'/post',{}));await refresh();});
-bind('#report-form',async data=>{const query=data.report==='stock'?'':('?'+new URLSearchParams({FromDate:data.FromDate,ToDate:data.ToDate}));result('#report-result',await api('/reports/'+data.report+query));});
-const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
-$('#report-form [name=FromDate]').value=today;$('#report-form [name=ToDate]').value=today;
+bind('#report-form',async data=>{const query=data.report==='stock'?'':('?'+new URLSearchParams({FromDate:data.FromDate,ToDate:data.ToDate}));const response=await api('/reports/'+data.report+query);
+  if(data.report==='revenue-daily') {
+    const fields=['ThuTienMay','ThuDichVu','HoanDichVu','DoanhThuRong'];
+    $('#report-result').replaceChildren(dataTable(['Ngày',...fields.map(x=>labels[x])],response.data.map(r=>[r.Ngay,...fields.map(x=>money(r[x]))])));
+    feedback('#report-form','Đã đọc '+response.data.length+' ngày.');
+  } else result('#report-result',response);});
+$('#report-form [name=FromDate]').value='2026-10-20';$('#report-form [name=ToDate]').value='2026-10-22';
 run(async()=>{try {await signedIn((await api('/auth/me')).data);}catch(error){if(!error.message.startsWith('UNAUTHENTICATED'))throw error;}});

@@ -141,7 +141,7 @@ mysql --protocol=TCP -h 127.0.0.1 -P 13317 -u quan_net_vscode_lab -p --database=
 | Luồng web | Người phụ trách | Thao tác và đối chiếu |
 |---|---|---|
 | A | [Nguyễn Minh Đạt (2410694)](Huong_dan_demo_Nguyen_Minh_Dat.md) | Vào **Quản lý khu vực**. Chọn tải danh sách → thêm KVWEB09 → đổi tên/vị trí → xóa. Chạy SELECT trước và sau mỗi bước. Thử xóa KV01 để thấy lỗi phụ thuộc. |
-| B | [Nguyễn Thành Đạt (2410709)](Huong_dan_demo_Nguyen_Thanh_Dat.md) | Tạo đơn tại quầy có DV01 ×1. Sao chép mã đơn sang **Chi tiết đơn** và thay cả hai chỗ `MA_DON_TU_WEB` trong câu SQL. Thêm DV02 ×2, sửa ×1, xóa dòng DV02. Mỗi lần đọc cả hai bảng và so thứ tự tổng 15.000 → 39.000 → 27.000 → 15.000 cùng số lượng, giá và thành tiền từng dòng. Tiếp nhận đơn rồi thử thêm hoặc sửa, xem lỗi và đọc lại hai bảng. |
+| B | [Nguyễn Thành Đạt (2410709)](Huong_dan_demo_Nguyen_Thanh_Dat.md) | Tạo đơn tại quầy có DV01 ×1. Giao diện tự mở **Chi tiết đơn dịch vụ** của đơn mới. Dùng mã hiển thị để thay cả hai chỗ `MA_DON_TU_WEB` trong câu SQL. Thêm DV02 ×2, sửa ×1, xóa dòng DV02. Mỗi lần đọc cả hai bảng và so thứ tự tổng 15.000 → 39.000 → 27.000 → 15.000 cùng số lượng, giá và thành tiền từng dòng. Tiếp nhận đơn rồi thử thêm hoặc sửa, xem lỗi và đọc lại hai bảng. |
 | C | [Nguyễn Phúc Bảo Đạt (2410696)](Huong_dan_demo_Nguyen_Phuc_Bao_Dat.md) | Vào **Báo cáo**, chọn doanh thu theo ngày, chọn 20–22/10/2026. Dùng đúng câu CALL trong file 09. Đối chiếu mỗi ngày theo năm cột Ngày, Thu tiền máy, Thu dịch vụ, Hoàn dịch vụ, Doanh thu ròng. Ngày 01–31/10 hợp lệ, ngày 01/10–01/11 bị từ chối. |
 
 ## 6. Xử lý lỗi và tổng duyệt
@@ -195,3 +195,26 @@ mysql --protocol=TCP -h 127.0.0.1 -P 13317 -u root -p --default-character-set=ut
 Chạy từng lệnh và dừng nếu thoát lỗi. Lệnh dump chọn đúng một schema và không dùng `--databases` để file phục hồi vào đích đã chọn. Giữ schema gốc và tài khoản definer hiện hành. Nếu cần chạy web trên bản sao, tạo runtime riêng sau khi kiểm tra quyền và cập nhật `.env` của cửa sổ luyện tập.
 
 File thêm JSON `YeuCauTao` nếu thiếu và thay hai procedure liên quan. Chạy lần hai được. Kết quả DDL đã thực thi có thể tồn tại nếu lỗi giữa file. Sửa lỗi rồi chạy lại cả file. Quyền SELECT/EXECUTE cấp ở mức schema được giữ. Nếu user cũ chỉ có GRANT theo procedure, kiểm tra lại quyền trên hai procedure vừa tạo. Nâng cấp giữ nguyên dữ liệu seed. Đơn cũ chưa có dấu vết giữ NULL đến lần sửa đầu qua web. Trước lần sửa, dữ liệu dòng hiện có được dùng làm dấu vết. Giới hạn doanh thu là 31 ngày lịch gồm cả hai đầu.
+
+## Quyền web và xử lý lỗi
+
+| Thao tác | Quản lý | Thu ngân | Pha chế | Hội viên |
+|---|---|---|---|---|
+| Khu vực | Được | Từ chối | Từ chối | Từ chối |
+| Xem đơn | Tất cả | Tất cả | Tất cả | Của mình |
+| Sửa dòng đơn mới, chưa trả | Được | Được | Từ chối | Từ chối |
+| Tiếp nhận đơn | Được | Được | Được | Từ chối |
+| Tạo phiếu kho nháp | Được | Được | Từ chối | Từ chối |
+| Ghi sổ kho | Được | Từ chối | Từ chối | Từ chối |
+| Doanh thu ngày | Được | Từ chối | Từ chối | Từ chối |
+| Báo cáo tồn kho | Được | Được | Từ chối | Từ chối |
+
+Tài khoản web mẫu admin, cashier1, barista, player1 có mật khẩu seed MatKhau123!. Runtime/app là tài khoản Flask kết nối MySQL. Lab dùng thực hành DML trong SQLTools.
+
+HTTP 403 FORBIDDEN cần kiểm tra vai trò/chủ sở hữu. HTTP 409 INVALID_STATE cần đọc lại trạng thái đơn và dùng đơn mới để thử sửa. MySQL 60011 IMMUTABLE_DOCUMENT do trigger từ chối chứng từ khóa. HTTP 503 DATABASE_UNAVAILABLE cần kiểm tra MySQL, cổng, runtime, mật khẩu và schema trong .env. Nếu trình duyệt mất kết nối Flask, kiểm tra tiến trình backend và URL. Thông báo nằm gần thao tác vừa bấm.
+
+## Đổi mật khẩu runtime và web
+
+Khi quên hoặc lộ mật khẩu runtime, quản trị MySQL kiểm tra User và Host, rồi chạy ALTER USER 'quan_net_vscode_app'@'%' IDENTIFIED BY RANDOM PASSWORD;. Cất mật khẩu mới, cập nhật DB_PASSWORD trong .env riêng và kết nối SQLTools runtime. Dừng rồi chạy lại Flask. Khi đổi lab, cập nhật kết nối SQLTools lab theo mục đặt lại mật khẩu ở trên. Mật khẩu web thuộc TAI_KHOAN, quản trị cập nhật hash Werkzeug của đúng tài khoản rồi đăng nhập lại.
+
+Minh chứng ngày 29/11 dùng instance riêng 14329. Cấu hình Docker mẫu là btl2-vscode-mysql, host 13317 → container 3306. Mỗi máy kiểm tra docker ps -a, docker port btl2-vscode-mysql 3306/tcp và SELECT VERSION() trước khi kết nối. Container khởi động lại với volume cũ dùng lại tài khoản và dữ liệu đã tạo.

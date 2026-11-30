@@ -1,0 +1,3 @@
+EXPLAIN SELECT MaDonHang, TongTien FROM DON_GOI_DICH_VU
+WHERE ThoiDiemDat >= '2026-10-05' AND ThoiDiemDat < '2026-10-06'
+ORDER BY ThoiDiemDat;

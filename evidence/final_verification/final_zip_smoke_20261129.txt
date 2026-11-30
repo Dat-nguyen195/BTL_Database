@@ -1,0 +1,40 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+  /tmp/btl2-demoweb.z99GSj/finalzip/BTL2_L09_Nhom09/apps/backend/src/services/area_service.py:34: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    results = [result.fetchall() for result in cur.stored_results()]
+
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+  /tmp/btl2-demoweb.z99GSj/finalzip/BTL2_L09_Nhom09/apps/backend/src/repositories/core.py:52: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    sets=[result.fetchall() for result in cur.stored_results()]
+
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+  /tmp/btl2-demoweb.z99GSj/finalzip/BTL2_L09_Nhom09/apps/backend/src/services/order_service.py:126: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    for result in cur.stored_results():
+
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+  /tmp/btl2-demoweb.z99GSj/finalzip/BTL2_L09_Nhom09/apps/backend/src/repositories/report_repo.py:10: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    result_sets = [result.fetchall() for result in cursor.stored_results()]
+
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+  /tmp/btl2-demoweb.z99GSj/finalzip/BTL2_L09_Nhom09/tests/e2e/test_browser_p3.py:89: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    expected = json.loads(next(cur.stored_results()).fetchone()[0])
+
+tests/e2e/test_browser_p3.py::test_browser_area_order_lines_and_daily_revenue
+  /tmp/btl2-demoweb.z99GSj/finalzip/BTL2_L09_Nhom09/apps/backend/src/services/transaction.py:12: DeprecationWarning: Call to deprecated function stored_results. Reason: The property counterpart 'stored_results' will be added in a future release, and this method will be removed.
+    results = [result.fetchall() for result in cursor.stored_results()]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 18 warnings in 8.55s

@@ -1,0 +1,1 @@
+CALL sp_khu_vuc_update('KVSQL09','Khu thử đã sửa','Tầng 3');
