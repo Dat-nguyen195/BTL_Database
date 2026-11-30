@@ -118,10 +118,16 @@ def test_browser_area_order_lines_and_daily_revenue(app, sql, db_conn):
                 page.locator('#login-form button').click()
                 playwright.expect(page.locator('#notice')).to_have_text('Đã đăng nhập.')
                 if username == 'player1':
-                    playwright.expect(page.locator('#session-form')).to_be_visible()
+                    playwright.expect(page.locator('#member-wallet')).to_contain_text('Số dư ví')
+                    assert page.locator('#session-form').is_hidden()
+                    assert page.locator('#close-form').is_hidden()
+                    assert page.locator('#open-machines').is_hidden()
                     assert page.locator('#open-wallet').is_hidden()
                     page.goto(page.url.split('#')[0] + '#/kho')
-                    playwright.expect(page.locator('#session-form')).to_be_visible()
+                    playwright.expect(page.locator('#member-wallet')).to_contain_text('Số dư ví')
+                    assert page.locator('#session-form').is_hidden()
+                    assert page.locator('#close-form').is_hidden()
+                    assert page.locator('#open-machines').is_hidden()
                 page.locator('#open-lines').click()
                 assert page.locator('#line-form').is_visible() == can_edit
                 assert page.locator('#accept-order').is_visible() == can_accept

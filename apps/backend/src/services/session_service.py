@@ -2,8 +2,8 @@
 import secrets
 from datetime import timedelta
 from src import clock
-from src.auth import SYSTEM_ACTOR, transaction_identity, resource_access, require_roles
-from src.errors import ForbiddenError, IdempotencyConflictError, NotFoundError
+from src.auth import SYSTEM_ACTOR, transaction_identity, require_roles
+from src.errors import IdempotencyConflictError, NotFoundError
 from src.validation import fields, identifier, choice, integer
 from src.repositories import session_repo
 from src.repositories.core import one, call
@@ -29,19 +29,13 @@ def open_session(data, current_user):
     amount = integer(data['TienNapTruoc'],'TienNapTruoc')
     def action(conn):
         actor = transaction_identity(conn, current_user)
-        staff = any(r in actor['roles'] for r in ('ThuNgan','QuanLy'))
-        effective_owner = owner
-        if not staff:
-            require_roles(actor, 'NguoiChoi')
-            if kind != 'TraTruoc' or (owner is not None and owner != actor['MaTaiKhoan']):
-                raise ForbiddenError()
-            effective_owner = actor['MaTaiKhoan']
+        require_roles(actor, 'ThuNgan', 'QuanLy')
         if kind == 'MienPhi':
             require_roles(actor, 'QuanLy')
-        if amount and (effective_owner is not None or kind != 'TraTruoc'):
+        if amount and (owner is not None or kind != 'TraTruoc'):
             from src.errors import InvalidInputError
             raise InvalidInputError('TienNapTruoc chỉ dành cho vãng lai trả trước.')
-        _, replay = session_repo.call_sp_mo_phien(conn,key,machine,effective_owner,kind,amount,actor['MaTaiKhoan'],clock.now())
+        _, replay = session_repo.call_sp_mo_phien(conn,key,machine,owner,kind,amount,actor['MaTaiKhoan'],clock.now())
         result = session_repo.get_session_by_id(conn,key)
         if not result:
             raise NotFoundError()
@@ -65,12 +59,10 @@ def close_session(ma_phien, data, current_user):
     receipt_id, transaction_id = new_code('B'),new_code('G')
     def action(conn):
         actor = None if current_user is SYSTEM_ACTOR else transaction_identity(conn,current_user)
+        if actor is not None:
+            require_roles(actor, 'ThuNgan', 'QuanLy')
         session, wallet = prepaid.lock_context(conn,ma_phien)
-        if actor:
-            resource_access(actor, session.get('MaNguoiChoi'))
-            if not any(r in actor['roles'] for r in ('ThuNgan','QuanLy')) and method != 'TruVi':
-                raise ForbiddenError()
-        else:
+        if actor is None:
             # Internal caller may only close an actually expired prepaid session.
             expiry = prepaid.deadline(session, int(wallet['SoDuVi']) if wallet else None)
             if session['TrangThaiPhien'] == 'DangHoatDong' and (expiry is None or clock.now() < expiry):

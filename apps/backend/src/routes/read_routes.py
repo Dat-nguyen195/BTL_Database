@@ -88,7 +88,7 @@ def get_areas():
 
 # 1. GET /workstations
 @read_bp.route("/workstations", methods=["GET"])
-@login_required
+@roles_required("NhanVien")
 def get_workstations():
     conn = get_db_connection()
     try:

@@ -37,3 +37,32 @@ def test_pagination_overflow_returns_input_error(client):
     login_as(client)
     r=client.get('/api/v1/orders?page=100000000000000000000&pageSize=20')
     assert r.status_code == 422 and r.json['error']['code']=='INVALID_INPUT'
+
+
+def test_cashier_runs_session_member_orders_and_pays(client):
+    session = dict(MaPhien='P_MEMBER', MaMay='M01', MaNguoiChoi='TK02',
+                   HinhThucDangNhap='TraTruoc', TienNapTruoc=0)
+    close = {'HinhThucThanhToan': 'TruVi', 'TienNhan': 0}
+    cashier = login_as(client, 'cashier1')
+    assert post(client, '/sessions', cashier, session).status_code == 201
+    player = login_as(client, 'player1')
+    assert post(client, '/sessions', player, session).status_code == 403
+    assert post(client, '/sessions/P_MEMBER/close', player, close).status_code == 403
+    assert client.get('/api/v1/workstations').status_code == 403
+    sessions = client.get('/api/v1/sessions?TrangThaiPhien=DangHoatDong').json['data']
+    assert [s['MaPhien'] for s in sessions] == ['P_MEMBER']
+    order = dict(MaDonHang='O_MEMBER', KenhDat='TaiMay', MaPhien='P_MEMBER',
+                 Lines=[{'MaDichVu': 'DV01', 'SoLuong': 1}])
+    assert post(client, '/orders', player, order).status_code == 201
+    login_as(client, 'player2')
+    assert client.get('/api/v1/sessions/P_MEMBER').status_code == 403
+    assert client.get('/api/v1/orders/O_MEMBER').status_code == 403
+    cashier = login_as(client, 'cashier1')
+    assert post(client, '/orders/O_MEMBER/accept', cashier, {}).status_code == 200
+    player = login_as(client, 'player1')
+    assert post(client, '/orders/O_MEMBER/pay', player, {'HinhThucThanhToan':'TienMat'}).status_code == 403
+    before = client.get('/api/v1/wallets/TK02').json['data']['SoDuVi']
+    assert post(client, '/orders/O_MEMBER/pay', player, {'HinhThucThanhToan':'TruVi'}).status_code == 200
+    assert client.get('/api/v1/wallets/TK02').json['data']['SoDuVi'] == before - 15000
+    cashier = login_as(client, 'cashier1')
+    assert post(client, '/sessions/P_MEMBER/close', cashier, close).status_code == 200

@@ -66,6 +66,9 @@ def test_three_flows_in_browser(app,sql,monkeypatch):
             page.locator('#order-action-form [name=HinhThucThanhToan]').select_option('TruVi')
             submit('#order-action-form',f'/orders/{order_id}/pay')
             assert sql("SELECT SoLuongTon FROM DICH_VU WHERE MaDichVu='DV01'")[0]['SoLuongTon']==48
+            playwright.expect(page.locator('#read-key')).to_have_value('')
+            playwright.expect(page.locator('#action-order-id')).to_have_value('')
+            playwright.expect(page.locator('#line-result')).to_have_text('Chọn đơn để xem chi tiết.')
             assert sql("SELECT SoDuVi FROM NGUOI_CHOI WHERE MaTaiKhoan='TK02'")[0]['SoDuVi']==170000
             # D3: Draft does not change stock; post changes once; reports are real.
             page.locator('#open-inventory').click()

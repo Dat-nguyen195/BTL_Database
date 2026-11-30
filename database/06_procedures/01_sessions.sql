@@ -28,7 +28,7 @@ SQL SECURITY DEFINER
 proc: BEGIN
   DECLARE balance DECIMAL(12,0) DEFAULT 0; DECLARE price DECIMAL(10,0); DECLARE groupId VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin; DECLARE machineGroup VARCHAR(10) CHARACTER SET ascii COLLATE ascii_bin; DECLARE state VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin; DECLARE existingId VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin;
   IF NOT EXISTS(SELECT 1 FROM TAI_KHOAN WHERE MaTaiKhoan=pMaTacNhan AND TrangThai='HoatDong') THEN SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO=60013,MESSAGE_TEXT='ACCOUNT_INACTIVE'; END IF;
-  IF NOT fn_co_quyen(pMaTacNhan,'ThuNgan,QuanLy') AND NOT (pMaTacNhan=pMaNguoiChoi AND pHinhThucDangNhap='TraTruoc' AND EXISTS(SELECT 1 FROM NGUOI_CHOI WHERE MaTaiKhoan=pMaTacNhan)) THEN SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO=60003,MESSAGE_TEXT='FORBIDDEN'; END IF;
+  IF NOT fn_co_quyen(pMaTacNhan,'ThuNgan,QuanLy') THEN SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO=60003,MESSAGE_TEXT='FORBIDDEN'; END IF;
   IF pHinhThucDangNhap='MienPhi' AND NOT fn_co_quyen(pMaTacNhan,'QuanLy') THEN SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO=60003,MESSAGE_TEXT='FORBIDDEN'; END IF;
   IF pHinhThucDangNhap NOT IN ('TraTruoc','TraSau','MienPhi') OR pTienNapTruoc<0 OR ((pMaNguoiChoi IS NOT NULL OR pHinhThucDangNhap<>'TraTruoc') AND pTienNapTruoc<>0) THEN SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO=60001,MESSAGE_TEXT='INVALID_INPUT'; END IF;
   IF pMaNguoiChoi IS NOT NULL THEN
@@ -59,7 +59,7 @@ proc: BEGIN
   CALL sp_khoa_phien(pMaPhien);
   SELECT MaNguoiChoi,MaMay,TrangThaiPhien,HinhThucDangNhap,ThoiDiemBatDau,DonGiaGioApDung,TienNapTruoc INTO ownerId,machineId,state,kind,started,price,budget FROM PHIEN_SU_DUNG WHERE MaPhien=pMaPhien;
   IF ownerId IS NOT NULL THEN SELECT SoDuVi INTO balance FROM NGUOI_CHOI WHERE MaTaiKhoan=ownerId; END IF;
-  IF pMaTacNhan IS NOT NULL AND NOT fn_co_quyen(pMaTacNhan,'ThuNgan,QuanLy') AND NOT (pMaTacNhan=ownerId AND pHinhThucThanhToan='TruVi' AND EXISTS(SELECT 1 FROM TAI_KHOAN WHERE MaTaiKhoan=pMaTacNhan AND TrangThai='HoatDong')) THEN SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO=60003,MESSAGE_TEXT='FORBIDDEN'; END IF;
+  IF pMaTacNhan IS NOT NULL AND NOT fn_co_quyen(pMaTacNhan,'ThuNgan,QuanLy') THEN SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO=60003,MESSAGE_TEXT='FORBIDDEN'; END IF;
   SET method=IF(pHinhThucThanhToan='ChuaThu','TienMat',pHinhThucThanhToan);
   SET received=pTienNhan;
   IF state='DaKetThuc' THEN
