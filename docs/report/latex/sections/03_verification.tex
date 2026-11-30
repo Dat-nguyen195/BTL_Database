@@ -14,6 +14,34 @@ Bộ nguồn vector dùng chung kiểu nút và nhãn nhánh trong \path{diagram
 \textbf{Nguyễn Thành Đạt — MSSV 2410709.}
 \path{scripts/benchmark_five_indexes.py} tạo database riêng, sinh 30.000 hàng cho mỗi bảng theo mã tuần tự, thời điểm tăng từng hai phút và các quy tắc cố định cho nhóm, giá và chủ ví. Mỗi cặp dùng cùng SELECT trên cùng dữ liệu, đọc hết kết quả 10 lần trước và 10 lần sau CREATE INDEX. Chương trình lưu kế hoạch thực thi, số dòng, thời gian trung bình và SHA-256 của kết quả có thứ tự. Cả năm cặp trong \path{evidence/queries/five_index_benchmark_20261129.json} khớp hash. Ví dụ truy vấn đơn trả 720 dòng ở cả hai pha. Xem Bảng~\ref{tab:nam-chi-muc} và các hình kế hoạch ngay sau bảng.
 
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.14cm,y=.72cm,font=\small]
+  \fill[black!25] (0,5.45) rectangle (.45,5.67);
+  \node[right] at (.55,5.56) {Trước khi tạo chỉ mục};
+  \fill[black!75] (4.25,5.45) rectangle (4.70,5.67);
+  \node[right] at (4.8,5.56) {Sau khi tạo chỉ mục};
+  \foreach \x in {0,2,4,6,8}{
+    \draw[black!16] (\x,.35) -- (\x,5.19);
+    \node[below] at (\x,.35) {\x};
+  }
+  \foreach \y/\ten/\truoc/\sau/\nhantruoc/\nhansau in {
+    5/Dịch vụ/7.87/1.03/{7,87}/{1,03},
+    4/Đơn dịch vụ/6.89/3.35/{6,89}/{3,35},
+    3/Biên lai/7.15/3.26/{7,15}/{3,26},
+    2/Giao dịch ví/7.74/1.16/{7,74}/{1,16},
+    1/Ca trực/8.00/3.57/{8,00}/{3,57}}{
+    \node[left] at (0,\y-.12) {\ten};
+    \fill[black!25] (0,\y) rectangle (\truoc,\y+.20);
+    \fill[black!75] (0,\y-.36) rectangle (\sau,\y-.16);
+    \node[right,font=\footnotesize] at (\truoc,\y+.10) {\nhantruoc};
+    \node[right,font=\footnotesize] at (\sau,\y-.26) {\nhansau};
+  }
+  \node[below] at (4,-.20) {Thời gian truy vấn trung bình (ms)};
+\end{tikzpicture}
+\caption{Thời gian trung bình của 10 lần chạy mỗi truy vấn trên bộ dữ liệu đo. Truy vấn lọc dịch vụ giảm từ 7,87 xuống 1,03 ms.}
+\label{fig:verification-index-times}
+\end{figure}
+
 \section{Kiến trúc và giao dịch}
 Giao diện HTML/CSS/JavaScript gọi REST API Flask trên cùng origin. Backend tách tuyến HTTP, dịch vụ nghiệp vụ và lớp truy cập dữ liệu. Dịch vụ nắm ranh giới BEGIN/COMMIT/ROLLBACK trên một kết nối; routine được gọi trong giao dịch đó, không tự chốt độc lập. Runtime dùng tài khoản hạn quyền, không cấp trực tiếp quyền cập nhật số dư ví hoặc tồn kho.
 
@@ -26,6 +54,29 @@ Xác thực dùng phiên đăng nhập và kiểm tra CSRF cho API ghi. Dữ li�
 \item \textbf{Ví và dịch vụ:} nạp ví, gửi lại cùng mã, tạo/tiếp nhận/thanh toán đơn, đối chiếu số dư và tồn. Thanh toán đơn của phiên cũ vẫn phải tính tiền giữ chỗ của phiên đang hoạt động.
 \item \textbf{Kho và báo cáo:} phiếu nháp không đổi tồn; ghi sổ chỉ tác động một lần; xem báo cáo với khoảng ngày chứa dữ liệu phát sinh.
 \end{enumerate}
+\begin{figure}[H]\centering
+% Các vùng cắt lấy từ cùng một ảnh cuối lượt kiểm thử trình duyệt.
+\begin{minipage}[t]{.48\linewidth}\centering
+\textbf{Biên lai kết thúc phiên}\par
+\includegraphics[viewport=165 666 494 932,clip,width=\linewidth]{assets/app/three_flows.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+\textbf{Đơn dịch vụ trả bằng ví}\par
+\includegraphics[viewport=555 779 885 1040,clip,width=\linewidth]{assets/app/three_flows.png}
+\end{minipage}
+
+\smallskip
+\begin{minipage}[t]{.48\linewidth}\centering
+\textbf{Chi tiết phiếu nhập kho}\par
+\includegraphics[viewport=944 1197 1273 1464,clip,width=\linewidth]{assets/app/three_flows.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+\textbf{Tồn kho sau khi ghi sổ}\par
+\includegraphics[viewport=943 1742 1272 1809,clip,width=\linewidth]{assets/app/three_flows.png}
+\end{minipage}
+\caption{Kết quả ghi nhận trong lượt kiểm thử trình duyệt. Máy M01 có biên lai đã thanh toán. Đơn tại máy M02 gồm hai phần mì trứng, trả bằng ví. Phiếu nhập thêm 20 phần mì, đưa tồn kho từ 48 lên 68.}
+\label{fig:verification-browser-flows}
+\end{figure}
 \section{Tổng hợp bộ kiểm thử}
 \begin{table}[H]\centering\caption{Kết quả toàn bộ bộ kiểm thử ngày 21/11/2026}\label{tab:kiem-thu}
 \begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule\textbf{Nhóm ca}&\textbf{PASS}\\\midrule
@@ -45,16 +96,5 @@ Lượt chạy ngày 21/11/2026 dùng MySQL 8.4.13 riêng và có cảnh báo de
 \item Đơn tổng 10 tỷ và tên dịch vụ 90 ký tự không bị tràn/cắt trong hai routine liên quan.
 \item Gửi lại phiếu kho khác loại trả 409; page quá lớn trả 422, không thành lỗi 500.
 \end{itemize}
-\section{Cài mới và đối chiếu từ gói bàn giao}
-Lượt 20/11/2026 giải nén gói vào thư mục mới, cài dependency theo tệp khóa và chạy bộ cài trên database/user riêng: tạo 23 bảng, nạp seed P1–2, kiểm tra HTTP, đăng nhập, CRUD khu vực, ba thao tác dòng đơn và endpoint doanh thu. Kết quả được ghi tại \path{evidence/final_verification/zip_smoke_20261120.json}. Các ca Chrome mô tả ở trên được chạy riêng trên nguồn dự án.
-
-Quy trình tổng duyệt ngày 21/11/2026 cài cơ sở dữ liệu từ SQL, dùng SQLTools cho Phần 1–2 và khởi động Flask từ Run and Debug của VS Code cho Phần 3. Xem Phụ lục~\ref{app:vscode-demo} và \path{docs/demo/Huong_dan_demo_MySQL_SQLTools.md}.
 \section{Phạm vi chưa đưa vào demo}
 Ứng dụng chưa khóa máy vật lý. API chưa bao gồm đầy đủ hủy/hoàn, quản trị tài khoản, danh mục và ca trực. Các thao tác SQL quản trị ngoài API cần được đối chiếu riêng với toàn bộ quy tắc BTL1.
-
-\section{Đối chiếu ngày 29/11/2026}
-Chrome 1366 × 768 chạy A/B/C trên MySQL 8.0.46 riêng. Quản lý thực hiện CRUD khu vực và doanh thu. Thu ngân chỉnh dòng, pha chế tiếp nhận, hội viên bị từ chối xem đơn của người khác. Các lỗi quyền trả HTTP 403. Sửa đơn sau tiếp nhận trả HTTP 409 với mã \code{INVALID_STATE}. Kết quả và mã đơn tại \path{evidence/app/p3_20261129/verification.json}. Ca 01–31/10 trả 31 ngày; 01/10–01/11 báo 60001. Log tại \path{evidence/final_verification/sql_20261129.json}.
-
-Bản ZIP ngày 29/11 được giải nén vào thư mục mới và chạy 22 ca Chrome cùng SQL. Kết quả là 22 PASS, 0 FAIL, 0 SKIP. JUnit và log tại \path{evidence/final_verification/zip_20261129.xml} và \path{zip_20261129.txt}. Các nhóm API và tích hợp của lượt mới có hồ sơ riêng cùng ngày.
-
-Hai lượt API và tích hợp ngày 29/11 đạt lần lượt 30 và 60 ca, đều 0 FAIL, 0 ERROR, 0 SKIP. Cùng 22 ca từ ZIP và một ca bảo toàn nguồn minh chứng báo cáo, đã kiểm tra đủ 113 ca khác nhau. Tổng hợp tại \path{evidence/final_verification/summary_20261129.json}.
