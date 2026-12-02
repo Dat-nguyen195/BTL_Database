@@ -218,3 +218,10 @@ HTTP 403 FORBIDDEN cần kiểm tra vai trò/chủ sở hữu. HTTP 409 INVALID_
 Khi quên hoặc lộ mật khẩu runtime, quản trị MySQL kiểm tra User và Host, rồi chạy ALTER USER 'quan_net_vscode_app'@'%' IDENTIFIED BY RANDOM PASSWORD;. Cất mật khẩu mới, cập nhật DB_PASSWORD trong .env riêng và kết nối SQLTools runtime. Dừng rồi chạy lại Flask. Khi đổi lab, cập nhật kết nối SQLTools lab theo mục đặt lại mật khẩu ở trên. Mật khẩu web thuộc TAI_KHOAN, quản trị cập nhật hash Werkzeug của đúng tài khoản rồi đăng nhập lại.
 
 Minh chứng ngày 29/11 dùng instance riêng 14329. Cấu hình Docker mẫu là btl2-vscode-mysql, host 13317 → container 3306. Mỗi máy kiểm tra docker ps -a, docker port btl2-vscode-mysql 3306/tcp và SELECT VERSION() trước khi kết nối. Container khởi động lại với volume cũ dùng lại tài khoản và dữ liệu đã tạo.
+
+## Cloud và tập offline
+
+Xem quy trình cài Oracle một lần, SQLTools qua SSH, xuất và khôi phục trước buổi demo trong [Oracle Cloud và demo offline](Oracle_Cloud_va_offline.md). CSDL online dùng dữ liệu demo và thông tin đăng nhập riêng. Mỗi máy hoặc máy chủ LAN phải kiểm tra schema sau restore.
+## Chạy laptop làm máy chủ demo cho nhóm
+
+Dùng hai thao tác VS Code để bật hoặc tắt link HTTPS có xác minh email. Xem [kịch bản laptop Nguyễn Thành Đạt, trình duyệt và SQLTools](Laptop_server_demo.md).

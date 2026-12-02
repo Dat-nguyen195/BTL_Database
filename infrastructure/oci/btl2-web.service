@@ -1,0 +1,18 @@
+[Unit]
+Description=BTL2 Flask web
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+User=btl2
+Group=btl2
+WorkingDirectory=/opt/btl2/apps/backend
+EnvironmentFile=/etc/btl2/app.env
+ExecStart=/opt/btl2/.venv/bin/gunicorn --bind 127.0.0.1:5000 --workers 2 --threads 2 run:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+Port conflict: unrelated local HTTP process left running; launcher reported occupied port. PASS
+VS Code Tasks: Run Task → Bật / Tắt, private allowlist file and workspace path with spaces. PASS
+VS Code displayed the concealed email prompt. Automated typing through the VS Code renderer did not complete the tunnel startup.
+Interactive Linux PTY: launcher accepted two addresses and echoed neither. PASS

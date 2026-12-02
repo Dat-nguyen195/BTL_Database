@@ -1,0 +1,7 @@
+8.0.46-0ubuntu0.24.04.5
+1
+Migration 02 ngap lai: hai luot CALL DDL thanh cong
+23
+Restore vao schema da ton tai bi tu choi; khong tao file cau hinh; schema cu van co 23 bang
+Backup user export: PASS, SELECT/SHOW VIEW/TRIGGER + SHOW_ROUTINE, no administrator credential
+Cloud password seed rotation (isolated MySQL): PASS, distinct private output, old seed password rejected

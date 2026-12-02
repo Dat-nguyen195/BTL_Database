@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "BTL2: Bật máy chủ demo cho nhóm",
+      "type": "process",
+      "command": "${workspaceFolder}/apps/backend/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/scripts/demo_host.py",
+        "start"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BTL2: Tắt link demo",
+      "type": "process",
+      "command": "${workspaceFolder}/apps/backend/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/scripts/demo_host.py",
+        "stop"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

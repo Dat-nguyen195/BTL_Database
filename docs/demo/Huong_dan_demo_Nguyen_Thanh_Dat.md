@@ -102,7 +102,7 @@ Khi đầu đơn còn tồn tại, tab TongDonRong trả **0**. Sau hoàn tác, 
 ### Màn hình B · §3.2.2, PDF
 
 1. **Mở web cho ca này.** Trong VS Code mở bản luyện tập, kiểm tra `.env` ở thư mục gốc: `DB_HOST` và `DB_PORT` trùng SQLTools, `DB_NAME=quan_net_btl2_vscode`, `DB_USER=quan_net_vscode_app`, `DB_PASSWORD` là mật khẩu **runtime**. Chọn **Run and Debug → BTL2: Chạy web (schema đã cài) → F5**. Nếu vừa đổi .env, dừng rồi chạy lại. Mở địa chỉ Flask in trong terminal (mặc định `http://127.0.0.1:5000`), đăng nhập web bằng `admin` / `MatKhau123!`. Trong SQLTools runtime, chạy `SELECT DATABASE(), CURRENT_USER();` và so với cấu hình vừa mở. Dùng mã hoặc kỳ báo cáo bên dưới để đối chiếu cả kết quả web và SQL. [Cài Python và chuẩn bị .env lần đầu](Huong_dan_demo_MySQL_SQLTools.md#5-chạy-web-bằng-nút-vs-code-và-đối-chiếu-abc).
-2. Ở **Đặt dịch vụ**, chọn kênh **TaiQuay**, bỏ trống mã phiên, chọn **DV01**, nhập **1** rồi bấm **Tạo đơn**. Giao diện tự mở chi tiết và điền mã đơn vừa tạo. Dùng mã hiển thị này thay cả hai chỗ `MA_DON_TU_WEB` trong hai SELECT phần B của file `09`, chạy bằng SQLTools runtime.
+2. Ở **Đặt dịch vụ**, chọn kênh **Tại quầy** (web tự bỏ liên kết phiên), chọn **DV01**, nhập **1** rồi bấm **Tạo đơn**. Giao diện tự mở chi tiết và điền mã đơn vừa tạo. Dùng mã hiển thị này thay cả hai chỗ `MA_DON_TU_WEB` trong hai SELECT phần B của file `09`, chạy bằng SQLTools runtime.
 3. Chi tiết đơn mới đã mở. Để mở lại đơn cũ, chọn hoặc nhập mã rồi bấm **Đọc đơn**. Làm lần lượt các bước dưới. Sau mỗi thao tác, chạy hai SELECT trong file `09` để đối chiếu đầu đơn và dòng chi tiết đã ghi nhận.
 
 | Thao tác web | Tổng phải thấy trên web và MySQL |
@@ -167,3 +167,14 @@ Số trang in ở chân trang của PDF build ngày 29/11.
 | Sau rollback, đơn thử mất | C.16 | 81 |
 | Chi tiết được bảo toàn sau ba lỗi | C.22 | 84 |
 | SQLTools đối chiếu đúng đơn web | D.3 | 88 |
+
+
+### Giỏ nhiều món và giữ ca T2
+
+Thu ngân hoặc quản lý mở **Đặt dịch vụ → Tại quầy**, chọn DV01 × 1 và DV02 × 2, bấm **Thêm vào đơn** cho từng món. Có thể sửa lượng trong giỏ hoặc bấm **Bỏ**. Bấm **Tạo đơn**, sao mã ở **Chi tiết đơn dịch vụ**. Dùng [SQL đọc đầu và dòng](../../database/demo/09b_web_chi_tiet_don.sql) với đúng mã. Cần thấy 2 dòng, 15.000 + 24.000 = **39.000 đồng** và MaPhien NULL. Giữ nguyên giỏ và mã yêu cầu khi thử gửi lại để kiểm tra không sinh đơn thứ hai. Dùng **Đơn mới** khi chủ ý tạo giao dịch khác.
+
+Muốn trình bày dãy T2 cũ, tạo một đơn chỉ có DV01 × 1, sau đó thêm DV02 × 2 → sửa × 1 → xóa DV02 ở **Chi tiết đơn dịch vụ**. So các tổng theo thứ tự 15.000, 39.000, 27.000, 15.000. Sau tiếp nhận, web khóa nút sửa. Ca SQL T2 bị chặn dùng [06b](../../database/demo/06b_trigger_t2_sai.sql) với đơn đã khóa, chạy từng câu.
+
+## Demo từ laptop của Thành Đạt
+
+[Hướng dẫn bật link HTTPS, thao tác song song và đối chiếu đúng mã đơn trong SQLTools](Laptop_server_demo.md).

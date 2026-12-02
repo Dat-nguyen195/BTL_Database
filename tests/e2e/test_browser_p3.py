@@ -51,7 +51,7 @@ def test_browser_area_order_lines_and_daily_revenue(app, sql, db_conn):
             page.locator('#order-form [name=MaDichVu]').select_option('DV01')
             page.locator('#order-form [name=SoLuong]').fill('1')
             with page.expect_response(lambda r: r.url.endswith('/orders') and r.request.method == 'POST') as event:
-                page.locator('#order-form button').first.click()
+                page.locator('#order-form button:not([type])').click()
             assert event.value.status == 201
             key = event.value.json()['data']['MaDonHang']
             page.locator('#line-result .total').wait_for()

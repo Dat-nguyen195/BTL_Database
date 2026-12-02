@@ -1,0 +1,11 @@
+\begin{tikzpicture}[flow, node distance=6mm and 8mm]
+\node[process,text width=4cm] (clients) {Thiết bị thành viên};
+\node[process,text width=4cm,below=of clients] (cloud) {HTTPS qua\\Cloudflare Tunnel};
+\node[process,text width=4cm,below=of cloud] (flask) {Flask trên laptop\\Nguyễn Thành Đạt};
+\node[process,text width=4cm,right=of flask] (sqltools) {VS Code SQLTools\\trên laptop chủ};
+\node[start,text width=6cm,below=8mm of flask,xshift=2.6cm] (db) {Cùng MySQL trên laptop chủ\\\texttt{quan\_net\_btl2\_vscode}};
+\draw[arrow] (clients) -- (cloud);
+\draw[arrow] (cloud) -- (flask);
+\draw[arrow] (flask.south) -- ++(0,-4mm) -| ([xshift=-11mm]db.north);
+\draw[arrow] (sqltools.south) -- ++(0,-4mm) -| ([xshift=11mm]db.north);
+\end{tikzpicture}

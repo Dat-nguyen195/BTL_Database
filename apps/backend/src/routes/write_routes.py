@@ -6,6 +6,7 @@ from src.errors import BadJsonError, make_success_response
 from src.services import (
     area_service,
     inventory_service,
+    member_service,
     order_service,
     session_service,
     wallet_service,
@@ -36,6 +37,14 @@ def change_area(ma_khu_vuc):
     verify_csrf()
     action = 'update' if request.method == 'PATCH' else 'delete'
     return make_success_response(area_service.change_area(action, ma_khu_vuc, get_json_body(), get_current_user()), request_id=g.request_id)
+
+
+@write_bp.post("/members")
+@login_required
+def create_member():
+    verify_csrf()
+    data = member_service.create_member(get_json_body(), get_current_user())
+    return make_success_response(data, request_id=g.request_id, status_code=201)
 
 
 # 1. POST /sessions

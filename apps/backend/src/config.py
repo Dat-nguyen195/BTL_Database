@@ -19,6 +19,7 @@ for p in dotenv_paths:
 
 
 class Config:
+    PROJECT_ROOT = PROJECT_ROOT
     """Đối tượng cấu hình chuẩn theo docs/design/architecture.md và .env.example"""
     # Cơ sở dữ liệu MySQL
     DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
@@ -32,6 +33,8 @@ class Config:
     # Ứng dụng Flask
     APP_TIMEZONE = os.getenv("APP_TIMEZONE", "Asia/Ho_Chi_Minh")
     BACKEND_HOST = os.getenv("BACKEND_HOST", "127.0.0.1")
+    APP_MODE = os.getenv("APP_MODE", "Local")
+    SNAPSHOT_AT = os.getenv("SNAPSHOT_AT", "")
     BACKEND_PORT = int(os.getenv("BACKEND_PORT", "5000"))
     FRONTEND_API_BASE_URL = os.getenv("FRONTEND_API_BASE_URL", "/api/v1")
 

@@ -10,7 +10,7 @@ SELECT tk.MaTaiKhoan, tk.TenDangNhap, tk.MaNhomND, tk.TrangThai,
        nc.NgayDangKy, nc.SoDuVi
 FROM TAI_KHOAN AS tk
 JOIN NGUOI_CHOI AS nc ON nc.MaTaiKhoan = tk.MaTaiKhoan
-WHERE tk.MaTaiKhoan = 'TKHVDEMO09';
+WHERE tk.MaTaiKhoan = 'MA_HOI_VIEN_TU_WEB';
 
 -- 3. Dán mã vừa nhận trên web vào WHERE. Chạy lại sau khi kết thúc.
 --    Tại một thời điểm, kiểm tra từng mã phiên vãng lai hoặc hội viên.
@@ -26,5 +26,13 @@ WHERE p.MaPhien = 'MA_PHIEN_TU_WEB';
 -- 4. Đọc lịch sử ví của hội viên demo. Đối chiếu mã phiên và mã đơn.
 SELECT MaGiaoDich, LoaiGiaoDich, SoTien, TrangThaiGD, MaPhien, MaDonHang
 FROM GIAO_DICH_VI
-WHERE MaNguoiChoi = 'TKHVDEMO09'
+WHERE MaNguoiChoi = 'MA_HOI_VIEN_TU_WEB'
 ORDER BY ThoiDiemGD, MaGiaoDich;
+
+
+-- 5. Thay mã đơn để đối chiếu người chơi NULL, phiên, tiền món và tiền thu riêng.
+SELECT d.MaDonHang, d.KenhDat, d.MaPhien, p.MaMay, p.MaNguoiChoi, d.TongTien,
+       d.TrangThaiPhucVu, d.TrangThaiThanhToan, d.HinhThucThanhToan
+FROM DON_GOI_DICH_VU AS d
+LEFT JOIN PHIEN_SU_DUNG AS p ON p.MaPhien = d.MaPhien
+WHERE d.MaDonHang = 'MA_DON_TU_WEB';

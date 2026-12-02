@@ -1,0 +1,21 @@
+{
+  "source": "MySQL 127.0.0.1:14329",
+  "target": "MySQL 127.0.0.1:14330",
+  "schema": "offline_ocopyae2a9ae218",
+  "snapshot_utc": "2026-12-02T08:57:56+00:00",
+  "version": "8.0.46-0ubuntu0.24.04.5",
+  "data_hash_equal_before_and_source_unchanged_after_local_writes": "e741b863981b4d46036a22495eefd692dcdbb30433d5da038839d40e770d869e",
+  "schema_catalog_equal": [
+    "constraints",
+    "indexes",
+    "triggers",
+    "routines"
+  ],
+  "archived_order": "OCOPYAE2A9AE218",
+  "expected_and_observed_total": 39000,
+  "local_order": "OE84A47F3B3315440832",
+  "local_order_after_T2": 30000,
+  "local_procedure": "sp_bao_cao_doanh_thu_ngay",
+  "local_function": "fn_tong_tien_don",
+  "chrome_reread_after_source_mysqld_shutdown": "PASS"
+}

@@ -6,6 +6,7 @@ from pathlib import Path
 from flask import Flask, g, jsonify, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 from src.config import Config
+from src.demo_health import register_demo_health
 from src.errors import AppError, make_error_response
 from src.routes import api_bp
 
@@ -35,6 +36,12 @@ def create_app(test_config=None) -> Flask:
 
     # Đăng ký Blueprint API v1
     app.register_blueprint(api_bp, url_prefix=Config.FRONTEND_API_BASE_URL)
+    register_demo_health(app)
+
+    @app.get(Config.FRONTEND_API_BASE_URL + "/environment")
+    def environment():
+        mode = "Cloud" if Config.APP_MODE.lower() == "cloud" else "Local"
+        return jsonify(mode=mode, snapshotAt=Config.SNAPSHOT_AT if mode == "Local" else "")
 
     # Gán Request ID cho mỗi request phục vụ truy vết log và chống lộ bí mật
     @app.before_request

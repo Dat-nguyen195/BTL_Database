@@ -58,3 +58,8 @@ def stop_worker():
         _worker_thread.join(timeout=2)
         if not _worker_thread.is_alive():
             _worker_thread = None
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    _worker_loop(interval=15)

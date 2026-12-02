@@ -1,0 +1,10 @@
+Cold start: Docker container started, Flask started, signed MySQL probe matched, HTTPS URL issued. PASS
+HTTPS gate: 302 to /authorize, then email challenge. Flask login remained behind gate. No OTP requested. PASS
+Second start: reused existing Flask/MySQL and returned same HTTPS URL. PASS
+Đã tắt link demo. Flask và MySQL vẫn chạy trên laptop.
+Second stop: idempotent. PASS
+Local Flask and MySQL query after tunnel stop. PASS
+Reopen after stop: new URL with existing Flask and MySQL. PASS
+Initial restart after forced cloudflared exit: Cloudflare startup failed; launcher reported failure and retained no live tunnel.
+Explicit retry after forced exit and failed startup: Flask/MySQL reused, new protected URL. PASS
+Simulated earlier boot: stale state removed without signalling unrelated process. PASS

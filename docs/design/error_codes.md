@@ -37,3 +37,5 @@ Ví dụ trả lỗi:
 ```
 
 Chi tiết trả ra chỉ chứa trường nghiệp vụ người gọi được phép xem. Tất cả lỗi ghi dữ liệu phải đi kèm rollback toàn bộ transaction trước khi trả response.
+
+Tạo hội viên dùng MySQL SIGNAL 60020 `DUPLICATE_USERNAME` và 60021 `DUPLICATE_CCCD`, đều trả HTTP 409. Nếu INSERT NGUOI_CHOI gặp CCCD trùng, transaction rollback cả INSERT TAI_KHOAN.

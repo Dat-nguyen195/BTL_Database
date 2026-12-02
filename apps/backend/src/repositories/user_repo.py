@@ -52,3 +52,19 @@ def get_user_roles(conn, user_id: str) -> List[str]:
     cursor.close()
     return roles
 
+
+
+def find_members(conn, query):
+    cursor = conn.cursor(dictionary=True)
+    try:
+        cursor.execute("""
+            SELECT n.MaTaiKhoan AS MaNguoiChoi, t.TenDangNhap,
+                   CONCAT_WS(' ', t.Ho, t.TenDem, t.Ten) AS HoTen
+            FROM NGUOI_CHOI n JOIN TAI_KHOAN t ON t.MaTaiKhoan = n.MaTaiKhoan
+            WHERE t.TrangThai = 'HoatDong'
+              AND (n.MaTaiKhoan = %s OR t.TenDangNhap = %s)
+            ORDER BY n.MaTaiKhoan
+        """, (query, query))
+        return cursor.fetchall()
+    finally:
+        cursor.close()

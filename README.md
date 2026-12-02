@@ -61,3 +61,7 @@ apps/backend/.venv/bin/python scripts/package_deliverables.py
 ```
 
 Kiểm tra ba tệp đầu ra bằng `(cd dist && sha256sum -c SHA256SUMS)`. ZIP bàn giao kèm cấu hình chạy web và hai kết nối SQLTools mẫu hỏi mật khẩu. Cấu hình kết nối cá nhân, `.env` và tệp `.session.sql` chỉ lưu trên máy.
+
+## Web dùng chung và demo offline
+
+Cài mới từ `scripts/run.sql`. Với schema đã có P3, áp dụng `database/migrations/02_members.sql` trước khi bật web. Luồng hội viên, vãng lai và giỏ nhiều món được mô tả trong [đối chiếu dữ liệu](docs/design/shared_demo.md). Hướng dẫn OCI Always Free, SQLTools qua SSH và hai lệnh xuất/khôi phục có ở [Oracle Cloud và demo offline](docs/demo/Oracle_Cloud_va_offline.md).

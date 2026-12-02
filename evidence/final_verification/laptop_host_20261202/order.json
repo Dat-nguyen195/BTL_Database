@@ -1,0 +1,20 @@
+{
+  "schema": "quan_net_btl2_vscode",
+  "mysql": "8.4.13",
+  "browser": "158.0.8127.88",
+  "order": "O50B796E63EA26BF4521",
+  "session": "P9BFA03311E99770AFA0",
+  "machine": "M02",
+  "line": [
+    "DV01",
+    2,
+    15000,
+    30000
+  ],
+  "status_before": "MoiDat",
+  "status_after": "DaTiepNhan",
+  "stock_before": 50,
+  "stock_after": 48,
+  "browser_sessions": 2,
+  "order_observed_in_queue": true
+}

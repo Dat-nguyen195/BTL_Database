@@ -13,7 +13,7 @@ from src.repositories import (
     wallet_repo,
     workstation_repo,
 )
-from src.services import area_service, report_service, session_service, wallet_service, prepaid
+from src.services import area_service, member_service, report_service, session_service, wallet_service, prepaid
 from src import clock
 from src.validation import date_pair, identifier
 
@@ -52,6 +52,7 @@ def validate_query():
         'get_sessions': ({'TrangThaiPhien','MaMay'}, {'MaPhien','ThoiDiemBatDau'}),
         'get_services': ({'MaNhomDV','TrangThaiKinhDoanh'}, {'MaDichVu','TenDichVu','GiaBanHienHanh'}),
         'get_wallet_transactions': ({'FromDate','ToDate'}, {'MaGiaoDich','ThoiDiemGD'}),
+        'get_pending_orders': (set(), set()),
         'get_orders': ({'TrangThaiPhucVu','TrangThaiThanhToan','FromDate','ToDate'}, {'MaDonHang','ThoiDiemDat'}),
         'get_inventory_documents': ({'LoaiPhieu','TrangThaiPhieu'}, {'MaPhieuKho','ThoiDiemLap'}),
         'get_revenue_report': ({'FromDate','ToDate'}, set()),
@@ -60,6 +61,8 @@ def validate_query():
         'get_reconciliation_report': ({'FromDate','ToDate'}, set()),
         'get_shifts_report': ({'FromDate','ToDate','MaNhanVien'}, set()),
     }
+    if endpoint == 'get_members':
+        return
     allowed, sorts = specs.get(endpoint, (set(), set()))
     allowed = allowed | ({'page','pageSize'} if endpoint in specs else set()) | ({'sort'} if sorts else set())
     if set(request.args)-allowed or any(len(request.args.getlist(k))!=1 for k in request.args):
@@ -84,6 +87,16 @@ def list_response(items):
 @roles_required('QuanLy')
 def get_areas():
     return make_success_response(area_service.list_areas(get_current_user()), request_id=g.request_id)
+
+
+@read_bp.get("/members")
+@roles_required("ThuNgan", "QuanLy")
+def get_members():
+    if set(request.args) != {"q"} or len(request.args.getlist("q")) != 1:
+        raise InvalidInputError("Cần một tham số q.")
+    return make_success_response(
+        member_service.find_members(request.args["q"], get_current_user()), request_id=g.request_id
+    )
 
 
 # 1. GET /workstations
@@ -266,6 +279,23 @@ def get_orders():
             page_size=page_size,
             total=total,
             request_id=req_id,
+        )
+    finally:
+        conn.close()
+
+
+@read_bp.get("/orders/queue/pending")
+@roles_required("ThuNgan", "QuanLy")
+def get_pending_orders():
+    page, page_size = parse_pagination()
+    conn = get_db_connection()
+    try:
+        orders, total = order_repo.get_orders(
+            conn, trang_thai_phuc_vu="MoiDat", sort_by="ThoiDiemDat",
+            page=page, page_size=page_size,
+        )
+        return make_success_response(
+            orders, page=page, page_size=page_size, total=total, request_id=g.request_id
         )
     finally:
         conn.close()

@@ -63,6 +63,7 @@ def decorate(conn, session, at=None):
         w = one(conn, 'SELECT SoDuVi FROM NGUOI_CHOI WHERE MaTaiKhoan=%s', (session['MaNguoiChoi'],))
         balance = int(w['SoDuVi'])
     expiry = deadline(session, balance)
+    session['CoTheSuDung'] = expiry is None or at < expiry
     effective = min(at, expiry) if expiry else at
     session['PhiHienTai'] = calculate_fee(session['ThoiDiemBatDau'], effective, session['DonGiaGioApDung'])
     if session['HinhThucDangNhap'] == 'TraTruoc':

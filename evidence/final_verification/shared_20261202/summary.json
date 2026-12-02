@@ -1,0 +1,42 @@
+{
+  "mysql": "8.0.46",
+  "distinct_tests": 118,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "groups": {
+    "api": {
+      "tests": 32,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "sql": {
+      "tests": 18,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "integration_core": {
+      "tests": 48,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "integration_p3": {
+      "tests": 13,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "browser_members": {
+      "tests": 9,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "offline": "PASS, both MySQL instances independent, reread after source stopped",
+  "oci_https_ssh": "CHUA_CHAY",
+  "lan_multiple_devices": "CHUA_CHAY"
+}

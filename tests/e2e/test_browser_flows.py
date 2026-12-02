@@ -36,8 +36,13 @@ def test_three_flows_in_browser(app,sql,monkeypatch):
             submit('#login-form','/auth/login')
             page.locator('#dashboard').wait_for(state='visible')
             page.wait_for_function("document.querySelector('#machine-select').options.length>0")
+            def select_member(picker):
+                page.locator(picker + ' .member-query').fill('TK02')
+                page.locator(picker + ' .member-find').click()
+                page.locator(picker + ' .member-matches button').click()
             # D1: Open and settle a member session, verify actual receipt/machine.
             page.locator('#open-sessions').click()
+            select_member('#session-member-picker')
             opened=submit('#session-form','/sessions')
             session_id=opened['data']['MaPhien']
             page.wait_for_function("document.querySelector('#close-session-id').value !== ''")
@@ -46,6 +51,7 @@ def test_three_flows_in_browser(app,sql,monkeypatch):
             assert sql("SELECT TrangThaiMay FROM MAY_TRAM WHERE MaMay='M01'")[0]['TrangThaiMay']=='AVAILABLE'
             # D2: Topup replay, draft → acceptance → wallet payment.
             page.locator('#open-wallet').click()
+            select_member('#wallet-member-picker')
             topup=submit('#topup-form','/wallet/topups')
             repeated=submit('#topup-form','/wallet/topups')
             assert repeated['meta']['replayed']
@@ -53,9 +59,10 @@ def test_three_flows_in_browser(app,sql,monkeypatch):
             page.locator('#open-sessions').click()
             page.locator('[data-new="session-form"]').click()
             page.wait_for_function("document.querySelector('#machine-select').options.length>0")
-            submit('#session-form','/sessions')
+            reopened = submit('#session-form','/sessions')
             page.locator('#open-create').click()
             page.locator('#order-form [name=KenhDat]').select_option('TaiMay')
+            page.locator('#order-machine').select_option(reopened['data']['MaPhien'])
             created=submit('#order-form','/orders')
             order_id=created['data']['MaDonHang']
             page.wait_for_function("document.querySelector('#action-order-id').value !== ''")

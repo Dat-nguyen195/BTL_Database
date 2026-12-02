@@ -1,0 +1,20 @@
+{
+  "browser": "158.0.8127.88",
+  "contexts": 2,
+  "manager_created_member": "HVE4AA4D596B072",
+  "member": "HVE92A4758D3FCC",
+  "member_order": "O03417A561A0A3E11F9B",
+  "member_session": "P130989B1CF28E05710E",
+  "member_order_total": 39000,
+  "wallet_debits": 1,
+  "wallet_before_hour_fee": 61000,
+  "wallet_after_hour_fee": 46000,
+  "guest_session": "PAB6E2D5D9EB0F3F940D",
+  "guest_order": "O6B5E03C3F2924834BD7",
+  "guest_order_total": 15000,
+  "guest_machine": "M02",
+  "guest_owner": null,
+  "guest_received": 30000,
+  "guest_refund": 15000,
+  "guest_hour_fee": 15000
+}

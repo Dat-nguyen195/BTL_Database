@@ -89,7 +89,9 @@ def main():
         return
 
     files = {'scripts/run.sql': installer('quan_net_btl2_vscode'),
-             'database/migrations/01_p3_upgrade.sql': migration()}
+             'database/migrations/01_p3_upgrade.sql': migration(),
+             'database/migrations/02_members.sql': SESSION + '\n\n' +
+             source('06_procedures/07_members.sql') + '\n'}
     for name, content in files.items():
         path = ROOT / name
         if args.check:

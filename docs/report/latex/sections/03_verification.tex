@@ -98,3 +98,28 @@ Lượt chạy ngày 21/11/2026 dùng MySQL 8.4.13 riêng và có cảnh báo de
 \end{itemize}
 \section{Phạm vi chưa đưa vào demo}
 Ứng dụng chưa khóa máy vật lý. API chưa bao gồm đầy đủ hủy/hoàn, quản trị tài khoản, danh mục và ca trực. Các thao tác SQL quản trị ngoài API cần được đối chiếu riêng với toàn bộ quy tắc BTL1.
+
+\clearpage
+\section{Triển khai máy chủ demo trên laptop và kiểm chứng dữ liệu dùng chung}\label{sec:laptop-demo}
+\textbf{Nguyễn Thành Đạt — MSSV 2410709.}
+Mục đích là cho phép thành viên ở nhiều mạng thao tác trên cùng dữ liệu demo và đối chiếu giao dịch trực tiếp bằng SQLTools. Laptop chủ chạy Flask và một MySQL trung tâm. Hai trình duyệt dùng chung backend, vì vậy trạng thái của một mã đơn được đọc và ghi trên cùng bản ghi trong schema \texttt{quan\_net\_btl2\_vscode}. Bản sao offline phản ánh dữ liệu tại thời điểm xuất. Các giao dịch ở schema khôi phục được lưu cục bộ, không tự gửi ngược về máy chủ.
+
+\flowfigure{diagrams/laptop_demo.tex}{Hai đường truy cập cùng MySQL trên laptop chủ.}{fig:laptop-demo-flow}
+
+Laptop mở Quick Tunnel có xác minh email cho cổng Flask. MySQL chỉ lắng nghe trên loopback. Khi bật, task VS Code kiểm tra Docker, kết nối của tài khoản ứng dụng và nhận dạng Flask trước khi tạo link. Khi tắt, task đóng riêng tunnel. Link cần laptop hoạt động, có Internet và không ngủ. Các bước cấu hình và thao tác nằm trong \path{docs/demo/Laptop_server_demo.md}.
+
+\textbf{Kiểm chứng ngày 02/12/2026.}
+Hai phiên Chrome và SQLTools dùng MySQL 8.4.13 thử nghiệm. Thu ngân mở phiên tại M02 cho \texttt{player1}. Hội viên đặt DV01 hai phần, hàng chờ thu ngân hiện đơn \texttt{O50B796E63EA26BF4521}. MySQL ghi tổng 30.000 đồng. Sau khi nhận từ hàng chờ, cả hai giao diện hiển thị trạng thái Đã tiếp nhận và SQLTools đọc \texttt{DaTiepNhan}. Số lượng và tổng giữ nguyên, tồn DV01 giảm 50 xuống 48. Hai ảnh trình duyệt và lưới SQLTools chụp từ cùng lượt. Tunnel thử đã mở HTTPS và yêu cầu xác minh email. Đăng nhập và đối chiếu dữ liệu từ thiết bị 4G/5G hoặc Wi-Fi khác còn chờ xác minh.
+
+\begin{figure}[H]\centering
+\textbf{Player1 — Đơn của tôi}\par\smallskip
+\includegraphics[trim=20bp 85bp 20bp 100bp,clip,width=.96\linewidth]{assets/laptop_20261202/player1.png}\par\smallskip
+\textbf{Cashier1 — Chi tiết đơn dịch vụ}\par\smallskip
+\includegraphics[trim=20bp 85bp 20bp 100bp,clip,width=.96\linewidth]{assets/laptop_20261202/cashier1.png}
+\caption{Hai phiên Chrome trên laptop thử đọc cùng mã đơn O50B796E63EA26BF4521 sau tiếp nhận. Số lượng là hai, tổng tiền 30.000 đồng.}\label{fig:laptop-demo-browsers}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[trim=0bp 272bp 0bp 0bp,clip,width=\linewidth]{assets/laptop_20261202/sqltools.png}
+\caption{SQLTools chạy SELECT trên đúng mã đơn từ web. Lưới trả DV01, số lượng 2, đơn giá 15.000, tổng 30.000 và trạng thái DaTiepNhan.}\label{fig:laptop-demo-sqltools}
+\end{figure}

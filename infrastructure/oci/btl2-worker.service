@@ -1,0 +1,18 @@
+[Unit]
+Description=BTL2 prepaid session worker
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+User=btl2
+Group=btl2
+WorkingDirectory=/opt/btl2/apps/backend
+EnvironmentFile=/etc/btl2/app.env
+ExecStart=/opt/btl2/.venv/bin/python -m src.services.worker
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

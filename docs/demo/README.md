@@ -61,3 +61,9 @@ Dùng cùng **bộ nguồn, seed và PDF** trên năm máy. Kiểm tra SQLTools 
 A tự tải danh sách, bấm mã khu để điền biểu mẫu. B tự mở đơn vừa tạo, chọn món có tên/giá và đọc lại MySQL sau mỗi lần sửa. C hiển thị bảng tiền theo ngày. Xem [bốn vai trò và A/B/C](../../evidence/app/p3_20261129/verification.json), [ảnh SQLTools](../../evidence/dbms/sqltools_20261129/README.md).
 
 Số hình và trang mới được kiểm tra tại bảng cuối từng hướng dẫn cá nhân.
+
+Hướng dẫn dùng chung [Oracle Cloud, SQLTools qua SSH và demo offline](Oracle_Cloud_va_offline.md) · [Đối chiếu dữ liệu BTL1/BTL2](../design/shared_demo.md).
+
+[Kịch bản player1 đặt món và cashier1 tiếp nhận từ hàng chờ](Hang_cho_tiep_nhan.md) dùng hai phiên trình duyệt trên cùng MySQL.
+
+[Chạy laptop làm máy chủ demo cho nhóm](Laptop_server_demo.md) bằng hai thao tác VS Code và link HTTPS có xác minh email.

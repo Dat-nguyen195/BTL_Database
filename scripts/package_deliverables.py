@@ -10,8 +10,9 @@ EXCLUDE_DIRS={'.git','.venv','__pycache__','.pytest_cache','.idea','.agents','.a
 def should_include(p):
     return (
         not any(s in EXCLUDE_DIRS or s == 'build' for s in p.parts)
-        and not ('.vscode' in p.parts and p.name not in {'settings.json', 'launch.json'})
+        and not ('.vscode' in p.parts and p.name not in {'settings.json', 'launch.json', 'tasks.json'})
         and not (p.name.startswith('.env') and p.name != '.env.example')
+        and p.name != '.demo-host-emails'
         and not p.name.startswith(('.~lock.', '~$'))
         and not p.name.endswith(('.session.sql', '~', '.swp', '.swo', '.bak'))
         and p.name not in {'.DS_Store','Thumbs.db'}

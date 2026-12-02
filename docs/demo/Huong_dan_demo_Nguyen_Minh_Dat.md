@@ -86,41 +86,18 @@ Hai ca dùng cùng web và schema MySQL luyện tập. Có thể trình bày n�
 
 #### 5.1. Khách vãng lai trả trước
 
-1. Trong web bằng `cashier1`, vào **Phiên chơi**. Chọn một máy `AVAILABLE`. **Xóa giá trị có sẵn `TK02` trong ô Mã hội viên**, chọn **Trả trước**, nhập **`30000`** vào ô **Tiền vãng lai nạp trước**, rồi bấm **Mở phiên**.
-2. Sao chép mã phiên vừa hiện trên web. Dán vào `WHERE` của khối 3 trong SQLTools và chạy khối này. Cần thấy `MaNguoiChoi = NULL`, `TienNapTruoc = 30000`, phiên `DangHoatDong`, máy `ONLINE`. Biên lai chưa được tạo nên cột `MaBienLai` còn `NULL`.
-3. Ngay trong **Kết thúc phiên**, kiểm tra đúng mã phiên, chọn **Tiền mặt**, để **Tiền nhận = 0** rồi bấm **Kết thúc phiên**. Backend dùng 30.000 đồng đã nhận lúc mở phiên.
-4. Chạy lại khối 3. Cần thấy `DaKetThuc`, máy `AVAILABLE`, biên lai `DaThanhToan`, `TienNhan = 30000`. `TienHoan = 30000 − TongTienGio`. Tiền giờ thay đổi theo thời gian thực tế giữa hai thao tác.
-
-**Ý nghĩa khi trình bày.** `MaNguoiChoi = NULL` biểu diễn một phiên vãng lai. Khoản 30.000 đồng thuộc phiên. Một câu truy vấn đọc được trạng thái phiên, trạng thái máy và biên lai.
+1. Với `cashier1`, vào **Phiên chơi**, chọn máy AVAILABLE, chọn **Khách vãng lai → Trả trước** và nhập 30.000 đồng. Bấm **Mở phiên**. Mở khối 3 của tệp SQL đối chiếu, thay mã phiên bằng mã vừa nhận. Cần thấy `MaNguoiChoi = NULL`, `TienNapTruoc = 30000`, máy ONLINE.
+2. Vào **Đặt dịch vụ → Tại máy**, chọn máy có phiên vãng lai. So tên máy và mã phiên trong dòng xác nhận. Chọn DV01 × 1 rồi bấm **Tạo đơn**. Chi tiết mở với tổng 15.000 đồng. Bấm **Tiếp nhận đơn** và **Thanh toán đơn** bằng tiền mặt hoặc chuyển khoản. Chạy khối 5 với mã đơn mới. Đơn chứa đúng phiên, số tiền món 15.000 đồng và không có giao dịch trừ ví.
+3. Vào **Phiên chơi → Kết thúc phiên**, dùng mã đã mở, chọn **Tiền mặt** và **Tiền nhận = 0**. Chạy lại khối 3. Biên lai có `TienNhan = 30000`, `TienHoan = 30000 - TongTienGio`; máy về AVAILABLE. Tiền giờ phụ thuộc thời gian dùng thực tế. Tiền món được ghi trên đơn đã thanh toán.
 
 #### 5.2. Tạo và sử dụng hội viên mới
 
-##### Tạo tài khoản mẫu một lần
-
-Web hiện chưa có màn hình đăng ký hội viên. Phần chuẩn bị tạo tài khoản mẫu trong MySQL để sau đó đăng nhập trên web. Dùng [tệp SQL chuẩn bị hội viên](../../database/demo/10a_tao_hoi_vien_demo.sql) để tạo hồ sơ mẫu. Tệp thêm một tài khoản nhóm `HoiVien`, trạng thái `HoatDong` vào `TAI_KHOAN`, rồi thêm hồ sơ cùng mã vào `NGUOI_CHOI` với số dư ban đầu bằng 0. Backend nhận vai trò `NguoiChoi` từ hồ sơ trong `NGUOI_CHOI`.
-
-Mở Terminal trong VS Code tại thư mục gốc của dự án rồi chạy lệnh sau. Dùng địa chỉ, cổng và tên schema theo cấu hình MySQL của Flask.
-
-```bash
-mysql --protocol=TCP -h 127.0.0.1 -P 13317 -u root -p \
-  --default-character-set=utf8mb4 --database=quan_net_btl2_vscode \
-  < database/demo/10a_tao_hoi_vien_demo.sql
-```
-
-Tại lời nhắc mật khẩu, nhập mật khẩu của tài khoản MySQL quản trị. Hai tài khoản MySQL runtime và lab trong bộ cài chuẩn thiếu quyền ghi vào hai bảng hồ sơ. Giữ nguyên chế độ batch mặc định để MySQL dừng nếu gặp lỗi trong giao dịch.
-
-Trong SQLTools runtime, chạy khối 2. Cần thấy mã `TKHVDEMO09`, tên đăng nhập `hoivien_demo09`, nhóm `HoiVien`, trạng thái `HoatDong` và số dư 0. Tài khoản và số CCCD trong file là dữ liệu giả dùng cho môi trường luyện tập. Nếu thấy lỗi trùng mã khi chạy lần hai, chạy khối 2 để xác nhận tài khoản mẫu đã có. Muốn thử từ số dư 0 lần nữa, dùng một schema luyện tập sạch.
-
-##### Kiểm tra đăng nhập, phiên và ví
-
-1. Trong cửa sổ thứ hai, đăng nhập web bằng **`hoivien_demo09` / `HoiVienDemo09!`**. Mở **Phiên và ví của tôi**. Ví ban đầu bằng 0 và chưa có phiên đang hoạt động. Hội viên có thể xem phiên và ví, đặt dịch vụ và đọc đơn của mình.
-2. Trong cửa sổ thu ngân, vào **Nạp ví**, nhập mã **`TKHVDEMO09`**, số tiền **`100000`**, chọn **Tiền mặt**, rồi bấm **Nạp ví**. Dùng khối 2 và 4 trong SQLTools để kiểm tra số dư và dòng `NapTien`. Trên cửa sổ hội viên, bấm **Làm mới** để thấy số dư mới.
-3. Thu ngân vào **Phiên chơi**, chọn máy trống, nhập mã **`TKHVDEMO09`**, chọn **Trả trước**, để **Tiền vãng lai nạp trước = 0**. Nếu vừa chạy ca khách vãng lai trong cùng cửa sổ, bấm **Yêu cầu mới** trước khi **Mở phiên**. Hội viên bấm **Làm mới** để thấy phiên của mình. Dán mã phiên này vào khối 3 để kiểm tra `MaNguoiChoi = TKHVDEMO09`.
-4. Hội viên vào **Đặt dịch vụ**. Chọn **Tại máy**, kiểm tra mã phiên đã được điền, chọn **Mì trứng (DV01)**, số lượng **1**, rồi bấm **Tạo đơn**. Ghi lại mã đơn. Thu ngân mở **Chi tiết đơn dịch vụ**, nhập mã, bấm **Đọc đơn** rồi **Tiếp nhận đơn**.
-5. Hội viên dùng **Chi tiết đơn dịch vụ**, nhập lại mã đơn, bấm **Đọc đơn**, chọn **Trừ ví**, rồi bấm **Thanh toán đơn**. Chạy khối 2 và 4. Với giá seed 15.000 đồng, số dư ví từ **100.000 xuống 85.000 đồng**, có dòng `TruTienDichVu` gắn với mã đơn. Số **Có thể chi** trên web có thể thấp hơn số dư vì hệ thống giữ chỗ tiền giờ của phiên đang chạy.
-6. Thu ngân quay lại **Phiên chơi → Kết thúc phiên**, nhập mã phiên hội viên, chọn **Trừ ví**, để **Tiền nhận = 0** rồi bấm **Kết thúc phiên**. Chạy lại khối 3 để đọc biên lai tiền máy và kiểm tra máy về `AVAILABLE`. Nếu tiền giờ lớn hơn 0, khối 4 có thêm dòng `TruTienMay` và số dư giảm thêm đúng số tiền giờ. Trên cửa sổ hội viên, bấm **Làm mới** để xác nhận đã hết phiên đang hoạt động.
-
-**Ý nghĩa khi trình bày.** Mã `TKHVDEMO09` liên kết thông tin đăng nhập, hồ sơ và ví với phiên. Thu ngân điều khiển vòng đời phiên. Hội viên dùng tài khoản của mình để xem số dư, đặt món và thanh toán bằng ví. Hai ca tạo giao dịch thật trong schema luyện tập, nên dùng mã phiên và mã đơn vừa nhận để đối chiếu.
+1. Với `cashier1` hoặc `admin`, vào **Hội viên → Tạo hội viên**. Nhập họ, tên đệm, tên, CCCD giả duy nhất, tên đăng nhập mới và mật khẩu ban đầu. Bấm **Tạo hội viên**. Dùng mã trả về trong khối 2. Cần thấy nhóm HoiVien, trạng thái HoatDong và ví 0 đồng. Nếu nhập trùng, thông báo chỉ rõ tên đăng nhập hoặc CCCD. Routine ghi hai bảng trong một giao dịch.
+2. Mở cửa sổ trình duyệt riêng, đăng nhập hội viên vừa tạo. **Phiên và ví của tôi** hiển thị ví 0 đồng và hướng dẫn liên hệ thu ngân. Trong cửa sổ thu ngân, vào **Nạp ví**, tìm và chọn theo mã, nhập 100.000 đồng, chọn tiền mặt rồi bấm **Nạp ví**. Dùng khối 2 và 4 để thấy ví 100.000 đồng, một dòng NapTien.
+3. Vào **Phiên chơi → Hội viên**, tìm bằng tên đăng nhập, chọn đúng tên và mã, máy AVAILABLE và **Trả trước**. Bấm **Mở phiên**. Hội viên bấm **Làm mới**, kiểm tra máy và mã phiên. Khối 3 phải trỏ đúng mã hội viên vừa tạo.
+4. Hội viên bấm **Đặt món tại máy**, thêm DV01 × 1 và DV02 × 2 bằng nút **Thêm vào đơn**. Tổng tạm tính 39.000 đồng. Bấm **Tạo đơn**, so tổng và hai dòng bằng khối 5 cùng [SQL chi tiết đơn](../../database/demo/09b_web_chi_tiet_don.sql). Thu ngân dùng mã đơn đó trong **Chi tiết đơn dịch vụ → Đọc đơn → Tiếp nhận đơn**.
+5. Trên **Đơn của tôi**, chọn đơn, bấm **Làm mới đơn** nếu cần rồi **Thanh toán bằng ví**. Khối 2 và 4 cần thấy ví **61.000 đồng** trước khi thu giờ và đúng một dòng TruTienDichVu 39.000 đồng. Số **Có thể chi** đã trừ phần giữ chỗ tiền giờ.
+6. Thu ngân kết thúc phiên bằng **Trừ ví**, tiền nhận 0. Khối 3 và 4 cho biết biên lai, khoản trừ giờ nếu có và trạng thái AVAILABLE. Hội viên bấm **Làm mới** để thấy ví và phiên hiện tại.
 
 ## D. Kịch bản nói và vấn đáp
 

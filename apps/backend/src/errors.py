@@ -22,6 +22,8 @@ MYSQL_ERRNO_MAP = {
     60013: ("ACCOUNT_INACTIVE", 403, "Tài khoản đang bị khóa hoặc tạm dừng hoạt động."),
     60014: ("PREPAID_EXPIRED", 409, "Phiên chơi trả trước đã hết hạn dùng được cấp."),
     60015: ("DEPENDENCY_CONFLICT", 409, "Xung đột khóa ngoại hoặc ràng buộc quan hệ hiện có ngăn cản thao tác."),
+    60020: ("DUPLICATE_USERNAME", 409, "Tên đăng nhập đã được sử dụng."),
+    60021: ("DUPLICATE_CCCD", 409, "CCCD đã được sử dụng."),
 }
 
 
