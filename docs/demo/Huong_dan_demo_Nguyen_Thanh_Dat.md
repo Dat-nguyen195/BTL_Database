@@ -18,6 +18,7 @@ Phần của Đạt trả lời một câu hỏi xuyên suốt: **Khi thu ngân 
 | Thêm 1 | Kiểm thử giao dịch trên MySQL | [Ca ví](../../tests/integration/test_boundary_regressions.py) | Ví 100.000 giữ 90.000, trả đơn 15.000 nhận 409, số dư giữ nguyên |
 | Thêm 2 | Lưu đồ TikZ của Phần 2 | [Nguồn hình](../report/latex/diagrams/) | Chỉ nhánh hợp lệ và nhánh 60001 trong lưu đồ doanh thu |
 | Thêm 3 | Bộ đo chỉ mục có thể chạy lại | [Script](../../scripts/benchmark_five_indexes.py) · [Kết quả](../../evidence/queries/five_index_benchmark_20261129.json) | 30.000 hàng mỗi bảng, 10 lượt mỗi pha; năm cặp khớp hash |
+| Thêm 4 | Tailscale Serve và MySQL dùng chung | [Tailscale Serve](Tailscale.md) · [Ảnh và kết quả cùng mã đơn](../../evidence/final_verification/tailscale_20261203/order-O20536C921BD604D5CDF/) | Hai giao diện cùng mã, tổng 30.000 đồng, hàng chờ thấy trong 1,877 giây |
 
 **Dữ liệu và minh chứng.** Bộ cài nạp [danh mục ban đầu](../../database/04_seed/01_reference_data.sql), [kịch bản cơ sở](../../database/04_seed/02_demo_scenarios.sql), rồi [seed bổ sung Phần 1–2](../../database/04_seed/03_p12_demo_seed.sql). Seed là dữ liệu mẫu đã chuẩn bị để các máy cho cùng kết quả. Đối chiếu với [kết quả SQL đã lưu](../../evidence/dbms/vscode_20261121/demo_cli.txt).
 
@@ -26,7 +27,7 @@ Phần của Đạt trả lời một câu hỏi xuyên suốt: **Khi thu ngân 
 1. **T2 (§2.2.2, PDF).** Từ [bảng chi tiết và đầu đơn](../../database/01_schema/03_services.sql), lần theo [ba trigger AFTER](../../database/08_triggers/03_order_detail_triggers.sql). INSERT lấy số lượng × giá của dòng mới (NEW); UPDATE lấy giá trị mới trừ giá trị cũ (OLD); DELETE trừ giá trị cũ. Mỗi UPDATE đầu đơn lọc đúng MaDonHang. Các trigger BEFORE ở [01_history.sql](../../database/08_triggers/01_history.sql) kiểm trạng thái trước khi thay đổi dòng. Nếu BEFORE phát lỗi, AFTER không chạy.
 2. **Hàm tổng đơn (§2.4.2, PDF).** Mở [02_functions_p12.sql](../../database/07_functions/02_functions_p12.sql) ở **dòng 65**, tham số pMaDonHang là mã đầu vào. Dòng 70–73 đặt cờ và tổng ban đầu bằng 0. Dòng 76–81 khai báo cursor (bộ đọc từng dòng) chỉ lấy số lượng và đơn giá đã bán của đúng mã; handler đặt vDone=1 khi hết dữ liệu. Dòng 84–86 trả NULL nếu thiếu đầu đơn. Dòng 89–100 mở cursor, FETCH lấy từng cặp; kiểm cờ trước khi cộng để tránh cộng lại dòng cuối. IF nhận số lượng dương, giá không âm. Với ba dòng mẫu tổng là 15.000 + 12.000 + 25.000. Dòng 102–104 đóng cursor và trả 52.000; đơn có thật nhưng chưa có món trả 0. Hàm chi ví ở đầu tệp thuộc Hữu Tây.
 3. **Màn hình B (§3.2.2, PDF).** [JavaScript editLine](../../apps/frontend/src/main.js) đọc mã đơn, dịch vụ và số lượng từ form. Thêm/sửa/xóa gửi POST/PATCH/DELETE tới [route edit_order_line](../../apps/backend/src/routes/write_routes.py). [Service edit_line](../../apps/backend/src/services/order_service.py) khóa đầu đơn, kiểm trạng thái rồi gọi [sp_sua_chi_tiet_don](../../database/06_procedures/06_edit_order_lines.sql). Câu ghi chi tiết kích hoạt T2. Trong cùng service, `dto` đọc lại đầu đơn và `Lines` qua [order_repo](../../apps/backend/src/repositories/order_repo.py); route trả kết quả cho JavaScript hiện ở `#line-result`.
-4. **Ba mục Phần thêm (§4.1–4.3, PDF).** Ca kiểm thử so số dư trước/sau khi việc thanh toán bị từ chối. Lưu đồ TikZ là hình vector mô tả các nhánh xử lý. Bộ đo chỉ mục chạy cùng truy vấn trên cùng dữ liệu trước và sau tạo chỉ mục, dùng hash (giá trị kiểm tra nội dung) để so kết quả. Tệp và thao tác trình bày nằm ở mục C bên dưới.
+4. **Bốn mục Phần thêm (Phần 4, PDF).** Ca kiểm thử so số dư trước/sau khi việc thanh toán bị từ chối. Lưu đồ TikZ là hình vector mô tả các nhánh xử lý. Bộ đo chỉ mục chạy cùng truy vấn trên cùng dữ liệu trước và sau tạo chỉ mục, dùng hash (giá trị kiểm tra nội dung) để so kết quả. Thêm 4 minh họa truy cập web qua Tailscale và đối chiếu cùng đơn trong MySQL. Tệp và thao tác trình bày nằm ở mục C bên dưới.
 
 ## C. Chạy demo và đối chiếu
 
@@ -117,13 +118,14 @@ Khi đầu đơn còn tồn tại, tab TongDonRong trả **0**. Sau hoàn tác, 
 
 **Bàn giao chung:** xác nhận `DH_SQL_T2` đã mất sau rollback, `DH_P12_01` vẫn nguyên ba dòng và 52.000 đồng. Ca web tạo một đơn riêng; báo mã đó cho người sau và bấm **Đơn mới** trước lượt tập kế tiếp. Dùng một mã mới cho mỗi lượt, giữ nguyên hai đơn seed mà phần doanh thu sử dụng.
 
-### Thêm 1–3 · PDF
+### Thêm 1–4 · PDF
 
 | Khi giảng viên hỏi | Mở và chỉ ngay kết quả |
 |---|---|
 | Thêm 1 · Kiểm thử giao dịch | Mở [ca ví giữ tiền cho phiên đang chơi](../../tests/integration/test_boundary_regressions.py), tìm `test_old_order_must_reserve_current_session_hour_fee`. Ví 100.000 giữ 90.000, còn 10.000. Thanh toán đơn 15.000 trả HTTP 409 (xung đột trạng thái) và mã INSUFFICIENT_FUNDS. Chỉ hai phép so kết quả lỗi và số dư sau yêu cầu, rồi tìm cùng tên trong [JUnit đã lưu](../../evidence/final_verification/zip_20261128/pytest.xml). |
 | Thêm 2 · Lưu đồ TikZ | Mở [revenue.tex](../report/latex/diagrams/revenue.tex) cạnh Hình 2.16 PDF. Lần theo hai nhánh với 01–31/10 và 01/10–01/11. Đối chiếu [kết quả đã chạy](../../evidence/final_verification/zip_20261128/sql.txt): 31 ngày hoặc lỗi 60001. |
 | Thêm 3 · Bộ đo chỉ mục | Mở [script](../../scripts/benchmark_five_indexes.py), tìm CASES và iterations, rồi [số đo](../../evidence/queries/five_index_benchmark_20261129.json) cạnh Bảng 1.5 PDF. Dữ liệu tổng hợp 30.000 hàng mỗi bảng, 10 lượt mỗi pha. Cặp truy vấn đơn đều trả 720 dòng. So result_sha256 ở hai pha trước khi so mean_ms. |
+| Thêm 4 · Tailscale | Mở mục 4.7 trong PDF và đối chiếu kết quả ca O20536C921BD604D5CDF. Player1 dùng HTTPS, cashier1 dùng web local, SQL đọc DV01 × 2 ở trạng thái MoiDat. [Tailscale Serve](Tailscale.md) · [Ảnh và kết quả cùng mã đơn](../../evidence/final_verification/tailscale_20261203/order-O20536C921BD604D5CDF/) |
 
 - Mở [test SQL](../../tests/sql/test_p12_database.py). Tìm `test_trigger_t_p12_02_order_total_maintenance` và chỉ một dòng assert. Bộ test này thêm cả DV02 nên dãy tổng là **30.000 → 42.000 → 57.000 → 45.000**. File 06 chỉ dùng DV01. Hàm được kiểm tra trong `test_functions_p12`, còn `test_functions_p12_large_amounts` kiểm tra tổng 10 tỷ đồng.
 - Mở [test tích hợp](../../tests/integration/test_order_lines_p3.py). Chỉ ra một ca như `test_edit_competes_with_accept` để giải thích tại sao cần kiểm tra khi thao tác sửa và tiếp nhận cùng tranh quyền trên một đơn. [Test trình duyệt](../../tests/e2e/test_browser_p3.py) kiểm tra thao tác qua giao diện; test SQL gọi DB trực tiếp.
@@ -161,12 +163,12 @@ Số trang in ở chân trang của PDF build ngày 29/11.
 |---|---|---|
 | T2 cập nhật tổng đơn | 2.13 | 44 |
 | Hàm tổng tiền đơn | 2.24 | 57 |
-| Màn hình B | 3.5 | 61 |
-| Đầu đơn thử tổng 0 | C.12 | 79 |
-| T2 sau UPDATE, tổng 45.000 | C.14 | 80 |
-| Sau rollback, đơn thử mất | C.16 | 81 |
-| Chi tiết được bảo toàn sau ba lỗi | C.22 | 84 |
-| SQLTools đối chiếu đúng đơn web | D.3 | 88 |
+| Màn hình B | 3.5 | 62 |
+| Đầu đơn thử tổng 0 | C.12 | 83 |
+| T2 sau UPDATE, tổng 45.000 | C.14 | 84 |
+| Sau rollback, đơn thử mất | C.16 | 85 |
+| Chi tiết được bảo toàn sau ba lỗi | C.22 | 88 |
+| SQLTools đối chiếu đúng đơn web | D.3 | 92 |
 
 
 ### Giỏ nhiều món và giữ ca T2

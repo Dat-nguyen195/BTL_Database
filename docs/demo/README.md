@@ -5,7 +5,7 @@
 | Thành viên | MSSV | Mục phụ trách theo bảng kê | Demo chính | Hướng dẫn cá nhân |
 |---|---|---|---|---|
 | Nguyễn Minh Đạt | 2410694 | 1.1.a–b, 1.1.Demo · 1.2.a · 2.1.a–c, 2.1.Demo · YC 1 | Lược đồ, Q01, CRUD khu vực → **A** | [Các bước của Minh Đạt](Huong_dan_demo_Nguyen_Minh_Dat.md) |
-| Nguyễn Thành Đạt | 2410709 | 2.2.b và Demo · 2.4.b và Demo · YC 2 · Thêm 1–3 | T2, hàm tổng đơn → **B** · kiểm thử ví, TikZ, bộ đo chỉ mục | [Các bước của Thành Đạt](Huong_dan_demo_Nguyen_Thanh_Dat.md) |
+| Nguyễn Thành Đạt | 2410709 | 2.2.b và Demo · 2.4.b và Demo · YC 2 · Thêm 1–4 | T2, hàm tổng đơn → **B** · kiểm thử ví, TikZ, bộ đo chỉ mục, Tailscale | [Các bước của Thành Đạt](Huong_dan_demo_Nguyen_Thanh_Dat.md) |
 | Nguyễn Phúc Bảo Đạt | 2410696 | 1.1.c · 1.2.b–c · 2.3.a và Demo · YC 3 | Bốn chỉ mục vận hành, Q02–Q03, doanh thu ngày → **C** | [Các bước của Bảo Đạt](Huong_dan_demo_Nguyen_Phuc_Bao_Dat.md) |
 | Nguyễn Hữu Tây | 2413095 | 1.1.a–b · 1.2.e · 2.2.a và Demo · 2.4.a và Demo | Khóa ngoại, Q05, bảo vệ biên lai, chi ví ròng | [Các bước của Hữu Tây](Huong_dan_demo_Nguyen_Huu_Tay.md) |
 | Trần Tiến Thành | 2413181 | 1.1.c, 1.1.c Demo · 1.2.d · 2.3.b và Demo | Chỉ mục thực đơn, đo trước/sau, Q04, phân loại tồn kho | [Các bước của Tiến Thành](Huong_dan_demo_Tran_Tien_Thanh.md) |
@@ -67,3 +67,5 @@ Hướng dẫn dùng chung [Oracle Cloud, SQLTools qua SSH và demo offline](Ora
 [Kịch bản player1 đặt món và cashier1 tiếp nhận từ hàng chờ](Hang_cho_tiep_nhan.md) dùng hai phiên trình duyệt trên cùng MySQL.
 
 [Bật máy chủ và kết nối qua Tailscale](Tailscale.md) để năm thành viên dùng chung Flask và MySQL từ mạng khác. [Hướng dẫn Quick Tunnel trước đây](Laptop_server_demo.md).
+
+- **Thêm 4 · Nguyễn Thành Đạt (2410709).** Đối chiếu cùng mã đơn HTTPS, hàng chờ thu ngân local và MySQL. Dùng hai phiên trên laptop chủ. [Tailscale Serve](Tailscale.md) · [Ảnh và kết quả cùng mã đơn](../../evidence/final_verification/tailscale_20261203/order-O20536C921BD604D5CDF/)

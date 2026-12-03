@@ -8,19 +8,26 @@ Các ảnh dùng kết nối lab trên schema \code{quan_net_btl2_vscode}. Mỗi
 \snapshot{kv_thieu}{Cập nhật khu vực thiếu mã bị từ chối.}{fig:current-kv_thieu}
 \snapshot{kv_phu_thuoc}{KV01 có dữ liệu phụ thuộc nên thủ tục từ chối xóa.}{fig:current-kv_phu_thuoc}
 \section{Biên lai và ví của hội viên}
+Ca T1 bắt đầu với BL\_P12\_01 đã thanh toán. UPDATE và DELETE đều phải nhận mã MySQL 60011 (\code{IMMUTABLE_DOCUMENT}). Lượt CLI ghi đúng hai lỗi và lần đọc lại giữ nguyên giá trị. Với biên lai thử chưa thu, thực thi UPDATE và DELETE trong giao dịch cho kết quả được phép ghi. ROLLBACK dọn cả phiên thử.
 \snapshot{t1_truoc}{Biên lai mẫu trước khi thử sửa hoặc xóa.}{fig:current-t1_truoc}
 \snapshot{t1_xoa}{DELETE biên lai đã thanh toán bị từ chối.}{fig:current-t1_xoa}
 \snapshot{t1_sau}{Đọc lại biên lai sau hai ca lỗi. Trạng thái và số tiền được bảo toàn.}{fig:current-t1_sau}
 \snapshot{t1_efface}{Với biên lai thử chưa thu, số bản ghi sau DELETE bằng 0.}{fig:current-t1_efface}
 \snapshot{t1_rollback}{ROLLBACK hoàn tác cả phiên được tạo cho ca T1.}{fig:current-t1_rollback}
 \section{Bốn mốc tổng đơn trong cùng một giao dịch}
+Ca hợp lệ chạy \path{database/demo/06_trigger_t2.sql} trong một kết nối. Trước khi ghi, mã DH\_SQL\_T2 chưa có. Lần lượt tạo đầu đơn, thêm hai DV01, đổi thành ba và xóa dòng. SELECT sau mỗi thao tác đọc tổng 0 → 30.000 → 45.000 → 0. Sau ROLLBACK, đầu đơn và chi tiết thử đều vắng mặt. Chuỗi kết quả kiểm chứng cả ba nhánh AFTER của T2.
 \snapshot{t2_kiem_tra}{Trước khi chạy, DV01 giá 15.000 đồng và mã đơn thử chưa có.}{fig:current-t2_kiem_tra}
 \snapshot{t2_zero}{Tạo đầu đơn thử. Tổng bằng 0.}{fig:current-t2_zero}
 \snapshot{t2_30000}{Thêm hai DV01. Tổng đầu đơn bằng 30.000 đồng.}{fig:current-t2_30000}
-\snapshot{t2_45000}{Đổi số lượng thành ba. Tổng tăng thêm 15.000 đồng, đạt 45.000 đồng.}{fig:current-t2_45000}
+\begin{figure}[H]\centering
+\includegraphics[width=.89\linewidth]{assets/sqltools_20261129/t2_45000.png}\par\smallskip
+\includegraphics[viewport=715 640 1330 727,clip,width=.89\linewidth]{assets/sqltools_20261129/t2_45000.png}
+\caption[Đọc tổng 45.000 đồng sau khi đổi số lượng]{Đổi số lượng thành ba. Vùng phóng to đọc mã DH\_SQL\_T2, tổng 45.000 đồng, trạng thái Mới đặt và Chưa thanh toán.}\label{fig:current-t2_45000}
+\end{figure}
 \snapshot{t2_supprime}{Xóa dòng DV01. Đầu đơn vẫn tồn tại với tổng 0 đồng.}{fig:current-t2_supprime}
 \snapshot{t2_rollback}{Sau ROLLBACK, truy vấn mã đơn thử trả 0 dòng.}{fig:current-t2_rollback}
 \section{Ba thao tác bị chặn trên đơn đã khóa}
+Chạy riêng INSERT, UPDATE và DELETE trên đơn DH\_P12\_01 đã tiếp nhận và thanh toán. Nhật ký CLI ghi ba lỗi MySQL 60011. Đọc lại đúng ba dòng và tổng 52.000 đồng xác nhận ca từ chối bảo toàn đầu đơn lẫn chi tiết.
 \snapshot{khoa_dau}{Trước ca sai, đơn mẫu có tổng 52.000 đồng.}{fig:current-khoa_dau}
 \snapshot{khoa_dong}{Ba dòng chi tiết ban đầu của đơn mẫu.}{fig:current-khoa_dong}
 \snapshot{khoa_them}{Thử INSERT món mới trên đơn đã khóa. MySQL từ chối ghi chứng từ khóa.}{fig:current-khoa_them}

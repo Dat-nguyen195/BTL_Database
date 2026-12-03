@@ -14,7 +14,7 @@ Chạy từ gốc dự án. Các công cụ kết nối MySQL dùng Python trong
 | `export_eer_vectors.py` | Xuất SVG đã kèm trong bộ nguồn thành PDF vector, không cần thư mục BTL1 bên ngoài |
 | `build_latex_report.py` | Đồng bộ SQL, hình và bảng dẫn xuất cho báo cáo; giữ nguyên nội dung biên tập |
 | `build_report_latex.sh` | Biên dịch XeLaTeX, dùng cùng một kết quả cho PDF xem trong VS Code và PDF bàn giao |
-| `package_deliverables.py` | Tạo ZIP LaTeX, ZIP bàn giao và SHA256SUMS trong `dist/`; quét bí mật, kiểm tra CRC/hash |
+| `package_deliverables.py` | Chép PDF định in, tạo ZIP LaTeX, ZIP bàn giao và SHA256SUMS trong `dist/`; quét bí mật, kiểm tra CRC/hash |
 
 ```bash
 # Tạo lại minh chứng: cần MySQL và Chrome/Chromium

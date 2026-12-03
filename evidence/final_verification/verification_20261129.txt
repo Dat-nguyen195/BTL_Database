@@ -1,0 +1,15 @@
+Ngày 29/11/2026, kiểm tra bản cuối
+113 ca khác nhau PASS, 0 FAIL/ERROR/SKIP qua 4 lượt có JUnit
+22 ca Chrome/SQL chạy từ ZIP giải nén; 2 ca smoke chạy lại trên bản ZIP cuối
+CRC, manifest hai ZIP, SHA256SUMS: PASS
+PDF trong ZIP bằng PDF chính thức; main.pdf bằng PDF chính thức: PASS
+Source frontend, SQL installer, seed, 6 hướng dẫn trong ZIP khớp cây làm việc: PASS
+317 liên kết tệp, 18 liên kết mục: PASS
+71 ảnh SQLTools/chỉ mục/web đối chiếu pixel với ảnh trích PDF: PASS
+Chuỗi BTL2 L09 Nhóm 10 trong văn bản PDF: 0
+Ngày 01/10–31/10: 31 dòng; 01/10–01/11: MySQL 60001
+Phạm vi máy đã kiểm: một máy Ubuntu local; các máy thành viên chưa có bằng chứng
+Lịch bìa cần nhóm đối chiếu chuỗi thứ 3/8/2026, tiết 2-6 với lịch lớp
+Hash PDF: 50d58f969af24b26a3596ae5f64ac7c3262d3b540b7315ae268f651380d49163
+BTL2_L09_Nhom09_BanGiao.zip: c3ea45017fa8be86034d44bb2c97f94f2d6e73c58238daef8b89c18da36e6390
+BTL2_L09_Nhom09_LaTeX.zip: f06a7269852d6c128446dc72f51d65be8a14ca27a85118d9f1a2df350e2c330a

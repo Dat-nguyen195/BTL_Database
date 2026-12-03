@@ -7,7 +7,7 @@ Bảng dữ liệu chính liên quan: \code{KHU_VUC}. Bảng dữ liệu phụ l
 Mô tả: Thêm khu vực mới trong màn hình quản trị mặt bằng quán. Kiểm tra mã không rỗng, tên không trùng. Input: \code{p_ma_khu_vuc}, \code{p_ten_khu_vuc}, \code{p_mo_ta_vi_tri}. Output: \code{ma_khu_vuc}, \code{thao_tac}, \code{so_dong_tac_dong}.
 \flowfigure{diagrams/crud_insert.tex}{Lưu đồ minh họa thao tác xử lý thủ tục INSERT}{fig:flow-crud_insert}
 \sqlinput{sql/insert.sql}{Câu lệnh tạo thủ tục INSERT}
-Tạo KV99, đọc lại bản ghi, rồi gọi INSERT lần thứ hai ngay khi KV99 còn tồn tại để kiểm tra mã 60009. Tiếp tục UPDATE và cuối cùng DELETE trong cùng chuỗi minh họa.
+Trong lượt SQLTools, mã KVSQL09 ban đầu chưa có. Gọi INSERT tạo đúng một hàng rồi gọi lại với cùng mã trước khi xóa. Lần gọi thứ hai nhận 60009, xác nhận mã trùng bị chặn. Sau UPDATE, đọc lại để thấy tên mới. DELETE cuối chuỗi trả một dòng bị tác động và mã biến mất. KV99 là mã dùng ở lượt kiểm tra web Phần~\ref{chap:application}.
 \sqlinput{sql/demo_img_09_crud_insert.sql}{Câu lệnh kiểm chứng trên MySQL}
 \snapshot{kv_them}{Thêm KVSQL09. Thủ tục trả INSERT và một dòng bị tác động.}{fig:img_09_crud_insert}
 \subsection{Thủ tục UPDATE: Cập nhật khu vực (sp\_khu\_vuc\_update)}
@@ -45,24 +45,29 @@ Bảng dữ liệu chính liên quan: \code{CHI_TIET_GOI_DICH_VU}. Bảng dữ l
 \snapshot{khoa_sua}{SQLTools báo IMMUTABLE\_DOCUMENT khi sửa DV01 của đơn đã khóa. Dữ liệu trước và sau ở Phụ lục C.}{fig:trigger_t2_errors}
 \snapshot{triggers_created}{Các trigger trong hai yêu cầu đã được tạo}{fig:triggers_created}
 \section{THỦ TỤC}\label{sec:procedures}
+Hình~\ref{fig:routines-23-24} xác nhận hai thủ tục đã cài.
 \subsection{Thủ tục 1: Báo cáo doanh thu theo ngày (sp\_bao\_cao\_doanh\_thu\_ngay)}\label{sec:revenue}
 Mô tả thủ tục: Tổng hợp dữ liệu từ nhiều bảng (\code{BIEN_LAI_TIEN_MAY}, \code{DON_GOI_DICH_VU}). Sử dụng câu lệnh điều kiện IF kiểm tra ngày hợp lệ và vòng lặp WHILE duyệt qua từng ngày trong khoảng thời gian để tính tổng thu máy, thu dịch vụ và hoàn tiền. Output: Mảng JSON doanh thu chi tiết từng ngày.
 \flowfigure{diagrams/revenue.tex}{Lưu đồ minh họa Thủ tục 1 duyệt vòng lặp WHILE tính doanh thu theo ngày}{fig:flow-revenue}
 \sqlinput{sql/report_revenue.sql}{Câu lệnh tạo Thủ tục 1: sp\_bao\_cao\_doanh\_thu\_ngay}
 \sqlinput{sql/demo_img_14_sp_doanh_thu.sql}{Câu lệnh kiểm chứng trên MySQL}
+Với kỳ 20–22/10, mong đợi ba phần tử theo ngày. Ngày 20 có 15.000 đồng tiền máy và 52.000 đồng tiền món, ngày 21 thu 50.000 đồng tiền món, ngày 22 toàn bộ khoản thu và hoàn bằng 0. Hai ca biên dùng cùng quy tắc tính cả hai đầu. Kỳ 01–31/10 trả 31 phần tử. Kỳ 01/10–01/11 nhận lỗi MySQL 60001 vì có 32 ngày lịch. Xem Bảng~\ref{tab:revenue-seed} và \path{tests/sql/test_p12_database.py}.
 \snapshot{doanh_thu}{CALL cho kỳ 20–22/10 trả một ô JSON. Web hiển thị từng ngày ở Hình~\ref{fig:p3-revenue}.}{fig:img_14_sp_doanh_thu}
 \subsection{Thủ tục 2: Báo cáo tồn và phân loại dịch vụ (sp\_bao\_cao\_ton\_dich\_vu)}
 Mô tả thủ tục: Đọc dữ liệu từ bảng \code{DICH_VU}, \code{NHOM_DICH_VU}, \code{DON_VI_TINH}. Sử dụng CURSOR duyệt danh sách món kết hợp IF/ELSE phân loại trạng thái tồn kho (\code{HetHang}, \code{SapHet}, \code{DuHang}) theo ngưỡng chỉ định. Output: Mảng JSON danh sách dịch vụ và trạng thái phân loại.
 \flowfigure{diagrams/stock.tex}{Lưu đồ minh họa Thủ tục 2 sử dụng CURSOR và IF phân loại tồn kho}{fig:flow-stock}
 \sqlinput{sql/report_stock.sql}{Câu lệnh tạo Thủ tục 2: sp\_bao\_cao\_ton\_dich\_vu}
 \sqlinput{sql/demo_img_15_sp_ton_kho.sql}{Câu lệnh kiểm chứng trên MySQL}
+Với nhóm NDV02 và ngưỡng 10, CLI ghi DV05 tồn 0 (\code{HetHang}), DV04 tồn 8 (\code{SapHet}), DV02 tồn 100 và DV06 tồn 45 (đều \code{DuHang}). Gọi lại với ngưỡng $-1$ nhận lỗi MySQL 60001. Cả hai lượt đều đọc dữ liệu. Kết quả kiểm tra nhánh hết hàng trước nhánh so ngưỡng.
 \snapshot{ton_kho}{CALL cho nhóm NDV02 với ngưỡng 10 trả danh sách JSON phân loại tồn.}{fig:img_15_sp_ton_kho}
 \section{HÀM}\label{sec:functions}
+Hình~\ref{fig:routines-23-24} kiểm tra kiểu \code{FUNCTION} của hai hàm trong cùng schema.
 \subsection{Hàm 1: Tổng chi ví ròng (fn\_tong\_chi\_vi\_rong)}
 Mô tả hàm: Đọc dữ liệu từ bảng \code{GIAO_DICH_VI} và \code{NGUOI_CHOI}. Sử dụng CURSOR duyệt qua lịch sử giao dịch kết hợp câu lệnh IF kiểm tra loại giao dịch (\code{TruTienMay}, \code{TruTienDichVu}, \code{HoanTien}) để tính tổng số tiền chi ròng của hội viên trong một khoảng thời gian. Input: \code{p_ma_nguoi_choi}, \code{p_tu_gio}, \code{p_den_gio}. Output: DECIMAL(18,0).
 \flowfigure{diagrams/wallet.tex}{Lưu đồ minh họa Hàm 1 dùng CURSOR và IF tính tổng chi ròng}{fig:flow-wallet}
 \sqlinput{sql/fn_wallet.sql}{Câu lệnh tạo Hàm 1: fn\_tong\_chi\_vi\_rong}
 \sqlinput{sql/demo_img_16_fn_chi_vi.sql}{Câu lệnh kiểm chứng trên MySQL}
+Trong kỳ hợp lệ, hàm cộng các lần trừ tiền máy và dịch vụ thành công, trừ khoản hoàn và bỏ qua nạp ví. Ca TK02 quan sát 15.000 đồng. Mã hội viên thiếu hoặc kỳ sai trả \code{NULL}. Hội viên tồn tại và kỳ hợp lệ nhưng không có khoản chi hoặc hoàn trả 0. Các kết quả này phân biệt đầu vào thiếu với số tiền bằng 0.
 \snapshot{fn_vi}{Hàm chi ví trả 15.000 đồng cho TK02 và NULL cho mã hội viên thiếu.}{fig:img_16_fn_chi_vi}
 \subsection{Hàm 2: Tổng tiền từ dòng chi tiết đơn (fn\_tong\_tien\_don)}
 Mô tả hàm: Đọc dữ liệu từ bảng \code{CHI_TIET_GOI_DICH_VU}. Sử dụng CURSOR duyệt từng dòng chi tiết của đơn hàng kết hợp kiểm tra IF điều kiện số lượng và đơn giá hợp lệ, sau đó cộng dồn thành tiền của toàn bộ đơn. Input: \code{p_ma_don_goi}. Output: DECIMAL(18,0).
@@ -71,4 +76,11 @@ Mô tả hàm: Đọc dữ liệu từ bảng \code{CHI_TIET_GOI_DICH_VU}. Sử 
 \sqlinput{sql/demo_img_17_fn_tien_don.sql}{Câu lệnh kiểm chứng trên MySQL}
 \sqlinput{sql/dong_don_mau.sql}{Giá và số lượng của ba dòng nguồn}
 \snapshot{dong_don_mau}{Đơn DH\_P12\_01 gồm ba dòng 15.000, 12.000 và 25.000 đồng. Hàm trả 52.000 đồng.}{fig:dong-don-mau}
+Đầu đơn tồn tại nhưng không có dòng trả 0 vì tổng khởi tạo bằng 0. Mã đầu đơn không tồn tại trả \code{NULL}. Ca đơn mẫu chứng minh hàm đọc và cộng ba dòng thay vì chỉ đọc cột tổng từ đầu đơn.
 \snapshot{fn_don}{Hàm trả 52.000 đồng cho đơn mẫu và NULL cho mã đơn thiếu.}{fig:img_17_fn_tien_don}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{assets/dbms/routines_23_24.png}
+\caption[Hai procedure và hai function đã cài trong MySQL]{Cửa sổ MySQL CLI ngày 03/12/2026. Kết quả SELECT xác nhận hai procedure và hai function của Mục 2.3–2.4 trong schema demo trên MySQL 8.4.13.}\label{fig:routines-23-24}
+\end{figure}
+Câu truy vấn và kết quả gốc nằm trong \path{evidence/dbms/routines_20261203/}.

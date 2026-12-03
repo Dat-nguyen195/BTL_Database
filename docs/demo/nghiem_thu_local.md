@@ -4,9 +4,9 @@ Phân công lấy từ JSON hiện hành, mỗi người 20%. Các trang dưới
 
 | Thành viên | Phần | Tài khoản đã dùng | Điểm bắt đầu | PDF |
 |---|---|---|---|---|
-| Nguyễn Minh Đạt (2410694) | A, lược đồ, CHECK, Q01, CRUD | admin / runtime, lab | 01_metadata.sql, 04_khu_vuc.sql; Quản lý khu vực | Hình 3.3, tr. 59 |
-| Nguyễn Thành Đạt (2410709) | B, T2, tổng đơn, Thêm 1–3 | cashier1, barista / lab | 06_trigger_t2.sql, 06b_trigger_t2_sai.sql, 08_ham.sql; Chi tiết đơn dịch vụ | Hình 3.5, tr. 61 |
-| Nguyễn Phúc Bảo Đạt (2410696) | C, Q02–Q03, chỉ mục vận hành | admin / runtime | 07_bao_cao.sql; Doanh thu theo ngày | Hình 3.7, tr. 62 |
+| Nguyễn Minh Đạt (2410694) | A, lược đồ, CHECK, Q01, CRUD | admin / runtime, lab | 01_metadata.sql, 04_khu_vuc.sql; Quản lý khu vực | Hình 3.3, tr. 60 |
+| Nguyễn Thành Đạt (2410709) | B, T2, tổng đơn, Thêm 1–4 | cashier1, barista / lab | 06_trigger_t2.sql, 06b_trigger_t2_sai.sql, 08_ham.sql; Chi tiết đơn dịch vụ | Hình 3.5, tr. 62 |
+| Nguyễn Phúc Bảo Đạt (2410696) | C, Q02–Q03, chỉ mục vận hành | admin / runtime | 07_bao_cao.sql; Doanh thu theo ngày | Hình 3.7, tr. 63 |
 | Nguyễn Hữu Tây (2413095) | FK, Q05, T1, hàm chi ví | runtime, lab | 05_trigger_t1.sql, 05b_trigger_t1_sai.sql, 08_ham.sql | Hình 2.8, tr. 39 |
 | Trần Tiến Thành (2413181) | Chỉ mục thực đơn, Q04, tồn kho | runtime | 02_chi_muc.sql, 07_bao_cao.sql | Hình 2.18, tr. 49 |
 

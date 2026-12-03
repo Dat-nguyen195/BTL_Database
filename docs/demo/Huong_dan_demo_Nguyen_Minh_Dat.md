@@ -124,4 +124,4 @@ Số trang in ở chân trang của PDF build ngày 29/11.
 | Thủ tục thêm khu vực | 2.2 | 33 |
 | Thủ tục cập nhật khu vực | 2.4 | 36 |
 | Thủ tục xóa khu vực | 2.6 | 38 |
-| Màn hình A | 3.3 | 59 |
+| Màn hình A | 3.3 | 60 |

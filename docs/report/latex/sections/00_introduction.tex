@@ -13,12 +13,31 @@ Bài tập lớn tiếp nối mô hình BTL1 của nhóm, chuyển thiết kế 
 \item Chuẩn bị dữ liệu, câu lệnh và kết quả DBMS để kiểm chứng; tích hợp ứng dụng Flask cho ba luồng vận hành đã triển khai.
 \end{itemize}
 
-Phần ứng dụng trong báo cáo minh họa sự phối hợp giữa SQL và giao dịch ở backend. Các API hủy/hoàn, quản trị danh mục đầy đủ và điều khiển máy vật lý chưa thuộc phạm vi demo hiện hành. Những giới hạn này được phân tích ở Phần~\ref{chap:verification}.
+Phần ứng dụng trong báo cáo minh họa sự phối hợp giữa SQL và giao dịch ở backend. Các API hủy/hoàn, quản trị danh mục đầy đủ và điều khiển máy vật lý chưa thuộc phạm vi demo hiện hành.
 
 \section*{Môi trường và phương pháp kiểm chứng}
 Nguồn SQL sử dụng MySQL Community Server 8.4.13 và InnoDB. Mã định danh dùng bộ so sánh \code{ascii_bin}; văn bản nghiệp vụ dùng \code{utf8mb4_0900_as_cs}. Tiền được biểu diễn theo VND nguyên. Backend sử dụng Python/Flask, giao diện sử dụng HTML/CSS/JavaScript.
 
 Các câu SQL trong báo cáo được đồng bộ từ mã nguồn dự án. Các ảnh SQL ở Phần 1–2 và phụ lục được chụp trong SQLTools trên MySQL 8.0.46 ngày 29/11/2026. Hình Phần 3 dùng Chrome 1366 × 768 trên cùng schema. Số liệu của từng lượt có tệp riêng trong thư mục \path{evidence/}. Các lưu đồ TikZ ở dạng vector. Phụ lục~\ref{app:vscode-demo} ghi cách chạy SQLTools và đối chiếu ba luồng ứng dụng.
+
+\section*{Thuật ngữ nghiệp vụ}\label{sec:glossary}
+\begingroup\small
+\begin{longtable}{@{}P{34mm}P{121mm}@{}}
+\caption{Thuật ngữ dùng trong các ca kiểm chứng}\label{tab:glossary}\\
+\toprule\textbf{Thuật ngữ}&\textbf{Cách dùng trong dự án}\\\midrule\endfirsthead
+\toprule\textbf{Thuật ngữ}&\textbf{Cách dùng trong dự án (tiếp)}\\\midrule\endhead
+\bottomrule\endfoot
+Hội viên và khách vãng lai&Hội viên có bản ghi \code{NGUOI_CHOI} và ví. Phiên của khách vãng lai lưu \code{MaNguoiChoi} bằng NULL.\\
+Phiên chơi&Lượt sử dụng một máy, có mã phiên, thời điểm bắt đầu và trạng thái trong \code{PHIEN_SU_DUNG}. Máy \code{ONLINE} trong Q01 đang có người sử dụng.\\
+Trả trước và trả sau&Phiên \code{TraTruoc} sử dụng ngân sách từ ví hội viên hoặc tiền nạp trước của khách vãng lai. Phiên \code{TraSau} quyết toán khi kết thúc.\\
+Số dư ví và phần giữ cho phiên&\code{SoDuVi} là số tiền ghi trong ví. Phần dành cho tiền giờ của phiên đang chạy được trừ khi tính số dư khả dụng. Ví 100.000 đồng, dành 90.000 đồng cho tiền giờ, còn 10.000 đồng có thể dùng để trả món.\\
+Biên lai tiền máy&Chứng từ của phiên gồm phí giờ, tiền nhận, tiền hoàn và trạng thái thanh toán.\\
+Đầu đơn và dòng chi tiết&\code{DON_GOI_DICH_VU} giữ mã, tổng và trạng thái. \code{CHI_TIET_GOI_DICH_VU} giữ từng món, số lượng, đơn giá bán và thành tiền.\\
+Đơn tại máy và tại quầy&Kênh \code{TaiMay} gắn đơn với phiên phục vụ tại máy. Kênh \code{TaiQuay} ghi nhận đặt tại quầy.\\
+Tiếp nhận đơn&Chuyển trạng thái phục vụ từ \code{MoiDat} sang \code{DaTiepNhan} và ghi nhận trừ tồn. \code{DaThanhToan} là trạng thái thanh toán được theo dõi ở cột riêng.\\
+Tồn kho&\code{SoLuongTon} của dịch vụ là số lượng còn trong kho. Thủ tục tồn phân loại hết, sắp hết hoặc đủ theo ngưỡng.\\
+Doanh thu ròng&Thủ tục ngày cộng khoản thu tiền máy và thu dịch vụ đã thanh toán theo ngày thu, rồi trừ khoản hoàn dịch vụ theo ngày hoàn. Nạp ví chỉ tăng tiền trong ví.\\
+\end{longtable}\endgroup
 
 \section*{Cấu trúc báo cáo}
 \begin{table}[H]\centering\small\caption{Ánh xạ nội dung với mẫu báo cáo Phần 1–2–3}

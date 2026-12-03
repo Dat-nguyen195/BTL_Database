@@ -2,6 +2,10 @@
 
 | Vị trí | Nội dung |
 |---|---|
+| [Đơn qua HTTPS Tailscale và thu ngân local](final_verification/tailscale_20261203/order-O20536C921BD604D5CDF/result.json) | Đơn DV01 × 2 và thời gian tự xuất hiện trong hàng chờ. [Ảnh khách](final_verification/tailscale_20261203/order-O20536C921BD604D5CDF/player-https.png) · [Ảnh thu ngân](final_verification/tailscale_20261203/order-O20536C921BD604D5CDF/cashier-local.png). |
+| [Máy chủ demo Tailscale](final_verification/tailscale_20261203/README.md) | Kết quả HTTPS, kiểm thử trình duyệt và phạm vi thiết bị đã đo. |
+| [Nghiệm thu ngày 02/12](final_verification/acceptance_20261202/README.md) | Log MySQL 8.0 và 8.4, minh chứng trình duyệt và kết quả demo offline. |
+| [Biên bản bàn giao ngày 29/11](final_verification/verification_20261129.txt) | Kết quả và checksum lịch sử của bản phát hành ngày 29/11. |
 | [Biên bản kiểm tra ZIP ngày 28/11](final_verification/zip_20261128/tong_hop.txt) | 113 ca đạt trên MySQL 8.0.46, log Chrome A/B/C, ảnh, benchmark và hash của ZIP ở thời điểm chạy. Dùng hash trong biên bản để xác định phiên bản đã kiểm. |
 | [SQL và đầu ra CLI ngày 28/11](dbms/cli_20261128/README.md) | Câu SQL, kết quả thô và đường dẫn đến 29 ảnh cửa sổ CLI cho Phần 1–2. |
 | `dbms/vscode_20261121/` | SQLTools thật qua VS Code, kết quả CLI từng script, nâng cấp hai lượt và đối chiếu web từ bản giải nén |

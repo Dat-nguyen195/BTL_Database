@@ -3,11 +3,15 @@
 \section{Sơ đồ EER tổng thể}
 \begingroup\setlength{\intextsep}{5pt}
 \begin{figure}[H]\centering
-% Chỉ cắt hai dải trắng dọc, giữ toàn bộ chiều cao ảnh gốc.
-\makebox[\linewidth][c]{\includegraphics[width=172mm,height=.75\textheight,keepaspectratio,trim=100bp 0bp 810bp 0bp,clip]{assets/eer/EERD_nhom9_fixed.jpg}}
+% Cắt khoảng trắng để giữ toàn bộ nội dung mô hình ở khổ A4.
+\makebox[\linewidth][c]{\includegraphics[width=172mm,height=.75\textheight,keepaspectratio,trim=100bp 0bp 810bp 490bp,clip]{assets/eer/EERD_nhom9_fixed.jpg}}
 \caption{Sơ đồ EER tổng thể của hệ thống quản lý quán Net}\label{fig:eer-overall}
 \end{figure}
 \endgroup
+\begin{figure}[H]\centering
+\includegraphics[viewport=540 212 1250 970,clip,width=.80\linewidth,height=.62\textheight,keepaspectratio]{assets/eer/EERD_nhom9_fixed.jpg}
+\caption{Phóng to vùng đầu đơn và quan hệ Gồm món trong Hình~\ref{fig:eer-overall}. Vùng này cho thấy \texttt{TongTien} ở đầu đơn cùng các thuộc tính \texttt{SoLuong}, \texttt{DonGiaBan} và \texttt{ThanhTien} của món.}\label{fig:eer-order-detail}
+\end{figure}
 \begin{figure}[H]\centering
 \begin{tikzpicture}[font=\small]
 \node[draw,minimum width=45mm,minimum height=10mm] (don) {DON\_GOI\_DICH\_VU};
@@ -17,11 +21,13 @@
 \caption{Bổ sung vật lý cho EER: dấu vết yêu cầu tạo đơn ban đầu}\label{fig:eer-order-request}
 \end{figure}
 Hình~\ref{fig:eer-order-request} bổ sung thuộc tính vật lý mới của đầu đơn \code{YeuCauTao}. Lược đồ BTL2 vẫn có 23 bảng.
+\clearpage
 \section{Bảng ghi chú các thay đổi so với BTL1}
 \begingroup\small\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}p{37mm}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{43mm}@{}}\toprule
 \textbf{Nội dung thay đổi}&\textbf{Phiên bản cũ (BTL1)}&\textbf{Phiên bản mới (BTL2)}&\textbf{Lí do}\\\midrule\endhead
 \bottomrule\endfoot
+Trạng thái máy mất kết nối&\code{DISCONNECTED} trong quy tắc D-09 của \path{docs/btl1_baseline/business_rules.md}.&\code{OFFLINE} trong CHECK \code{ck_may_tram_0}, \path{database/01_schema/02_workstations.sql}.&Nhóm cần xác nhận lý do đổi tên.\\\midrule
 Duy nhất có điều kiện&Chỉ có ràng buộc quan hệ thực thể, chưa ràng buộc mức DBMS chống phiên mở đồng thời.&Bổ sung cột sinh và chỉ mục UNIQUE có điều kiện cho phiên đang hoạt động.&Ngăn chặn triệt để 1 tài khoản mở nhiều phiên hoặc 1 máy trạm mở cùng lúc 2 phiên.\\\midrule
 Đồng bộ tổng tiền đơn&Tổng tiền đơn tính độc lập hoặc dựa vào logic tầng ứng dụng.&Bộ 3 AFTER trigger trên chi tiết dịch vụ tự động đồng bộ lại tổng tiền đầu đơn.&Bảo toàn tính nhất quán dữ liệu kế toán, không phụ thuộc ứng dụng ngoài.\\\midrule
 Dấu vết yêu cầu tạo đơn&Đối chiếu yêu cầu tạo lại với các dòng hiện tại của đơn.&Bổ sung cột JSON YeuCauTao lưu lượng món ban đầu; đơn cũ lưu ảnh dòng ở lần sửa đầu.&Giữ khả năng nhận diện gửi lại sau khi dòng nháp thay đổi.\\\midrule

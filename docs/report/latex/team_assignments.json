@@ -11,193 +11,225 @@
       "part": "1",
       "code": "1.1.a",
       "task": "Tạo bảng dữ liệu phần 1: 12 bảng danh tính và máy trạm",
-      "assignee_mssv": "2410694"
+      "assignee_mssv": "2410694",
+      "rubric_points": "1"
     },
     {
       "part": "1",
       "code": "1.1.a",
       "task": "Tạo bảng dữ liệu phần 2: 11 bảng dịch vụ, kho, ca trực và ví",
-      "assignee_mssv": "2413095"
+      "assignee_mssv": "2413095",
+      "rubric_points": "1"
     },
     {
       "part": "1",
       "code": "1.1.b",
       "task": "Tạo các ràng buộc khóa chính, duy nhất và miền giá trị (CHECK)",
-      "assignee_mssv": "2410694"
+      "assignee_mssv": "2410694",
+      "rubric_points": "0,5"
     },
     {
       "part": "1",
       "code": "1.1.b",
       "task": "Tạo các ràng buộc khóa ngoại bảo toàn toàn vẹn tham chiếu",
-      "assignee_mssv": "2413095"
+      "assignee_mssv": "2413095",
+      "rubric_points": "0,5"
     },
     {
       "part": "1",
       "code": "1.1.Demo",
       "task": "Demo kiểm tra tạo bảng, ràng buộc và kiểm đếm 23 bảng thành công",
-      "assignee_mssv": "2410694"
+      "assignee_mssv": "2410694",
+      "rubric_points": "0,5"
     },
     {
       "part": "1",
       "code": "1.1.c",
       "task": "Tạo chỉ mục phần 1: ix_dich_vu_filter tăng tốc lọc thực đơn",
-      "assignee_mssv": "2413181"
+      "assignee_mssv": "2413181",
+      "rubric_points": "1"
     },
     {
       "part": "1",
       "code": "1.1.c",
       "task": "Tạo chỉ mục phần 2 cho các bảng vận hành",
-      "assignee_mssv": "2410696"
+      "assignee_mssv": "2410696",
+      "rubric_points": null
     },
     {
       "part": "1",
       "code": "1.1.c Demo",
       "task": "Đo lường hiệu năng chỉ mục trước và sau bằng EXPLAIN ANALYZE",
-      "assignee_mssv": "2413181"
+      "assignee_mssv": "2413181",
+      "rubric_points": "0,5"
     },
     {
       "part": "1",
       "code": "1.2.a",
       "task": "Câu truy vấn 1 (Q-P12-01) - Bảng liên quan: MAY_TRAM, KHU_VUC",
-      "assignee_mssv": "2410694"
+      "assignee_mssv": "2410694",
+      "rubric_points": "1"
     },
     {
       "part": "1",
       "code": "1.2.b",
       "task": "Câu truy vấn 2 (Q-P12-02) - Bảng liên quan: DICH_VU, NHOM_DICH_VU",
-      "assignee_mssv": "2410696"
+      "assignee_mssv": "2410696",
+      "rubric_points": "1"
     },
     {
       "part": "1",
       "code": "1.2.c",
       "task": "Câu truy vấn 3 (Q-P12-03) - Bảng liên quan: DON_GOI_DICH_VU",
-      "assignee_mssv": "2410696"
+      "assignee_mssv": "2410696",
+      "rubric_points": "1"
     },
     {
       "part": "1",
       "code": "1.2.d",
       "task": "Câu truy vấn 4 (Q-P12-04) - Bảng liên quan: CA_TRUC, PHAN_CONG_TRUC",
-      "assignee_mssv": "2413181"
+      "assignee_mssv": "2413181",
+      "rubric_points": "1"
     },
     {
       "part": "1",
       "code": "1.2.e",
       "task": "Câu truy vấn 5 (Q-P12-05) - Bảng liên quan: NGUOI_CHOI, GIAO_DICH_VI",
-      "assignee_mssv": "2413095"
+      "assignee_mssv": "2413095",
+      "rubric_points": "1"
     },
     {
       "part": "2",
       "code": "2.1.a",
       "task": "Thủ tục INSERT (sp_khu_vuc_insert) - Bảng: KHU_VUC",
-      "assignee_mssv": "2410694"
+      "assignee_mssv": "2410694",
+      "rubric_points": "0,5"
     },
     {
       "part": "2",
       "code": "2.1.b",
       "task": "Thủ tục UPDATE (sp_khu_vuc_update) - Bảng: KHU_VUC",
-      "assignee_mssv": "2410694"
+      "assignee_mssv": "2410694",
+      "rubric_points": "0,5"
     },
     {
       "part": "2",
       "code": "2.1.c",
       "task": "Thủ tục DELETE (sp_khu_vuc_delete) - Bảng: KHU_VUC",
-      "assignee_mssv": "2410694"
+      "assignee_mssv": "2410694",
+      "rubric_points": "0,5"
     },
     {
       "part": "2",
       "code": "2.1.Demo",
       "task": "Demo kiểm tra ba thủ tục CRUD khu vực với các ca đúng và lỗi",
-      "assignee_mssv": "2410694"
+      "assignee_mssv": "2410694",
+      "rubric_points": "0,5"
     },
     {
       "part": "2",
       "code": "2.2.a",
       "task": "Trigger 1 (T-P12-01) - Bảng: BIEN_LAI_TIEN_MAY",
-      "assignee_mssv": "2413095"
+      "assignee_mssv": "2413095",
+      "rubric_points": "1,25"
     },
     {
       "part": "2",
       "code": "2.2.a Demo",
       "task": "Demo kiểm tra Trigger 1 chặn sửa/xóa biên lai đã thanh toán",
-      "assignee_mssv": "2413095"
+      "assignee_mssv": "2413095",
+      "rubric_points": "0,25"
     },
     {
       "part": "2",
       "code": "2.2.b",
       "task": "Trigger 2 (T-P12-02) - Bảng: CHI_TIET_GOI_DICH_VU, DON_GOI_DICH_VU",
-      "assignee_mssv": "2410709"
+      "assignee_mssv": "2410709",
+      "rubric_points": "1,25"
     },
     {
       "part": "2",
       "code": "2.2.b Demo",
       "task": "Demo kiểm tra Trigger 2 duy trì tổng tiền đầu đơn từ chi tiết",
-      "assignee_mssv": "2410709"
+      "assignee_mssv": "2410709",
+      "rubric_points": "0,25"
     },
     {
       "part": "2",
       "code": "2.3.a",
       "task": "Thủ tục 1 (sp_bao_cao_doanh_thu_ngay) - Bảng: BIEN_LAI_TIEN_MAY, DON_GOI_DICH_VU",
-      "assignee_mssv": "2410696"
+      "assignee_mssv": "2410696",
+      "rubric_points": "1"
     },
     {
       "part": "2",
       "code": "2.3.a Demo",
       "task": "Demo kiểm tra Thủ tục 1 tổng hợp doanh thu theo ngày",
-      "assignee_mssv": "2410696"
+      "assignee_mssv": "2410696",
+      "rubric_points": "0,25"
     },
     {
       "part": "2",
       "code": "2.3.b",
       "task": "Thủ tục 2 (sp_bao_cao_ton_dich_vu) - Bảng: DICH_VU, NHOM_DICH_VU",
-      "assignee_mssv": "2413181"
+      "assignee_mssv": "2413181",
+      "rubric_points": "1"
     },
     {
       "part": "2",
       "code": "2.3.b Demo",
       "task": "Demo kiểm tra Thủ tục 2 phân loại tồn kho bằng CURSOR và IF",
-      "assignee_mssv": "2413181"
+      "assignee_mssv": "2413181",
+      "rubric_points": "0,25"
     },
     {
       "part": "2",
       "code": "2.4.a",
       "task": "Hàm 1 (fn_tong_chi_vi_rong) - Bảng: GIAO_DICH_VI, NGUOI_CHOI",
-      "assignee_mssv": "2413095"
+      "assignee_mssv": "2413095",
+      "rubric_points": "1"
     },
     {
       "part": "2",
       "code": "2.4.a Demo",
       "task": "Demo kiểm tra Hàm 1 tính tổng chi ví ròng",
-      "assignee_mssv": "2413095"
+      "assignee_mssv": "2413095",
+      "rubric_points": "0,25"
     },
     {
       "part": "2",
       "code": "2.4.b",
       "task": "Hàm 2 (fn_tong_tien_don) - Bảng: CHI_TIET_GOI_DICH_VU",
-      "assignee_mssv": "2410709"
+      "assignee_mssv": "2410709",
+      "rubric_points": "1"
     },
     {
       "part": "2",
       "code": "2.4.b Demo",
       "task": "Demo kiểm tra Hàm 2 tính tổng tiền đơn hàng",
-      "assignee_mssv": "2410709"
+      "assignee_mssv": "2410709",
+      "rubric_points": "0,25"
     },
     {
       "part": "3",
       "code": "YC 1",
       "task": "Màn hình A: thủ tục quản lý khu vực",
-      "assignee_mssv": "2410694"
+      "assignee_mssv": "2410694",
+      "rubric_points": "4"
     },
     {
       "part": "3",
       "code": "YC 2",
       "task": "Màn hình B: trigger chi tiết đơn",
-      "assignee_mssv": "2410709"
+      "assignee_mssv": "2410709",
+      "rubric_points": "4"
     },
     {
       "part": "3",
       "code": "YC 3",
       "task": "Màn hình C: thủ tục doanh thu theo ngày",
-      "assignee_mssv": "2410696"
+      "assignee_mssv": "2410696",
+      "rubric_points": "2"
     },
     {
       "part": "extra",
@@ -215,6 +247,12 @@
       "part": "extra",
       "code": "Thêm 3",
       "task": "Bộ đo chỉ mục có thể chạy lại",
+      "assignee_mssv": "2410709"
+    },
+    {
+      "part": "extra",
+      "code": "Thêm 4",
+      "task": "Truy cập web qua Tailscale và kiểm chứng dữ liệu dùng chung trên MySQL",
       "assignee_mssv": "2410709"
     }
   ]

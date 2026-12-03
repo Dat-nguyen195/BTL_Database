@@ -98,9 +98,9 @@ Số trang in ở chân trang của PDF build ngày 29/11.
 
 | Nội dung | Hình | Trang |
 |---|---|---|
-| Q02, thực đơn | 1.16 | 23 |
+| Q02, thực đơn | 1.16 | 24 |
 | Q03, tổng hợp đơn | 1.17 | 25 |
 | Lưu đồ doanh thu | 2.16 | 46 |
 | CALL doanh thu theo ngày | 2.17 | 48 |
-| Màn hình C | 3.7 | 62 |
-| Ngày không phát sinh | D.8 | 90 |
+| Màn hình C | 3.7 | 63 |
+| Ngày không phát sinh | D.8 | 94 |

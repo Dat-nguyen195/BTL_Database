@@ -81,7 +81,11 @@ def package():
     latex_zip = OUTPUT_DIR/'BTL2_L09_Nhom09_LaTeX.zip'
     make_archive(latex_zip,latex_files,'BTL2_L09_Nhom09_LaTeX/')
     make_archive(OUTPUT_ZIP,files,'BTL2_L09_Nhom09/')
-    final=[pdf_path,latex_zip,OUTPUT_ZIP]
+    release_pdf = OUTPUT_DIR / pdf_path.name
+    pending = release_pdf.with_suffix('.pdf.tmp')
+    shutil.copyfile(pdf_path, pending)
+    os.replace(pending, release_pdf)
+    final=[release_pdf,latex_zip,OUTPUT_ZIP]
     (OUTPUT_DIR/'SHA256SUMS').write_text('\n'.join(
         hashlib.sha256(p.read_bytes()).hexdigest()+'  '+os.path.relpath(p, OUTPUT_DIR) for p in final)+'\n')
     print('ZIP verified:',len(files),'files; no configured secrets; manifest included.')

@@ -1,5 +1,5 @@
 """Prepare a self-contained Vietnamese XeLaTeX report from verified project sources.
-Compile: cd docs/report/latex && latexmk -xelatex -outdir=build main.tex
+Compile from the project root with ./scripts/build_report_latex.sh --refresh-sources.
 """
 from pathlib import Path
 import json,re,shutil
@@ -152,9 +152,9 @@ def prepare_team_assignments():
     write('generated/team_contributions.tex', '\n'.join(definitions))
 
     sections = {
-        '1': 'Phần 1. Tạo bảng, dữ liệu mẫu và truy vấn',
-        '2': 'Phần 2. Thủ tục, hàm và trigger',
-        '3': 'Phần 3. Hiện thực ứng dụng',
+        '1': 'Phần 1 (10 điểm)',
+        '2': 'Phần 2 (10 điểm)',
+        '3': 'Phần 3 (10 điểm)',
         'extra': 'Phần thêm',
     }
     grouped_rows = {part: [] for part in sections}
@@ -163,14 +163,21 @@ def prepare_team_assignments():
         if assignee is not None and assignee not in columns:
             raise ValueError(f'Unknown assignee: {assignee}')
         marks = ['x' if assignee == member else '' for member in columns]
+        code = esc(entry['code'])
+        points = entry.get('rubric_points')
+        if points is not None:
+            code += r'\newline (' + esc(points) + ' đ)'
         grouped_rows[entry['part']].append(
-            ' & '.join([esc(entry['code']), esc(entry['task']), *marks]) + r'\\'
+            ' & '.join([code, esc(entry['task']), *marks]) + r'\\'
         )
     rows = []
     for part, tasks in grouped_rows.items():
         if tasks:
             rule = r'\midrule' if rows else ''
-            rows.append(rule + r'\multicolumn{7}{@{}l@{}}{\textbf{' + esc(sections[part]) + r'}}\\*')
+            title = r'\textbf{' + esc(sections[part]) + '}'
+            header_cells = ([r'\multicolumn{2}{@{}l}{' + title + '}'] + [r'Điểm:\par\rule{8mm}{.3pt}'] * len(columns)
+                            if part != 'extra' else [r'\multicolumn{7}{@{}l@{}}{' + title + '}'])
+            rows.append(rule + ' & '.join(header_cells) + r'\\*')
             if len(tasks) <= 3:
                 tasks = [row + '*' for row in tasks[:-1]] + tasks[-1:]
             rows.extend(tasks)

@@ -84,8 +84,8 @@ Số trang in ở chân trang của PDF build ngày 29/11.
 
 | Nội dung | Hình | Trang |
 |---|---|---|
-| Q05, hội viên và ví | 1.19 | 28 |
+| Q05, hội viên và ví | 1.19 | 29 |
 | T1 chặn sửa biên lai | 2.9 | 40 |
 | T1 cho phép biên lai chưa thu | 2.10 | 41 |
 | Hàm chi ví ròng | 2.21 | 54 |
-| Dữ liệu nguồn Q05 | B.5 | 71 |
+| Dữ liệu nguồn Q05 | B.5 | 75 |

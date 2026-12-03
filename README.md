@@ -15,12 +15,13 @@ Phần 1 gồm lược đồ 23 bảng, ràng buộc, chỉ mục, seed và năm
 | Việc cần làm | Mở từ thư mục chứa README này |
 |---|---|
 | Cài MySQL và chạy demo SQL | [Bộ cài gồm schema, routine và seed](scripts/run.sql) · [SQL theo từng mục demo](database/demo/) |
+| Cấu hình triển khai | [Docker Compose và cấu hình máy chủ](infrastructure/README.md) |
 | Chạy web trong VS Code | [Hướng dẫn cấu hình và chạy](docs/demo/Huong_dan_demo_MySQL_SQLTools.md) · [Điểm khởi động Flask](apps/backend/run.py) · [Mã giao diện](apps/frontend/) |
 | Dùng laptop của Đạt làm máy chủ cho cả nhóm | [Cài đặt và bật demo qua Tailscale](docs/demo/Tailscale.md) |
 | Tập trình bày | [Kịch bản A/B/C](docs/demo/runbook.md) · [Hướng dẫn của năm thành viên](docs/demo/) |
 | Xem hoặc sửa báo cáo | [PDF định in](docs/report/latex/BTL2_L09_Nhom09_P1_P2_P3.pdf) · [Mở main.tex trong VS Code](docs/report/latex/main.tex) |
 | Tìm kết quả kiểm tra | [Mục lục minh chứng](evidence/README.md) · [Cách chạy lại test](tests/README.md) |
-| Lấy gói bàn giao từ repo | Trong `dist/`, lấy `BTL2_L09_Nhom09_BanGiao.zip`, `BTL2_L09_Nhom09_LaTeX.zip` và `SHA256SUMS`. Nếu đang đọc bản giải nén, dùng liên kết PDF ở trên. |
+| Lấy gói bàn giao từ repo | Trong repo, mở `dist/` để lấy PDF định in, ZIP bàn giao, ZIP nguồn LaTeX và `SHA256SUMS`. Khi đọc từ ZIP đã giải nén, mở PDF theo liên kết ở hàng trên. |
 
 ## Bắt đầu từ ZIP hoặc bản sao repo
 
@@ -61,7 +62,7 @@ Nguồn phân công là [team_assignments.json](docs/report/latex/team_assignmen
 apps/backend/.venv/bin/python scripts/package_deliverables.py
 ```
 
-Kiểm tra ba tệp đầu ra bằng `(cd dist && sha256sum -c SHA256SUMS)`. ZIP bàn giao kèm cấu hình chạy web và hai kết nối SQLTools mẫu hỏi mật khẩu. Cấu hình kết nối cá nhân, `.env` và tệp `.session.sql` chỉ lưu trên máy.
+Có thể sao chép nguyên thư mục `dist/` sang máy khác và kiểm tra cả PDF lẫn hai ZIP bằng `(cd dist && sha256sum -c SHA256SUMS)`. ZIP bàn giao kèm cấu hình chạy web và hai kết nối SQLTools mẫu hỏi mật khẩu. Cấu hình kết nối cá nhân, `.env` và tệp `.session.sql` chỉ lưu trên máy.
 
 ## Web dùng chung và demo offline
 

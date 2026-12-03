@@ -1,17 +1,17 @@
 % !TeX root = ../main.tex
 \chapter{PHẦN THÊM: Kiểm chứng và tích hợp ứng dụng}\label{chap:verification}
-\section{Thêm 1 — Kiểm thử tự động trên MySQL}
-\textbf{Nguyễn Thành Đạt — MSSV 2410709.}
+\section{Thêm 1 — Kiểm thử tự động trên MySQL}\label{sec:extra-wallet}
+\noindent\textbf{Người thực hiện: Nguyễn Thành Đạt – MSSV 2410709.}\par
 Ca kiểm thử tạo một đơn cũ giá 15.000 đồng cho TK02, đóng phiên cũ rồi mở phiên trả trước mới. Sau sáu giờ với giá 15.000 đồng/giờ, ví 100.000 đồng phải dành 90.000 đồng cho phiên mới. Số dư khả dụng còn 10.000 đồng.
-Khi chủ ví yêu cầu thanh toán đơn cũ, API trả HTTP 409 với mã \code{INSUFFICIENT_FUNDS}. Ca kiểm thử đọc ví trước và sau yêu cầu rồi so sánh hai số dư. Kết quả nằm trong bộ kiểm thử ở Bảng~\ref{tab:kiem-thu}; mã ca tại \path{tests/integration/test_boundary_regressions.py}, hàm \code{test_old_order_must_reserve_current_session_hour_fee}.
+Khi chủ ví yêu cầu thanh toán đơn cũ, API trả HTTP 409 với mã \code{INSUFFICIENT_FUNDS}. Ca kiểm thử đọc ví trước và sau yêu cầu rồi xác nhận số dư ví sau yêu cầu bằng đúng số dư trước yêu cầu (100.000 đồng). Ca đạt vì hệ thống dành đủ tiền giờ cho phiên đang chơi và từ chối khoản chi vượt phần khả dụng. Kết quả nằm trong bộ kiểm thử ở Bảng~\ref{tab:kiem-thu}; mã ca tại \path{tests/integration/test_boundary_regressions.py}, hàm \code{test_old_order_must_reserve_current_session_hour_fee}.
 
-\section{Thêm 2 — Lưu đồ thuật toán bằng TikZ}
-\textbf{Nguyễn Thành Đạt — MSSV 2410709.}
+\section{Thêm 2 — Lưu đồ thuật toán bằng TikZ}\label{sec:extra-tikz}
+\noindent\textbf{Người thực hiện: Nguyễn Thành Đạt – MSSV 2410709.}\par
 Ba thao tác khu vực được vẽ ở Hình~\ref{fig:flow-crud_insert}, \ref{fig:flow-crud_update} và \ref{fig:flow-crud_delete}. Hai quy tắc trigger ở Hình~\ref{fig:flow-receipt} và \ref{fig:flow-order_total}. Hai thủ tục báo cáo và hai hàm ở Hình~\ref{fig:flow-revenue}, \ref{fig:flow-stock}, \ref{fig:flow-wallet} và \ref{fig:flow-order}.
 Bộ nguồn vector dùng chung kiểu nút và nhãn nhánh trong \path{diagrams/styles.tex}, có thể biên dịch và phóng lớn khi in. Đối chiếu nhánh doanh thu ở Hình~\ref{fig:flow-revenue} với điều kiện SQL: từ 1 đến 31/10 trả đủ 31 ngày; từ 1/10 đến 1/11 bị từ chối với mã 60001. Các lưu đồ minh họa thuật toán theo yêu cầu Phần 2; phần bàn giao kèm nguồn hình chỉnh sửa được.
 
-\section{Thêm 3 — Bộ đo chỉ mục có thể chạy lại}
-\textbf{Nguyễn Thành Đạt — MSSV 2410709.}
+\section{Thêm 3 — Bộ đo chỉ mục có thể chạy lại}\label{sec:extra-index}
+\noindent\textbf{Người thực hiện: Nguyễn Thành Đạt – MSSV 2410709.}\par
 \path{scripts/benchmark_five_indexes.py} tạo database riêng, sinh 30.000 hàng cho mỗi bảng theo mã tuần tự, thời điểm tăng từng hai phút và các quy tắc cố định cho nhóm, giá và chủ ví. Mỗi cặp dùng cùng SELECT trên cùng dữ liệu, đọc hết kết quả 10 lần trước và 10 lần sau CREATE INDEX. Chương trình lưu kế hoạch thực thi, số dòng, thời gian trung bình và SHA-256 của kết quả có thứ tự. Cả năm cặp trong \path{evidence/queries/five_index_benchmark_20261129.json} khớp hash. Ví dụ truy vấn đơn trả 720 dòng ở cả hai pha. Xem Bảng~\ref{tab:nam-chi-muc} và các hình kế hoạch ngay sau bảng.
 
 \begin{figure}[H]\centering
@@ -88,38 +88,55 @@ Nguồn minh chứng báo cáo &1\\
 \midrule
 \textbf{Tổng, 0 FAIL, 0 ERROR, 0 SKIP}&\textbf{113}\\\bottomrule
 \end{tabularx}\end{table}
-Lượt chạy ngày 21/11/2026 dùng MySQL 8.4.13 riêng và có cảnh báo deprecation từ MySQL Connector/Python. JUnit và log của lượt này tại \path{evidence/final_verification/all_20261121.xml} và \path{all_20261121.txt}. Lượt 107 ca ngày 20/11/2026 được lưu riêng như lịch sử kiểm thử. Dữ liệu test và tài khoản test được tạo riêng rồi dọn sau từng ca.
+Lượt 21/11 dùng MySQL thử 8.4.13. Connector/Python ghi cảnh báo deprecation. Fixture tạo schema và tài khoản riêng cho các ca ghi.
+\begin{table}[H]\centering\small
+\caption{Lượt kiểm thử đã lưu theo ngày và môi trường}\label{tab:regression-history}
+\begin{tabularx}{\linewidth}{@{}lYlr@{}}\toprule
+\textbf{Ngày}&\textbf{Phạm vi}&\textbf{MySQL}&\textbf{PASS}\\\midrule
+20/11/2026&Toàn bộ bộ kiểm thử ở bản ngày 20/11&8.4.13&107\\
+21/11/2026&Toàn bộ bộ kiểm thử ở bản ngày 21/11&8.4.13&113\\
+02/12/2026&Toàn bộ bộ kiểm thử, nghiệm thu độc lập&8.0.46&118\\
+02/12/2026&Cùng tập ca trên MySQL 8.4, nghiệm thu độc lập&8.4.13&118\\
+03/12/2026&Hồi quy hàng chờ, đăng nhập, A/B/C và ca liên quan&8.4.13&10\\
+03/12/2026&Vòng đời Serve, mô phỏng lệnh CLI&Không dùng&3\\\bottomrule
+\end{tabularx}
+\end{table}
+Các lượt trong Bảng~\ref{tab:regression-history} đều ghi 0 FAIL, 0 ERROR, 0 SKIP và có phạm vi riêng. JUnit nằm trong \path{evidence/final_verification/}, gồm hai tệp \path{all_20261120.xml}, \path{all_20261121.xml}, và các thư mục \path{acceptance_20261202/}, \path{tailscale_20261203/}. Khi chuẩn bị bản in ngày 03/12, chạy lại SQL Phần 1–2, Chrome A/B/C, ca ví và kiểm tra nguồn báo cáo trên MySQL thử 8.0.46. Kết quả 17 PASS, 0 FAIL, 0 ERROR, 0 SKIP, lưu riêng trong \path{report_print_20261203/}.
+
 \subsection{Các ca biên có ảnh hưởng trực tiếp đến tính đúng}
 \begin{itemize}
 \item Đơn đặt, thanh toán và hoàn ở ba ngày khác nhau được phân bổ đúng mốc thu/hoàn.
-\item Ví 100.000đ đang giữ 90.000đ cho phiên mới không được trả đơn cũ 15.000đ.
+\item Ca thanh toán đơn cũ từ ví đang dành tiền cho phiên mới được diễn giải trong Mục~\ref{sec:extra-wallet}.
 \item Đơn tổng 10 tỷ và tên dịch vụ 90 ký tự không bị tràn/cắt trong hai routine liên quan.
 \item Gửi lại phiếu kho khác loại trả 409; page quá lớn trả 422, không thành lỗi 500.
 \end{itemize}
-\section{Phạm vi chưa đưa vào demo}
-Ứng dụng chưa khóa máy vật lý. API chưa bao gồm đầy đủ hủy/hoàn, quản trị tài khoản, danh mục và ca trực. Các thao tác SQL quản trị ngoài API cần được đối chiếu riêng với toàn bộ quy tắc BTL1.
+\section[Thêm 4 – Truy cập web qua Tailscale]{Thêm 4 – Truy cập web qua Tailscale và kiểm chứng dữ liệu dùng chung trên MySQL}\label{sec:laptop-demo}
+\noindent\textbf{Người thực hiện: Nguyễn Thành Đạt – MSSV 2410709.}\par
+Laptop của Nguyễn Thành Đạt chạy Flask và MySQL \code{quan_net_btl2_vscode}. \code{player1} truy cập web bằng HTTPS trong mạng riêng Tailscale. Tailscale Serve chuyển yêu cầu đến Flask ở cổng 5000 trên loopback. \code{cashier1} dùng web local. SQLTools trên laptop đọc chính schema ấy qua cổng MySQL local 13317.
 
-\clearpage
-\section{Triển khai máy chủ demo trên laptop và kiểm chứng dữ liệu dùng chung}\label{sec:laptop-demo}
-\textbf{Nguyễn Thành Đạt — MSSV 2410709.}
-Mục đích là cho phép thành viên ở nhiều mạng thao tác trên cùng dữ liệu demo và đối chiếu giao dịch trực tiếp bằng SQLTools. Laptop chủ chạy Flask và một MySQL trung tâm. Hai trình duyệt dùng chung backend, vì vậy trạng thái của một mã đơn được đọc và ghi trên cùng bản ghi trong schema \texttt{quan\_net\_btl2\_vscode}. Bản sao offline phản ánh dữ liệu tại thời điểm xuất. Các giao dịch ở schema khôi phục được lưu cục bộ, không tự gửi ngược về máy chủ.
+\flowfigure{diagrams/laptop_demo.tex}{Hai đường vào cùng ứng dụng và đường SQLTools đến MySQL trên laptop Nguyễn Thành Đạt.}{fig:laptop-demo-flow}
 
-\flowfigure{diagrams/laptop_demo.tex}{Hai đường truy cập cùng MySQL trên laptop chủ.}{fig:laptop-demo-flow}
+Trong phép thử này, “đồng bộ” nghĩa là các giao diện đọc cùng một bản ghi MySQL. Khi hội viên tạo đơn, Flask ghi đầu đơn và các dòng trong cùng giao dịch. Màn hình thu ngân gọi \path{GET /api/v1/orders/queue/pending} khi mở hàng chờ, rồi lên lịch gọi lại sau 2 giây kể từ khi mỗi lượt đọc kết thúc. API chỉ cho thu ngân hoặc quản lý, lọc \code{MoiDat} trước phân trang và trả theo thời điểm đặt. Giao diện cập nhật hàng chờ từ kết quả này. Tailscale chuyển lưu lượng web. Một snapshot offline tạo bản sao tại thời điểm xuất và các giao dịch ở bản sao được lưu riêng.
 
-Laptop mở Quick Tunnel có xác minh email cho cổng Flask. MySQL chỉ lắng nghe trên loopback. Khi bật, task VS Code kiểm tra Docker, kết nối của tài khoản ứng dụng và nhận dạng Flask trước khi tạo link. Khi tắt, task đóng riêng tunnel. Link cần laptop hoạt động, có Internet và không ngủ. Các bước cấu hình và thao tác nằm trong \path{docs/demo/Laptop_server_demo.md}.
+\textbf{Ca đối chiếu ngày 03/12/2026.} Hội viên có phiên chơi tại M02, đăng nhập qua Serve và đặt hai phần DV01. Cửa sổ thu ngân đã mở hàng chờ. Theo nhật ký, từ lúc nhận phản hồi tạo đơn đến khi hàng chờ hiện \code{O20536C921BD604D5CDF} là \textbf{1,877 giây}. Hàng chờ ghi “Tại máy”, M02, tổng 30.000 đồng. Hình~\ref{fig:laptop-demo-player} và Hình~\ref{fig:laptop-demo-cashier} cho thấy hai giao diện hiển thị cùng mã và tổng tiền. Bảng~\ref{tab:tailscale-order} ghi kết quả SELECT cùng mã, với trạng thái \code{MoiDat}.
 
-\textbf{Kiểm chứng ngày 02/12/2026.}
-Hai phiên Chrome và SQLTools dùng MySQL 8.4.13 thử nghiệm. Thu ngân mở phiên tại M02 cho \texttt{player1}. Hội viên đặt DV01 hai phần, hàng chờ thu ngân hiện đơn \texttt{O50B796E63EA26BF4521}. MySQL ghi tổng 30.000 đồng. Sau khi nhận từ hàng chờ, cả hai giao diện hiển thị trạng thái Đã tiếp nhận và SQLTools đọc \texttt{DaTiepNhan}. Số lượng và tổng giữ nguyên, tồn DV01 giảm 50 xuống 48. Hai ảnh trình duyệt và lưới SQLTools chụp từ cùng lượt. Tunnel thử đã mở HTTPS và yêu cầu xác minh email. Đăng nhập và đối chiếu dữ liệu từ thiết bị 4G/5G hoặc Wi-Fi khác còn chờ xác minh.
+\begin{table}[H]\centering\small
+\caption{Giá trị MySQL đọc được theo mã O20536C921BD604D5CDF}\label{tab:tailscale-order}
+\begin{tabular}{@{}lcrrrl@{}}\toprule
+\textbf{Món}&\textbf{SL}&\textbf{Đơn giá (đ)}&\textbf{Thành tiền (đ)}&\textbf{Tổng (đ)}&\textbf{Phục vụ}\\\midrule
+DV01&2&15.000&30.000&30.000&\code{MoiDat}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{4\baselineskip}
+Ca này dùng hai phiên Chrome trên cùng laptop. Nhật ký và ảnh gốc được lưu trong thư mục \path{evidence/final_verification/tailscale_20261203/}, thư mục con \path{order-O20536C921BD604D5CDF}. Truy cập từ thiết bị vật lý thứ hai còn chờ đối chiếu. Hướng dẫn bật và tắt Serve tại \path{docs/demo/Tailscale.md}. Laptop chủ cần có Internet, duy trì Flask, MySQL và Tailscale trong buổi demo.
 
 \begin{figure}[H]\centering
-\textbf{Player1 — Đơn của tôi}\par\smallskip
-\includegraphics[trim=20bp 85bp 20bp 100bp,clip,width=.96\linewidth]{assets/laptop_20261202/player1.png}\par\smallskip
-\textbf{Cashier1 — Chi tiết đơn dịch vụ}\par\smallskip
-\includegraphics[trim=20bp 85bp 20bp 100bp,clip,width=.96\linewidth]{assets/laptop_20261202/cashier1.png}
-\caption{Hai phiên Chrome trên laptop thử đọc cùng mã đơn O50B796E63EA26BF4521 sau tiếp nhận. Số lượng là hai, tổng tiền 30.000 đồng.}\label{fig:laptop-demo-browsers}
+\includegraphics[viewport=145 392 1295 730,clip,width=\linewidth]{assets/tailscale_20261203/player-https.png}
+\caption[Hội viên xem đơn qua HTTPS]{Player1 qua HTTPS. Đơn O20536C921BD604D5CDF ở trạng thái Mới đặt, gồm hai phần DV01, tổng 30.000 đồng.}\label{fig:laptop-demo-player}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[trim=0bp 272bp 0bp 0bp,clip,width=\linewidth]{assets/laptop_20261202/sqltools.png}
-\caption{SQLTools chạy SELECT trên đúng mã đơn từ web. Lưới trả DV01, số lượng 2, đơn giá 15.000, tổng 30.000 và trạng thái DaTiepNhan.}\label{fig:laptop-demo-sqltools}
+\includegraphics[viewport=145 191 1295 730,clip,width=\linewidth]{assets/tailscale_20261203/cashier-local.png}
+\caption[Thu ngân thấy cùng mã đơn trong hàng chờ local]{Cashier1 trên web local. Dòng cuối hàng chờ có cùng mã O20536C921BD604D5CDF, máy M02 và tổng 30.000 đồng.}\label{fig:laptop-demo-cashier}
 \end{figure}

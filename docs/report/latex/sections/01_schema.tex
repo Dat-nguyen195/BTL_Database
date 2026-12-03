@@ -44,7 +44,7 @@ Cập nhật nhiều đối tượng&Khóa ví/máy, thu tiền và chốt phiê
 \subsection{Dữ liệu mẫu và kết quả kiểm tra}
 Bộ dữ liệu minh họa có máy khả dụng, máy bảo trì, máy đang sử dụng; dịch vụ thuộc nhiều nhóm; đơn đã thanh toán; hội viên có và chưa có giao dịch; nhân viên được phân công một ca ở nhiều khu vực. Những tình huống này cho phép quan sát cả các dòng được chọn và bị loại trong truy vấn.
 
-Hình~\ref{fig:tables} ghi nhận danh sách 23 bảng đã tạo. Phép kiểm tra ràng buộc thử thêm máy với nhóm không tồn tại và gán trạng thái không hợp lệ. Trong lượt CLI với quyền cài đặt, mã lỗi lần lượt là 1452 và 3819. Trên MySQL 8.0.46, thao tác cập nhật cùng khóa ngoại bằng tài khoản lab trả 1216 (SQLSTATE 23000); runtime thiếu quyền UPDATE trả 1142. Sau ca thử, dữ liệu máy M01 vẫn giữ trạng thái AVAILABLE, nhóm VIP và khu vực KV01.
+Hình~\ref{fig:tables} ghi nhận danh sách 23 bảng đã tạo. Ca FK dùng một mã nhóm không tồn tại. Ca CHECK dùng giá trị \code{INVALID} ngoài miền trạng thái. CLI với quyền cài đặt nhận lần lượt lỗi MySQL 1452 và 3819. Trên MySQL 8.0.46, phép \code{UPDATE MAY_TRAM} gán nhóm thiếu cho M01 bằng tài khoản lab nhận 1216 (SQLSTATE 23000). Chạy UPDATE bằng runtime nhận 1142 vì tài khoản này thiếu quyền UPDATE trên \code{MAY_TRAM}, nên phép thử dừng ở lớp quyền. Đọc lại M01 vẫn thấy \code{AVAILABLE}, nhóm VIP và khu vực KV01. Hai phép thử kiểm chứng riêng ràng buộc dữ liệu và quyền ghi.
 \snapshot{img_01_dbms_tables}{Danh sách bảng được tạo trên MySQL}{fig:tables}
 \sqlinput{sql/demo_img_02_dbms_constraints.sql}{Câu lệnh kiểm tra khóa ngoại và CHECK}
 \input{generated/cases_img_02_dbms_constraints.tex}
@@ -84,7 +84,7 @@ Thu ngân xem sơ đồ khu KV01. Máy \code{AVAILABLE} có thể mở phiên th
 \input{generated/result_q01.tex}
 \snapshot{img_04_q01}{Kết quả thực thi truy vấn danh sách máy tại KV01}{fig:q01}
 \reportblock{Nhận xét kết quả}
-Máy bảo trì và máy ngoài khu vực được chọn không xuất hiện trong kết quả. Giá giờ được lấy từ nhóm máy; truy vấn này phục vụ tra cứu danh mục, chưa thay thế bước khóa và kiểm tra lại trạng thái khi mở phiên.
+Bảng kết quả trả M01, M02 và M04, đều AVAILABLE và giá 15.000 đồng/giờ. M03 đang bảo trì và máy ở khu vực khác bị loại. Giá giờ được lấy từ nhóm máy; truy vấn này phục vụ tra cứu danh mục, chưa thay thế bước khóa và kiểm tra lại trạng thái khi mở phiên.
 
 \subsection{Câu truy vấn 2 — Lọc thực đơn theo nhóm và giá}
 \reportblock{Mục đích và dữ liệu đầu vào}
@@ -94,7 +94,7 @@ Khách hoặc thu ngân tìm món đang kinh doanh thuộc NDV01, có giá từ 
 \input{generated/result_q02.tex}
 \snapshot{img_05_q02}{Kết quả lọc thực đơn theo nhóm NDV01 và khoảng giá}{fig:q02}
 \reportblock{Nhận xét kết quả}
-Các món đồ uống thuộc NDV02 bị loại dù giá có thể nằm trong khoảng. Điều kiện nhóm, trạng thái và giá phải đồng thời thỏa mãn; phép sắp xếp giúp thứ tự hiển thị ổn định khi nhiều món có cùng giá.
+Kết quả trả DV03 (25.000 đồng) rồi DV01 (15.000 đồng). DV02 thuộc NDV02 bị loại dù giá 12.000 đồng nằm trong khoảng. Điều kiện nhóm, trạng thái và giá phải đồng thời thỏa mãn; phép sắp xếp giúp thứ tự hiển thị ổn định khi nhiều món có cùng giá.
 
 \subsection{Câu truy vấn 3 — Tổng hợp đơn đã thanh toán}
 \reportblock{Mục đích và dữ liệu đầu vào}

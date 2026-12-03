@@ -1,42 +1,43 @@
 % !TeX root = ../main.tex
 \newcommand{\teamassignmentrows}{%
-\multicolumn{7}{@{}l@{}}{\textbf{Phần 1. Tạo bảng, dữ liệu mẫu và truy vấn}}\\*
-1.1.a & Tạo bảng dữ liệu phần 1: 12 bảng danh tính và máy trạm & x &  &  &  & \\
-1.1.a & Tạo bảng dữ liệu phần 2: 11 bảng dịch vụ, kho, ca trực và ví &  &  & x &  & \\
-1.1.b & Tạo các ràng buộc khóa chính, duy nhất và miền giá trị (CHECK) & x &  &  &  & \\
-1.1.b & Tạo các ràng buộc khóa ngoại bảo toàn toàn vẹn tham chiếu &  &  & x &  & \\
-1.1.Demo & Demo kiểm tra tạo bảng, ràng buộc và kiểm đếm 23 bảng thành công & x &  &  &  & \\
-1.1.c & Tạo chỉ mục phần 1: ix\_dich\_vu\_filter tăng tốc lọc thực đơn &  &  &  &  & x\\
+\multicolumn{2}{@{}l}{\textbf{Phần 1 (10 điểm)}} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt}\\*
+1.1.a\newline (1 đ) & Tạo bảng dữ liệu phần 1: 12 bảng danh tính và máy trạm & x &  &  &  & \\
+1.1.a\newline (1 đ) & Tạo bảng dữ liệu phần 2: 11 bảng dịch vụ, kho, ca trực và ví &  &  & x &  & \\
+1.1.b\newline (0,5 đ) & Tạo các ràng buộc khóa chính, duy nhất và miền giá trị (CHECK) & x &  &  &  & \\
+1.1.b\newline (0,5 đ) & Tạo các ràng buộc khóa ngoại bảo toàn toàn vẹn tham chiếu &  &  & x &  & \\
+1.1.Demo\newline (0,5 đ) & Demo kiểm tra tạo bảng, ràng buộc và kiểm đếm 23 bảng thành công & x &  &  &  & \\
+1.1.c\newline (1 đ) & Tạo chỉ mục phần 1: ix\_dich\_vu\_filter tăng tốc lọc thực đơn &  &  &  &  & x\\
 1.1.c & Tạo chỉ mục phần 2 cho các bảng vận hành &  & x &  &  & \\
-1.1.c Demo & Đo lường hiệu năng chỉ mục trước và sau bằng EXPLAIN ANALYZE &  &  &  &  & x\\
-1.2.a & Câu truy vấn 1 (Q-P12-01) - Bảng liên quan: MAY\_TRAM, KHU\_VUC & x &  &  &  & \\
-1.2.b & Câu truy vấn 2 (Q-P12-02) - Bảng liên quan: DICH\_VU, NHOM\_DICH\_VU &  & x &  &  & \\
-1.2.c & Câu truy vấn 3 (Q-P12-03) - Bảng liên quan: DON\_GOI\_DICH\_VU &  & x &  &  & \\
-1.2.d & Câu truy vấn 4 (Q-P12-04) - Bảng liên quan: CA\_TRUC, PHAN\_CONG\_TRUC &  &  &  &  & x\\
-1.2.e & Câu truy vấn 5 (Q-P12-05) - Bảng liên quan: NGUOI\_CHOI, GIAO\_DICH\_VI &  &  & x &  & \\
-\midrule\multicolumn{7}{@{}l@{}}{\textbf{Phần 2. Thủ tục, hàm và trigger}}\\*
-2.1.a & Thủ tục INSERT (sp\_khu\_vuc\_insert) - Bảng: KHU\_VUC & x &  &  &  & \\
-2.1.b & Thủ tục UPDATE (sp\_khu\_vuc\_update) - Bảng: KHU\_VUC & x &  &  &  & \\
-2.1.c & Thủ tục DELETE (sp\_khu\_vuc\_delete) - Bảng: KHU\_VUC & x &  &  &  & \\
-2.1.Demo & Demo kiểm tra ba thủ tục CRUD khu vực với các ca đúng và lỗi & x &  &  &  & \\
-2.2.a & Trigger 1 (T-P12-01) - Bảng: BIEN\_LAI\_TIEN\_MAY &  &  & x &  & \\
-2.2.a Demo & Demo kiểm tra Trigger 1 chặn sửa/xóa biên lai đã thanh toán &  &  & x &  & \\
-2.2.b & Trigger 2 (T-P12-02) - Bảng: CHI\_TIET\_GOI\_DICH\_VU, DON\_GOI\_DICH\_VU &  &  &  & x & \\
-2.2.b Demo & Demo kiểm tra Trigger 2 duy trì tổng tiền đầu đơn từ chi tiết &  &  &  & x & \\
-2.3.a & Thủ tục 1 (sp\_bao\_cao\_doanh\_thu\_ngay) - Bảng: BIEN\_LAI\_TIEN\_MAY, DON\_GOI\_DICH\_VU &  & x &  &  & \\
-2.3.a Demo & Demo kiểm tra Thủ tục 1 tổng hợp doanh thu theo ngày &  & x &  &  & \\
-2.3.b & Thủ tục 2 (sp\_bao\_cao\_ton\_dich\_vu) - Bảng: DICH\_VU, NHOM\_DICH\_VU &  &  &  &  & x\\
-2.3.b Demo & Demo kiểm tra Thủ tục 2 phân loại tồn kho bằng CURSOR và IF &  &  &  &  & x\\
-2.4.a & Hàm 1 (fn\_tong\_chi\_vi\_rong) - Bảng: GIAO\_DICH\_VI, NGUOI\_CHOI &  &  & x &  & \\
-2.4.a Demo & Demo kiểm tra Hàm 1 tính tổng chi ví ròng &  &  & x &  & \\
-2.4.b & Hàm 2 (fn\_tong\_tien\_don) - Bảng: CHI\_TIET\_GOI\_DICH\_VU &  &  &  & x & \\
-2.4.b Demo & Demo kiểm tra Hàm 2 tính tổng tiền đơn hàng &  &  &  & x & \\
-\midrule\multicolumn{7}{@{}l@{}}{\textbf{Phần 3. Hiện thực ứng dụng}}\\*
-YC 1 & Màn hình A: thủ tục quản lý khu vực & x &  &  &  & \\*
-YC 2 & Màn hình B: trigger chi tiết đơn &  &  &  & x & \\*
-YC 3 & Màn hình C: thủ tục doanh thu theo ngày &  & x &  &  & \\
+1.1.c Demo\newline (0,5 đ) & Đo lường hiệu năng chỉ mục trước và sau bằng EXPLAIN ANALYZE &  &  &  &  & x\\
+1.2.a\newline (1 đ) & Câu truy vấn 1 (Q-P12-01) - Bảng liên quan: MAY\_TRAM, KHU\_VUC & x &  &  &  & \\
+1.2.b\newline (1 đ) & Câu truy vấn 2 (Q-P12-02) - Bảng liên quan: DICH\_VU, NHOM\_DICH\_VU &  & x &  &  & \\
+1.2.c\newline (1 đ) & Câu truy vấn 3 (Q-P12-03) - Bảng liên quan: DON\_GOI\_DICH\_VU &  & x &  &  & \\
+1.2.d\newline (1 đ) & Câu truy vấn 4 (Q-P12-04) - Bảng liên quan: CA\_TRUC, PHAN\_CONG\_TRUC &  &  &  &  & x\\
+1.2.e\newline (1 đ) & Câu truy vấn 5 (Q-P12-05) - Bảng liên quan: NGUOI\_CHOI, GIAO\_DICH\_VI &  &  & x &  & \\
+\midrule\multicolumn{2}{@{}l}{\textbf{Phần 2 (10 điểm)}} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt}\\*
+2.1.a\newline (0,5 đ) & Thủ tục INSERT (sp\_khu\_vuc\_insert) - Bảng: KHU\_VUC & x &  &  &  & \\
+2.1.b\newline (0,5 đ) & Thủ tục UPDATE (sp\_khu\_vuc\_update) - Bảng: KHU\_VUC & x &  &  &  & \\
+2.1.c\newline (0,5 đ) & Thủ tục DELETE (sp\_khu\_vuc\_delete) - Bảng: KHU\_VUC & x &  &  &  & \\
+2.1.Demo\newline (0,5 đ) & Demo kiểm tra ba thủ tục CRUD khu vực với các ca đúng và lỗi & x &  &  &  & \\
+2.2.a\newline (1,25 đ) & Trigger 1 (T-P12-01) - Bảng: BIEN\_LAI\_TIEN\_MAY &  &  & x &  & \\
+2.2.a Demo\newline (0,25 đ) & Demo kiểm tra Trigger 1 chặn sửa/xóa biên lai đã thanh toán &  &  & x &  & \\
+2.2.b\newline (1,25 đ) & Trigger 2 (T-P12-02) - Bảng: CHI\_TIET\_GOI\_DICH\_VU, DON\_GOI\_DICH\_VU &  &  &  & x & \\
+2.2.b Demo\newline (0,25 đ) & Demo kiểm tra Trigger 2 duy trì tổng tiền đầu đơn từ chi tiết &  &  &  & x & \\
+2.3.a\newline (1 đ) & Thủ tục 1 (sp\_bao\_cao\_doanh\_thu\_ngay) - Bảng: BIEN\_LAI\_TIEN\_MAY, DON\_GOI\_DICH\_VU &  & x &  &  & \\
+2.3.a Demo\newline (0,25 đ) & Demo kiểm tra Thủ tục 1 tổng hợp doanh thu theo ngày &  & x &  &  & \\
+2.3.b\newline (1 đ) & Thủ tục 2 (sp\_bao\_cao\_ton\_dich\_vu) - Bảng: DICH\_VU, NHOM\_DICH\_VU &  &  &  &  & x\\
+2.3.b Demo\newline (0,25 đ) & Demo kiểm tra Thủ tục 2 phân loại tồn kho bằng CURSOR và IF &  &  &  &  & x\\
+2.4.a\newline (1 đ) & Hàm 1 (fn\_tong\_chi\_vi\_rong) - Bảng: GIAO\_DICH\_VI, NGUOI\_CHOI &  &  & x &  & \\
+2.4.a Demo\newline (0,25 đ) & Demo kiểm tra Hàm 1 tính tổng chi ví ròng &  &  & x &  & \\
+2.4.b\newline (1 đ) & Hàm 2 (fn\_tong\_tien\_don) - Bảng: CHI\_TIET\_GOI\_DICH\_VU &  &  &  & x & \\
+2.4.b Demo\newline (0,25 đ) & Demo kiểm tra Hàm 2 tính tổng tiền đơn hàng &  &  &  & x & \\
+\midrule\multicolumn{2}{@{}l}{\textbf{Phần 3 (10 điểm)}} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt} & Điểm:\par\rule{8mm}{.3pt}\\*
+YC 1\newline (4 đ) & Màn hình A: thủ tục quản lý khu vực & x &  &  &  & \\*
+YC 2\newline (4 đ) & Màn hình B: trigger chi tiết đơn &  &  &  & x & \\*
+YC 3\newline (2 đ) & Màn hình C: thủ tục doanh thu theo ngày &  & x &  &  & \\
 \midrule\multicolumn{7}{@{}l@{}}{\textbf{Phần thêm}}\\*
-Thêm 1 & Kiểm thử tự động giao dịch trên MySQL &  &  &  & x & \\*
-Thêm 2 & Lưu đồ TikZ cho thủ tục, hàm và trigger &  &  &  & x & \\*
+Thêm 1 & Kiểm thử tự động giao dịch trên MySQL &  &  &  & x & \\
+Thêm 2 & Lưu đồ TikZ cho thủ tục, hàm và trigger &  &  &  & x & \\
 Thêm 3 & Bộ đo chỉ mục có thể chạy lại &  &  &  & x & \\
+Thêm 4 & Truy cập web qua Tailscale và kiểm chứng dữ liệu dùng chung trên MySQL &  &  &  & x & \\
 }

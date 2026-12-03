@@ -1,11 +1,13 @@
-\begin{tikzpicture}[flow, node distance=6mm and 8mm]
-\node[process,text width=4cm] (clients) {Thiết bị thành viên};
-\node[process,text width=4cm,below=of clients] (cloud) {HTTPS qua\\Cloudflare Tunnel};
-\node[process,text width=4cm,below=of cloud] (flask) {Flask trên laptop\\Nguyễn Thành Đạt};
-\node[process,text width=4cm,right=of flask] (sqltools) {VS Code SQLTools\\trên laptop chủ};
-\node[start,text width=6cm,below=8mm of flask,xshift=2.6cm] (db) {Cùng MySQL trên laptop chủ\\\texttt{quan\_net\_btl2\_vscode}};
-\draw[arrow] (clients) -- (cloud);
-\draw[arrow] (cloud) -- (flask);
+\begin{tikzpicture}[flow,node distance=8mm and 6mm]
+\node[process,text width=3.9cm] (player) {\texttt{player1}\\HTTPS trong mạng riêng Tailscale};
+\node[process,text width=3.9cm,below=of player] (serve) {Tailscale Serve\\trên laptop chủ};
+\node[process,text width=3.9cm,right=of serve] (cashier) {\texttt{cashier1}\\Web local};
+\node[process,text width=4.2cm,below=of serve,xshift=2.35cm] (flask) {Flask trên laptop\\Nguyễn Thành Đạt};
+\node[process,text width=3.8cm,right=of flask] (sqltools) {VS Code SQLTools\\trên laptop chủ};
+\node[start,text width=6cm,below=of flask,xshift=2.4cm] (db) {MySQL dùng chung\\\texttt{quan\_net\_btl2\_vscode}};
+\draw[arrow] (player) -- (serve);
+\draw[arrow] (serve.south) -- ++(0,-4mm) -| ([xshift=-10mm]flask.north);
+\draw[arrow] (cashier.south) -- ++(0,-4mm) -| ([xshift=10mm]flask.north);
 \draw[arrow] (flask.south) -- ++(0,-4mm) -| ([xshift=-11mm]db.north);
 \draw[arrow] (sqltools.south) -- ++(0,-4mm) -| ([xshift=11mm]db.north);
 \end{tikzpicture}
