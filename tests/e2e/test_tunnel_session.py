@@ -1,15 +1,17 @@
 import shutil
 
 import pytest
+from src.app import create_app
 
 
-def test_browser_reports_expired_quick_tunnel_session(app):
+def test_browser_reports_expired_quick_tunnel_session():
     playwright = pytest.importorskip("playwright.sync_api")
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
     if not chrome:
         pytest.skip("Chrome/Chromium is required")
 
-    origin = "http://btl2-test.trycloudflare.com"
+    origin = "https://btl2-test.trycloudflare.com"
+    app = create_app({"TESTING": True, "SECRET_KEY": "test-only-tunnel-session"})
     login_attempts = []
 
     def handle_request(route):
