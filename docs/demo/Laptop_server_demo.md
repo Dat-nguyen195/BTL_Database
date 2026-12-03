@@ -1,5 +1,7 @@
 # Chạy laptop làm máy chủ demo cho nhóm
 
+Để dùng phương án Tailscale của nhóm, mở [Bật máy chủ demo qua Tailscale](Tailscale.md). Các bước dưới đây dành cho Cloudflare Quick Tunnel.
+
 Laptop của Nguyễn Thành Đạt chạy một Flask và một MySQL. Các thành viên dùng link HTTPS gửi yêu cầu tới Flask. SQLTools trên laptop chủ đọc cùng MySQL qua loopback. Mỗi người dùng một phiên trình duyệt riêng khi đăng nhập các vai trò khác nhau.
 
 ## Chuẩn bị một lần trên laptop chủ

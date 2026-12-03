@@ -1,4 +1,4 @@
-"""Turn the project's email-protected Quick Tunnel on or off (Linux)."""
+"""Start or stop the project’s Cloudflare Quick Tunnel or private Tailscale Serve (Linux)."""
 import argparse
 from contextlib import suppress
 import fcntl
@@ -295,13 +295,127 @@ def stop_demo(state_path):
         os.close(fd)
 
 
+def tailscale_cli():
+    private = Path.home() / ".local/share/btl2-tailscale/bin/tailscale"
+    if private.is_file():
+        sock = Path(f"/run/user/{os.getuid()}/btl2-tailscale/tailscaled.sock")
+        if not sock.is_socket():
+            raise DemoError("Chạy systemctl --user start btl2-tailscaled.service rồi thử lại.")
+        return [str(private), f"--socket={sock}"]
+    binary = shutil.which("tailscale")
+    if not binary:
+        raise DemoError("Cần cài Tailscale và đăng nhập. Xem docs/demo/Tailscale.md.")
+    return [binary]
+
+
+def ts_status(cli, *command):
+    run = subprocess.run([*cli, *command, "--json"], capture_output=True, text=True, timeout=10)
+    # A disconnected node can return nonzero with a valid status document.
+    if run.returncode and (command != ("status",) or not run.stdout.lstrip().startswith("{")):
+        raise DemoError("Không đọc được trạng thái Tailscale. Kiểm tra daemon và quyền của tài khoản.")
+    return json.loads(run.stdout) or {}
+
+
+def serve_route(config, endpoint, origin):
+    configs = [config, *(config.get("Foreground") or {}).values()]
+    for item in configs:
+        if (item.get("AllowFunnel") or {}).get(endpoint):
+            raise DemoError("Cổng HTTPS 443 đã bật Funnel. Giữ nguyên cấu hình và dừng thao tác.")
+    active = [item for item in configs if "443" in (item.get("TCP") or {})]
+    if not active:
+        return False
+    if len(active) == 1 and active[0] is not config:
+        handlers = (active[0].get("Web") or {}).get(endpoint, {}).get("Handlers", {})
+        if handlers == {"/": {"Proxy": origin}} and active[0]["TCP"]["443"].get("HTTPS"):
+            return True
+    raise DemoError("Cổng HTTPS 443 đang phục vụ cấu hình khác. Giữ nguyên dịch vụ đang dùng.")
+
+
+def start_tailscale(storage, state_path):
+    from src.config import Config
+    ensure_flask(Config, mysql_identity(Config), storage)
+    cli = tailscale_cli()
+    status = ts_status(cli, "status")
+    if status.get("BackendState") != "Running":
+        login_url = status.get("AuthURL") or ""
+        if re.fullmatch(r"https://login\.tailscale\.com/[^\s]+", login_url):
+            print("Chủ máy mở trang này để kết nối laptop:", login_url, flush=True)
+        raise DemoError("Máy chưa kết nối Tailscale. Xem bước đăng nhập trong docs/demo/Tailscale.md.")
+    host = (status.get("Self") or {}).get("DNSName", "").rstrip(".")
+    if not host or not re.fullmatch(r"[a-z0-9.-]+", host):
+        raise DemoError("Thiếu tên máy trong tailnet. Kiểm tra MagicDNS.")
+    network = status.get("CurrentTailnet") or {}
+    suffix = network.get("MagicDNSSuffix") or ""
+    expected = os.environ.get("DEMO_TAILNET_SUFFIX", "").strip().lower().rstrip(".")
+    devices = [status["Self"], *(status.get("Peer") or {}).values()]
+    visible_users = {device["UserID"] for device in devices if device.get("UserID")}
+    if expected and (expected != suffix or not host.endswith("." + expected)):
+        raise DemoError("Laptop đang ở tailnet khác với DEMO_TAILNET_SUFFIX trong cấu hình local.")
+    if len(visible_users) > 5 and not expected:
+        raise DemoError("Tailnet có người ngoài nhóm năm thành viên. Chọn mạng Personal riêng "
+                        "hoặc kiểm tra quyền TCP 443 theo docs/demo/Tailscale.md.")
+    if network.get("MagicDNSEnabled") is False:
+        raise DemoError("Chủ mạng cần bật MagicDNS và HTTPS tại https://login.tailscale.com/admin/dns.")
+    endpoint = f"{host}:443"
+    origin = f"http://{LOOPBACK}:{Config.BACKEND_PORT}"
+    config = ts_status(cli, "serve", "status")
+    serving = serve_route(config, endpoint, origin)
+    previous = saved_state(state_path)
+    fd = tunnel_handle(previous)
+    if fd is not None:
+        os.close(fd)
+        if not serving or previous.get("endpoint") != endpoint or previous.get("origin") != origin:
+            raise DemoError("Serve đã thay đổi. Tắt task của dự án rồi kiểm tra lại.")
+    elif serving:
+        raise DemoError("Đường dẫn đã có Serve ngoài task của dự án. Giữ nguyên cấu hình.")
+    else:
+        # A foreground Serve configuration belongs to this CLI process. Stopping
+        # its pidfd releases only its session, even if other routes were added.
+        log_path = storage / "tailscale-serve.log"
+        with log_path.open("wb") as log:
+            child = subprocess.Popen([*cli, "serve", "--https=443", origin],
+                                     stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                                     start_new_session=True)
+        try:
+            state = {"pid": child.pid, "start": process_start(child.pid), "boot": boot_id(),
+                     "endpoint": endpoint, "origin": origin}
+            tmp = state_path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(state))
+            tmp.replace(state_path)
+            consent = None
+            deadline = time.monotonic() + 150
+            while time.monotonic() < deadline:
+                if child.poll() is not None:
+                    if "Serve is not enabled" in log_path.read_text(errors="replace"):
+                        raise DemoError("Serve chưa bật. Chủ tailnet bật HTTPS Certificates tại "
+                                        "https://login.tailscale.com/admin/dns rồi chạy lại task.")
+                    raise DemoError(f"Serve đã thoát. Kiểm tra quyền và thông báo tại {log_path}.")
+                if serve_route(ts_status(cli, "serve", "status"), endpoint, origin):
+                    break
+                link = re.search(r"https://login\.tailscale\.com/[^\s]+", log_path.read_text(errors="replace"))
+                if link and link[0] != consent:
+                    consent = link[0]
+                    print("Cho phép HTTPS/Serve trên tailnet:", consent, flush=True)
+                time.sleep(1)
+            else:
+                raise DemoError(f"Serve chưa sẵn sàng. Kiểm tra {log_path} rồi bật lại.")
+        except BaseException:
+            if child.poll() is None:
+                child.terminate()
+                child.wait(timeout=10)
+            state_path.unlink(missing_ok=True)
+            raise
+    print("Link HTTPS cho nhóm:", f"https://{host}", flush=True)
+    print("Thiết bị thành viên cần bật Tailscale và kết nối vào mạng riêng của nhóm.")
+
+
 def interrupted(signum, frame):
     raise KeyboardInterrupt
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("start", "stop"))
+    parser.add_argument("action", choices=("start", "stop", "tailscale-start", "tailscale-stop"))
     args = parser.parse_args()
     os.umask(0o077)
     signal.signal(signal.SIGTERM, interrupted)
@@ -315,7 +429,11 @@ def main():
         with (storage / "lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             state_path = storage / "tunnel.json"
-            if args.action == "start":
+            if args.action == "tailscale-start":
+                start_tailscale(storage, storage / "tailscale.json")
+            elif args.action == "tailscale-stop":
+                stop_demo(storage / "tailscale.json")
+            elif args.action == "start":
                 start_demo(storage, state_path)
             else:
                 stop_demo(state_path)

@@ -34,6 +34,40 @@
         "panel": "dedicated"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "BTL2: Bật demo Tailscale",
+      "type": "process",
+      "command": "${workspaceFolder}/apps/backend/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/scripts/demo_host.py",
+        "tailscale-start"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "BTL2: Tắt demo Tailscale",
+      "type": "process",
+      "command": "${workspaceFolder}/apps/backend/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/scripts/demo_host.py",
+        "tailscale-stop"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
     }
   ]
 }

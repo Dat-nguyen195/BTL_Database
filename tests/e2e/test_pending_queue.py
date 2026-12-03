@@ -37,8 +37,17 @@ def test_cashier_pending_queue_in_two_browser_sessions(app, sql, monkeypatch):
     origin = f"http://127.0.0.1:{server.server_port}"
     pending_path = "/api/v1/orders/queue/pending"
 
+    login_wait = 0.0
+
     def login(page, name):
+        nonlocal login_wait
         page.goto(origin)
+        if name == "player1" and os.environ.get("TD_QUEUE_IDLE_LOGIN") == "1":
+            page.locator("#login-form button").wait_for()
+            started = monotonic()
+            page.wait_for_timeout(300_000)
+            login_wait = monotonic() - started
+            assert login_wait >= 300
         page.locator("#login-form [name=TenDangNhap]").fill(name)
         page.locator("#login-form [name=MatKhau]").fill("MatKhau123!")
         page.locator("#login-form button").click()
@@ -200,6 +209,7 @@ def test_cashier_pending_queue_in_two_browser_sessions(app, sql, monkeypatch):
                 (evidence / "results.json").write_text(json.dumps({
                     "mysql": sql("SELECT VERSION() AS version")[0]["version"],
                     "browser": browser.version, "order": key,
+                    "player_login_wait_seconds": round(login_wait, 3),
                     "seconds_to_appear": round(elapsed, 3), "total": 30000,
                     "mysql_status_before": "MoiDat", "mysql_status_after": "DaTiepNhan",
                     "dv01_before": stock_before, "dv01_after": stock_before - 2,

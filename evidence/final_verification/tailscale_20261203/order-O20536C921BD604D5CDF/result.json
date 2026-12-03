@@ -1,0 +1,16 @@
+{
+  "seconds_after_create_response": 1.877,
+  "sql": [
+    {
+      "MaDonHang": "O20536C921BD604D5CDF",
+      "MaPhien": "PB47E72EC7AFBA507B0D",
+      "TrangThaiPhucVu": "MoiDat",
+      "TongTien": "30000",
+      "MaDichVu": "DV01",
+      "SoLuong": 2,
+      "DonGiaBan": "15000",
+      "ThanhTien": "30000"
+    }
+  ],
+  "cashier_row": "O20536C921BD604D5CDF\t15:33:34 3/12/26\tTại máy\tM02\t30.000 ₫\tTiếp nhận"
+}

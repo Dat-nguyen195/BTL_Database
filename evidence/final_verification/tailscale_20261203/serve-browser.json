@@ -1,0 +1,11 @@
+{
+  "chrome": "158.0.8127.88",
+  "login_delay_seconds": 300.022,
+  "cashier_login_http": 200,
+  "cashier_queue_http": 200,
+  "player_login_http": 200,
+  "player_queue_http": 403,
+  "devices": "two Chrome contexts on the host via Tailscale Serve",
+  "network": "Tailscale nc to local Serve",
+  "tls_verified": true
+}

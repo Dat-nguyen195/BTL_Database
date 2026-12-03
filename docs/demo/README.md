@@ -66,4 +66,4 @@ Hướng dẫn dùng chung [Oracle Cloud, SQLTools qua SSH và demo offline](Ora
 
 [Kịch bản player1 đặt món và cashier1 tiếp nhận từ hàng chờ](Hang_cho_tiep_nhan.md) dùng hai phiên trình duyệt trên cùng MySQL.
 
-[Chạy laptop làm máy chủ demo cho nhóm](Laptop_server_demo.md) bằng hai thao tác VS Code và link HTTPS có xác minh email.
+[Bật máy chủ và kết nối qua Tailscale](Tailscale.md) để năm thành viên dùng chung Flask và MySQL từ mạng khác. [Hướng dẫn Quick Tunnel trước đây](Laptop_server_demo.md).

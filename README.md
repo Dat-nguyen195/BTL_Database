@@ -16,6 +16,7 @@ Phần 1 gồm lược đồ 23 bảng, ràng buộc, chỉ mục, seed và năm
 |---|---|
 | Cài MySQL và chạy demo SQL | [Bộ cài gồm schema, routine và seed](scripts/run.sql) · [SQL theo từng mục demo](database/demo/) |
 | Chạy web trong VS Code | [Hướng dẫn cấu hình và chạy](docs/demo/Huong_dan_demo_MySQL_SQLTools.md) · [Điểm khởi động Flask](apps/backend/run.py) · [Mã giao diện](apps/frontend/) |
+| Dùng laptop của Đạt làm máy chủ cho cả nhóm | [Cài đặt và bật demo qua Tailscale](docs/demo/Tailscale.md) |
 | Tập trình bày | [Kịch bản A/B/C](docs/demo/runbook.md) · [Hướng dẫn của năm thành viên](docs/demo/) |
 | Xem hoặc sửa báo cáo | [PDF định in](docs/report/latex/BTL2_L09_Nhom09_P1_P2_P3.pdf) · [Mở main.tex trong VS Code](docs/report/latex/main.tex) |
 | Tìm kết quả kiểm tra | [Mục lục minh chứng](evidence/README.md) · [Cách chạy lại test](tests/README.md) |
