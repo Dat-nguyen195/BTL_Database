@@ -167,11 +167,13 @@ def test_crud_khu_vuc(db_conn):
     cur = db_conn.cursor(dictionary=True)
 
     # 1. INSERT hợp lệ
-    cur.callproc("sp_khu_vuc_insert", ("KV99", "Khu Thi Đấu Esports", "Tầng 2 cánh trái"))
+    cur.callproc("sp_khu_vuc_insert", (" kv99 ", "Khu Thi Đấu Esports", "Tầng 2 cánh trái"))
     result = next(cur.stored_results()).fetchall()[0]
     assert result["MaKhuVuc"] == "KV99"
     assert result["ThaoTac"] == "INSERT"
     assert result["SoDongTacDong"] == 1
+    cur.execute("SELECT MaKhuVuc FROM KHU_VUC WHERE MaKhuVuc='KV99'")
+    assert cur.fetchone()["MaKhuVuc"] == "KV99"
 
     # 2. INSERT trùng mã bị bắt lỗi IDEMPOTENCY_CONFLICT
     with pytest.raises(mysql.connector.Error) as exc:
@@ -184,7 +186,7 @@ def test_crud_khu_vuc(db_conn):
     assert exc.value.errno == 60001
 
     # 4. UPDATE hợp lệ
-    cur.callproc("sp_khu_vuc_update", ("KV99", "Khu Thi Đấu Pro", "Tầng 2 trung tâm"))
+    cur.callproc("sp_khu_vuc_update", (" kv99 ", "Khu Thi Đấu Pro", "Tầng 2 trung tâm"))
     result = next(cur.stored_results()).fetchall()[0]
     assert result["MaKhuVuc"] == "KV99"
     assert result["ThaoTac"] == "UPDATE"
@@ -206,7 +208,7 @@ def test_crud_khu_vuc(db_conn):
     assert exc.value.errno == 60015
 
     # 7. DELETE hợp lệ trên khu vực không bị tham chiếu
-    cur.callproc("sp_khu_vuc_delete", ("KV99",))
+    cur.callproc("sp_khu_vuc_delete", (" kv99 ",))
     result = next(cur.stored_results()).fetchall()[0]
     assert result["MaKhuVuc"] == "KV99"
     assert result["ThaoTac"] == "DELETE"
