@@ -16,7 +16,10 @@ def should_include(p):
         and not p.name.startswith(('.~lock.', '~$'))
         and not p.name.endswith(('.session.sql', '~', '.swp', '.swo', '.bak'))
         and p.name not in {'.DS_Store','Thumbs.db'}
-        and p not in {Path('docs/report/latex/SHA256SUMS'),Path('docs/report/latex/main.pdf')}
+        and p not in {
+            Path('docs/report/latex/SHA256SUMS'), Path('docs/report/latex/main.pdf'),
+            Path('docs/btl1_baseline/BTL1_report.pdf'), Path('docs/requirements/de_bai_goc.pdf'),
+        }
         and p.suffix not in {'.pyc','.pyo','.pyd','.zip','.tmp','.aux','.log','.out','.toc','.lof','.lot','.fls','.fdb_latexmk','.xdv'}
         and not p.name.endswith(('.synctex', '.synctex.gz', '.synctex(busy)', '.synctex.gz(busy)'))
     )

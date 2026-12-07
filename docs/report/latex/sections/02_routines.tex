@@ -2,7 +2,10 @@
 \chapter{THỦ TỤC – HÀM - TRIGGER}\label{chap:routines}
 \section{Thủ tục INSERT / UPDATE / DELETE dữ liệu vào 1 bảng dữ liệu}\label{sec:crud}
 \subsection{Nguyên tắc xử lý và bảng dữ liệu chính}
-Bảng dữ liệu chính liên quan: \code{KHU_VUC}. Bảng dữ liệu phụ liên quan: \code{MAY_TRAM}, \code{PHAN_CONG_TRUC}. Thủ tục kiểm tra đầy đủ điều kiện ràng buộc nghiệp vụ và xử lý ngoại lệ có mã lỗi rõ ràng. Mỗi thủ tục trả về mã khu vực, tên thao tác và số dòng bị tác động.
+Màn hình quản lý khu vực gọi một trong ba thủ tục để thêm, sửa hoặc xóa một hàng trong bảng \code{KHU_VUC}. Khóa chính \code{MaKhuVuc} phân biệt chữ hoa và chữ thường. Sau khi kiểm tra mã nhập vào, cả ba thủ tục dùng \code{UPPER(TRIM(pMaKhuVuc))} để bỏ khoảng trắng ở hai đầu rồi chuyển mã thành chữ hoa. Khi thêm, thủ tục dùng mã này để kiểm tra trùng và ghi hàng mới. Khi sửa hoặc xóa, thủ tục dùng cùng quy tắc để tìm đúng hàng. Nhờ đó, người dùng web và người gọi thủ tục từ SQLTools nhận cùng kết quả. Với UPDATE và DELETE, MySQL phải tìm được hàng theo mã trước khi kích hoạt trigger trên hàng đó. Vì vậy, tham số tìm kiếm cần được chuẩn hóa ngay trong thủ tục.
+
+\paragraph{Ca kiểm chứng trên SQLTools.} Chạy tệp \path{database/demo/04_khu_vuc.sql} trên schema demo khi mã \code{KVSQL09} chưa tồn tại. Lệnh thêm nhận \verb|' kvsql09 '| (có khoảng trắng ở hai đầu). Đọc lại cột \code{MaKhuVuc} phải thấy \code{KVSQL09}. Lệnh sửa dùng mã chữ thường \verb|'kvsql09'| để đổi tên thành “Khu thử đã sửa” và vị trí thành “Tầng 3”. Lệnh xóa cũng nhận mã chữ thường để dọn hàng thử. Mỗi lần gọi trả một dòng bị tác động. Truy vấn cuối trả \code{ConLai = 0}.
+\sqlinput{sql/demo_chuan_hoa_khu_vuc.sql}{Kiểm chứng mã khu vực qua ba lần gọi thủ tục và các truy vấn đọc lại}
 \subsection{Thủ tục INSERT: Thêm khu vực (sp\_khu\_vuc\_insert)}
 Mô tả: Thêm khu vực mới trong màn hình quản trị mặt bằng quán. Kiểm tra mã không rỗng, tên không trùng. Input: \code{p_ma_khu_vuc}, \code{p_ten_khu_vuc}, \code{p_mo_ta_vi_tri}. Output: \code{ma_khu_vuc}, \code{thao_tac}, \code{so_dong_tac_dong}.
 \flowfigure{diagrams/crud_insert.tex}{Lưu đồ minh họa thao tác xử lý thủ tục INSERT}{fig:flow-crud_insert}

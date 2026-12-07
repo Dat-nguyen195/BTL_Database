@@ -11,7 +11,7 @@ proc_label: BEGIN
         SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO = 60001, MESSAGE_TEXT = 'INVALID_INPUT: MaKhuVuc khong hop le';
     END IF;
 
-    SET vMa = TRIM(pMaKhuVuc);
+    SET vMa = UPPER(TRIM(pMaKhuVuc));
 
     -- 2. Kiểm tra tồn tại
     IF NOT EXISTS (SELECT 1 FROM `KHU_VUC` WHERE `MaKhuVuc` = vMa) THEN

@@ -206,6 +206,7 @@ def prepare():
         for source in app_images.glob('*.png'):
             shutil.copy2(source, OUT/'assets/app'/source.name)
     for i,p in enumerate(sorted((ROOT/'database/01_schema').glob('*.sql')),1):shutil.copy2(p,OUT/'sql'/p.name)
+    shutil.copy2(ROOT/'database/demo/04_khu_vuc.sql', OUT/'sql'/'demo_chuan_hoa_khu_vuc.sql')
     shutil.copy2(ROOT/'database/06_procedures/06_edit_order_lines.sql', OUT/'sql'/'edit_order_lines.sql')
     for path,target in [('database/02_constraints/01_constraints.sql','constraints.sql'),('database/03_indexes/01_indexes.sql','indexes.sql')]:shutil.copy2(ROOT/path,OUT/'sql'/target)
     for key,q in queries().items():write('sql/'+key+'.sql',q)
