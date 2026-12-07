@@ -140,3 +140,22 @@ Ca này dùng hai phiên Chrome trên cùng laptop. Nhật ký và ảnh gốc �
 \includegraphics[viewport=145 191 1295 730,clip,width=\linewidth]{assets/tailscale_20261203/cashier-local.png}
 \caption[Thu ngân thấy cùng mã đơn trong hàng chờ local]{Cashier1 trên web local. Dòng cuối hàng chờ có cùng mã O20536C921BD604D5CDF, máy M02 và tổng 30.000 đồng.}\label{fig:laptop-demo-cashier}
 \end{figure}
+
+\clearpage
+\section{Thêm 5 — Phân tích mức cải thiện của bốn chỉ mục vận hành}\label{sec:bao-dat-index}
+\noindent\textbf{Người thực hiện: Nguyễn Phúc Bảo Đạt – MSSV 2410696.}\par
+Phần này dùng số đo tại Mục~\ref{sec:index} để so sánh thời gian truy vấn đơn dịch vụ, biên lai thanh toán, lịch sử ví và ca trực. Tỷ lệ trước/sau là thời gian trung bình trước khi tạo chỉ mục chia cho thời gian sau khi tạo. Phần trăm giảm là thời gian tiết kiệm chia cho thời gian ban đầu. Các tỷ lệ được tính từ giá trị chưa làm tròn trong \path{evidence/queries/five_index_benchmark_20261129.json}. Kết quả truy vấn trước và sau đã được đối chiếu bằng SHA-256.
+
+\begin{table}[H]\centering\small
+\caption{Mức cải thiện của bốn chỉ mục trên bộ dữ liệu đo}\label{tab:bao-dat-index}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Chỉ mục & Trước (ms) & Sau (ms) & Tỷ lệ trước/sau & Giảm thời gian \\ \midrule
+\code{ix_don_thoi_diem} & 6,892 & 3,351 & 2,06 lần & 51,37\% \\
+\code{ix_bien_lai_thanh_toan} & 7,150 & 3,261 & 2,19 lần & 54,39\% \\
+\code{ix_vi_nguoi_thoi_diem} & 7,740 & 1,163 & 6,65 lần & 84,97\% \\
+\code{ix_ca_khoang} & 8,003 & 3,566 & 2,24 lần & 55,44\% \\
+\bottomrule\end{tabular}\end{table}
+
+Chỉ mục ví giảm thời gian nhiều nhất trong bốn phép đo. Mã hội viên đứng trước thời điểm giao dịch, giúp MySQL giới hạn khoảng tìm kiếm trong lịch sử của đúng hội viên. Hai chỉ mục đơn dịch vụ và biên lai chuyển kế hoạch từ quét bảng sang quét khoảng trên chỉ mục. Kế hoạch của hai truy vấn đo cũng bỏ được bước sắp xếp riêng.
+
+Với ca trực, MySQL đọc 3.600 dòng theo điều kiện thời điểm bắt đầu rồi kiểm tra thời điểm kết thúc để giữ 839 dòng. Hai điều kiện thời gian vì vậy có vai trò khác nhau trong kế hoạch. Kết quả phụ thuộc dữ liệu, chỉ mục nền và câu truy vấn được đo. Khi đánh giá trên hệ thống vận hành, cần giữ các chỉ mục hỗ trợ khóa ngoại và đo lại truy vấn thực tế. Chỉ mục cũng làm tăng dung lượng và chi phí duy trì khi ghi dữ liệu.

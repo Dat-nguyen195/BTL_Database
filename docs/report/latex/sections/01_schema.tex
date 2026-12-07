@@ -88,23 +88,37 @@ Bảng kết quả trả M01, M02 và M04, đều AVAILABLE và giá 15.000 đ�
 
 \subsection{Câu truy vấn 2 — Lọc thực đơn theo nhóm và giá}
 \reportblock{Mục đích và dữ liệu đầu vào}
-Khách hoặc thu ngân tìm món đang kinh doanh thuộc NDV01, có giá từ 10.000 đến 50.000đ. Truy vấn nối DICH\_VU với nhóm và đơn vị tính; kết quả sắp theo giá giảm dần rồi mã tăng dần. Đây cũng là truy vấn được dùng trong phép đo chỉ mục ở Mục~\ref{sec:index}.
-\input{generated/input_q02.tex}
-\sqlinput{sql/Q-P12-02.sql}{Câu lệnh Q-P12-02}
-\input{generated/result_q02.tex}
-\snapshot{img_05_q02}{Kết quả lọc thực đơn theo nhóm NDV01 và khoảng giá}{fig:q02}
+Khách hoặc thu ngân tìm món đang kinh doanh theo nhóm và khoảng giá. Truy vấn nối \code{DICH_VU} với nhóm và đơn vị tính. Khi tham số hóa, ba giá trị đầu vào lần lượt là mã nhóm, giá tối thiểu và giá tối đa. Ví dụ chọn nhóm Đồ ăn \code{NDV01} và khoảng 10.000–50.000 đồng. Các điều kiện lọc này là cơ sở chọn chỉ mục ở Mục~\ref{sec:index}.
+\sqlinput{sql/Q-P12-02.sql}{Câu lệnh Q-P12-02 với giá trị minh họa}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{assets/bao_dat/q02_result.png}
+\caption{Q02 trả năm món theo giá giảm dần và mã tăng dần khi đồng giá}\label{fig:q02}
+\end{figure}
 \reportblock{Nhận xét kết quả}
-Kết quả trả DV03 (25.000 đồng) rồi DV01 (15.000 đồng). DV02 thuộc NDV02 bị loại dù giá 12.000 đồng nằm trong khoảng. Điều kiện nhóm, trạng thái và giá phải đồng thời thỏa mãn; phép sắp xếp giúp thứ tự hiển thị ổn định khi nhiều món có cùng giá.
+Chạy toàn bộ \path{database/demo/03b_truy_van_q02.sql} trên schema lab mới cài để thêm sáu dòng đối chứng, đọc kết quả rồi hoàn tác. Truy vấn trả theo thứ tự \code{Q2MAX}, \code{DV03}, \code{DV01}, \code{Q2TIE}, \code{Q2MIN}. Cột tồn kho được hiển thị để tham khảo.
+\begin{table}[H]\centering\small
+\caption{Các ca kiểm tra điều kiện và thứ tự của Q02}
+\begin{tabularx}{\linewidth}{P{.22\linewidth}YY}\toprule
+Ca kiểm tra & Dòng đối chứng & Kết quả \\ \midrule
+Hai biên giá & Q2MIN 10.000 và Q2MAX 50.000 & Đều được chọn vì BETWEEN tính cả hai đầu. \\
+Đồng giá & DV01 và Q2TIE cùng giá 15.000 & DV01 đứng trước theo mã tăng dần. \\
+Ngừng bán & Q2OFF đúng nhóm và trong khoảng & Bị loại theo trạng thái kinh doanh. \\
+Ngoài khoảng & Q2LOW 9.000 và Q2HIGH 51.000 & Bị loại theo giá. \\
+Khác nhóm & DV02, DV04 và DV05 thuộc NDV02 & Bị loại theo nhóm. \\
+\bottomrule\end{tabularx}\end{table}
 
 \subsection{Câu truy vấn 3 — Tổng hợp đơn đã thanh toán}
 \reportblock{Mục đích và dữ liệu đầu vào}
-Quản lý xem số lượng đơn và tổng tiền theo ngày đặt, kênh đặt trong khoảng thời gian đã chọn. Truy vấn lọc các đơn có trạng thái thanh toán phù hợp, GROUP BY ngày và kênh, sử dụng COUNT và SUM để tổng hợp.
-\input{generated/input_q03.tex}
-\sqlinput{sql/Q-P12-03.sql}{Câu lệnh Q-P12-03}
-\input{generated/result_q03.tex}
-\snapshot{img_06_q03}{Số đơn và tổng tiền theo ngày đặt, kênh đặt}{fig:q03}
+Quản lý xem số lượng và giá trị đơn có trạng thái \code{DaThanhToan}. Hai tham số thời gian giới hạn ngày đặt. Ví dụ kỳ 01/10–30/11/2026 dùng 00:00:00 ở đầu kỳ và 23:59:59 ở cuối kỳ để lấy trọn hai ngày biên với cột DATETIME không có giây lẻ. GROUP BY gom theo ngày đặt và kênh đặt, COUNT đếm đơn, SUM cộng tổng tiền từng nhóm.
+\sqlinput{sql/Q-P12-03.sql}{Câu lệnh Q-P12-03 với giá trị minh họa}
+\begin{figure}[H]\centering
+\includegraphics[width=.78\linewidth]{assets/bao_dat/q03_result.png}
+\caption{Q03 trả chín nhóm theo ngày đặt và kênh từ 13 đơn đã thanh toán}\label{fig:q03}
+\end{figure}
 \reportblock{Nhận xét kết quả}
-Kết quả minh họa hai nhóm TaiQuay: ngày 20/10 có một đơn 52.000đ, ngày 21/10 có một đơn 50.000đ. Truy vấn phân nhóm theo \textbf{ngày đặt}, phục vụ phân tích đơn. Báo cáo dòng tiền theo ngày thu và ngày hoàn được xử lý riêng bởi thủ tục ở Mục~\ref{sec:revenue}; hai cách phân nhóm không được đồng nhất.
+Chạy toàn bộ \path{database/demo/03c_truy_van_q03.sql} trên schema lab mới cài. Script giữ hai đơn mẫu có sẵn, thêm 14 đơn đối chứng trong giao dịch rồi hoàn tác. Kết quả gồm 9 nhóm từ 13 đơn, tổng giá trị 482.000 đồng. Ngày 20/10, ba đơn \code{TaiQuay} có tổng 105.000 đồng. Ngày 21/10, nhóm \code{TaiQuay} có ba đơn, tổng 115.000 đồng và đứng trước nhóm \code{TaiMay} 12.000 đồng trong cùng ngày.
+
+Đơn \code{DH_Q3_C} đang chưa thanh toán bị loại dù ngày đặt nằm trong kỳ. Hai đơn đặt ngày 30/09 và 01/12 bị loại. Đơn \code{DH_Q3_F} đặt lúc 23:59:59 ngày 30/11 vẫn được chọn. Q03 thống kê theo \textbf{ngày đặt} và trạng thái thanh toán hiện tại. Mục~\ref{sec:revenue} trình bày doanh thu theo ngày thực thu và thực hoàn.
 
 \subsection{Câu truy vấn 4 — Số ca và tổng thời lượng trực}
 \reportblock{Mục đích và dữ liệu đầu vào}

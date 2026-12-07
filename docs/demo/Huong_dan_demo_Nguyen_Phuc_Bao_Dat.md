@@ -10,11 +10,11 @@ BTL2 Hệ Cơ sở dữ liệu · L09 · Nhóm 09 · Đóng góp 20%. [Phân cô
 | Mã mục | Nhiệm vụ được giao | Nguồn | Kết quả cần chứng minh |
 |---|---|---|---|
 | 1.1.c | Hiện thực các chỉ mục vận hành trên đơn, biên lai, giao dịch ví và ca | [01_indexes.sql](../../database/03_indexes/01_indexes.sql), [02_chi_muc.sql](../../database/demo/02_chi_muc.sql) | Chỉ đúng cột chỉ mục và giải thích phạm vi lọc. Dòng đứng tên demo đo hiệu năng thuộc 2413181 |
-| 1.2.b, 1.2.c | Hiện thực Q-P12-02 và Q-P12-03 | [01_operations.sql](../../database/05_queries/01_operations.sql) | Thực đơn: DV03 trước DV01. Doanh số theo ngày đặt: 50.000 và 52.000 đồng |
+| 1.2.b, 1.2.c | Hiện thực Q-P12-02 và Q-P12-03 | [01_operations.sql](../../database/05_queries/01_operations.sql), [demo Q02](../../database/demo/03b_truy_van_q02.sql), [demo Q03](../../database/demo/03c_truy_van_q03.sql) | Q02 chọn 5 món. Q03 trả 9 nhóm, 13 đơn và tổng 482.000 đồng |
 | 2.3.a và Demo | Hiện thực và demo thủ tục doanh thu theo ngày | [Nguồn procedure](../../database/06_procedures/05_reports_p12.sql), [ca đúng](../../database/demo/07_bao_cao.sql), [ca sai](../../database/demo/07b_bao_cao_sai.sql) | Thu ròng 67.000, 50.000 và 0. Ngày đảo và 32 ngày đều báo 60001 |
 | Phần 3, YC 3 | Phụ trách màn hình C – Doanh thu theo ngày | [SQL đối chiếu](../../database/demo/09_web_doi_chieu.sql) | So cả năm cột trên web với kết quả CALL cho 20–22/10/2026 |
 
-Phần thêm 3 do Nguyễn Thành Đạt (2410709) phụ trách. Phần giải thích liên quan trong hướng dẫn này dùng để ôn chéo.
+Phần thêm 3 về bộ đo do Nguyễn Thành Đạt (2410709) phụ trách. Phần phân tích kết quả bốn chỉ mục vận hành ở cuối chương 4 do Nguyễn Phúc Bảo Đạt (2410696) thực hiện.
 
 **Dữ liệu và minh chứng.** Bộ cài nạp [danh mục ban đầu](../../database/04_seed/01_reference_data.sql), [kịch bản cơ sở](../../database/04_seed/02_demo_scenarios.sql), rồi [seed bổ sung Phần 1–2](../../database/04_seed/03_p12_demo_seed.sql). Seed là dữ liệu mẫu đã chuẩn bị để các máy cho cùng kết quả. Đối chiếu với [kết quả SQL đã lưu](../../evidence/dbms/vscode_20261121/demo_cli.txt).
 
@@ -30,17 +30,17 @@ Phần thêm 3 do Nguyễn Thành Đạt (2410709) phụ trách. Phần giải t
 Mở [hướng dẫn cài đặt và SQLTools](Huong_dan_demo_MySQL_SQLTools.md) nếu máy chưa có schema luyện tập. Khi chạy một câu, chọn đúng kết nối, bôi đen từ đầu câu đến dấu chấm phẩy rồi chọn **Run Selected Query**. Số trang ở mỗi ca là số in ở chân trang PDF.
 
 
-- Cài sẵn schema, seed, routine theo [hướng dẫn chung](Huong_dan_demo_MySQL_SQLTools.md). Trong SQLTools chọn **BTL2 runtime** đúng schema luyện tập. Chạy `SELECT DATABASE(),CURRENT_USER();`. Các ca cá nhân dưới đây đều đọc hoặc CALL thủ tục chỉ đọc.
+- Cài sẵn schema, seed, routine theo [hướng dẫn chung](Huong_dan_demo_MySQL_SQLTools.md). Chạy `SELECT DATABASE(), CURRENT_USER();` để xác nhận kết nối. Dùng **tài khoản cài đặt trên schema lab mới** cho hai demo Q02 và Q03 vì các script này nạp dữ liệu thử. Dùng **BTL2 runtime** cho các câu đọc và CALL chỉ đọc.
 - Mở [dữ liệu truy vấn](../../database/demo/03_du_lieu_truy_van.sql), [truy vấn vận hành](../../database/05_queries/01_operations.sql) và [ca doanh thu](../../database/demo/07_bao_cao.sql). Chạy hai SELECT đầu trong file `07`: cần thấy biên lai BL_P12_01 và hai đơn DH_P12_01/DH_P12_02. Kiểm tra hai đơn đã thanh toán lần lượt 52.000 và 50.000, tiền hoàn đều 0. Khi chạy bằng SQLTools, bôi đen cả câu rồi nhấn **Ctrl+E, Ctrl+E**.
 
 ### Thao tác tại lớp
 
-**1. Hai truy vấn, hai màn hình nghiệp vụ (PDF).** Trong [03_du_lieu_truy_van.sql](../../database/demo/03_du_lieu_truy_van.sql), chọn SELECT từ `DICH_VU`, rồi chọn SELECT từ `DON_GOI_DICH_VU` để thấy dữ liệu gốc. Sang [01_operations.sql](../../database/05_queries/01_operations.sql), chọn lần lượt câu thứ hai và thứ ba.
+**1. Tái hiện hai kết quả trong PDF.** Mở [03b_truy_van_q02.sql](../../database/demo/03b_truy_van_q02.sql) và [03c_truy_van_q03.sql](../../database/demo/03c_truy_van_q03.sql). Với mỗi tệp, chọn toàn bộ từ `START TRANSACTION` đến `ROLLBACK` và chạy một lượt trên cùng kết nối. Mở thẻ kết quả của `SELECT` để trình bày. Nếu một lượt dừng vì lỗi, chạy `ROLLBACK;` trên chính kết nối đó trước khi thử lại.
 
 | Câu | Tính tay và kết quả |
 |---|---|
-| Q-P12-02 | Lọc NDV01 đang kinh doanh trong khoảng 10.000–50.000: chỉ DV01 giá 15.000 và DV03 giá 25.000. Sắp giá giảm dần nên DV03 đứng trước DV01. DV02 giá 12.000 nhưng thuộc NDV02 |
-| Q-P12-03 | Ngày đặt 21/10: một đơn tại quầy, `SUM = 50.000`. Ngày đặt 20/10: một đơn tại quầy, `SUM = 52.000`. Hai dòng lần lượt hiện 21/10 rồi 20/10. Chỉ xét `DaThanhToan` |
+| Q-P12-02 | Chỉ lần lượt Q2MAX, DV03, DV01, Q2TIE, Q2MIN. Hai giá đúng biên được lấy, còn DV01 đứng trước Q2TIE khi đồng giá. |
+| Q-P12-03 | Chỉ hai nhóm của ngày 21/10. Tại quầy có 3 đơn, tổng 115.000 đồng, còn tại máy có 1 đơn, tổng 12.000 đồng. Toàn kỳ có 9 nhóm, 13 đơn và tổng 482.000 đồng. |
 
 > “Q02 lọc thực đơn rồi sắp thứ tự theo giá. Q03 gom đơn đã thanh toán theo **ngày đặt và kênh đặt** để thống kê bán hàng. Kết quả này chưa bao gồm tiền giờ hoặc khoản hoàn.”
 
@@ -65,7 +65,7 @@ Chỉ phần `CASES` và vòng lặp trong [script benchmark](../../scripts/benc
 | 21/10/2026 | 0 | 50.000 | 0 | 50.000 |
 | 22/10/2026 | 0 | 0 | 0 | 0 |
 
-Chọn CALL `'2026-10-01','2026-10-31'` để thấy mảng 31 ngày. Sang [07b_bao_cao_sai.sql](../../database/demo/07b_bao_cao_sai.sql), chạy riêng hai CALL doanh thu. Ngày đảo báo **60001** với thông báo ngày bắt đầu phải nhỏ hơn hoặc bằng ngày kết thúc. Khoảng 01/10–01/11 cũng **60001**, lý do vượt 31 ngày lịch. Quay lại SELECT biên lai/đơn và CALL ba ngày: dữ liệu và ba dòng tổng vẫn nguyên. Các thủ tục này chỉ đọc. Khi bàn giao, hai đơn và biên lai seed còn nguyên, không cần dọn dữ liệu.
+Chọn CALL `'2026-10-01','2026-10-31'` để thấy mảng 31 ngày. Sang [07b_bao_cao_sai.sql](../../database/demo/07b_bao_cao_sai.sql), chạy riêng từng CALL doanh thu. Ba ca ngày đảo, ngày bắt đầu là NULL và kỳ 01/10–01/11 đều báo **60001**, với thông báo tương ứng. Quay lại hai SELECT nguồn và CALL ba ngày để thấy hai đơn, biên lai và ba dòng tổng vẫn khớp.
 
 > “Procedure lặp qua từng ngày, kể cả ngày không phát sinh. Tiền máy và tiền dịch vụ được tính theo thời điểm thanh toán, hoàn dịch vụ tính theo thời điểm hoàn. Ngày 20 thu ròng là 15.000 + 52.000 − 0.”
 
@@ -94,13 +94,13 @@ Minh chứng đã lưu: [CLI](../../evidence/dbms/vscode_20261121/demo_cli.txt) 
 
 ## Hình và trang PDF đã đối chiếu
 
-Số trang in ở chân trang của PDF build ngày 29/11.
+Số trang in ở chân trang của PDF đã gộp phần sửa.
 
 | Nội dung | Hình | Trang |
 |---|---|---|
-| Q02, thực đơn | 1.16 | 24 |
+| Q02, thực đơn | 1.16 | 23 |
 | Q03, tổng hợp đơn | 1.17 | 25 |
-| Lưu đồ doanh thu | 2.16 | 46 |
-| CALL doanh thu theo ngày | 2.17 | 48 |
-| Màn hình C | 3.7 | 63 |
-| Ngày không phát sinh | D.8 | 94 |
+| Lưu đồ doanh thu | 2.16 | 47 |
+| CALL doanh thu theo ngày | 2.17 | 49 |
+| Màn hình C | 3.7 | 64 |
+| Ngày không phát sinh | D.8 | 96 |
