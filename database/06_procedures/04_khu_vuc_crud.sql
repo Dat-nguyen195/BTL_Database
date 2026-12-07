@@ -23,7 +23,7 @@ proc_label: BEGIN
         SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO = 60001, MESSAGE_TEXT = 'INVALID_INPUT: TenKhuVuc khong hop le';
     END IF;
 
-    SET vMa = TRIM(pMaKhuVuc);
+    SET vMa = UPPER(TRIM(pMaKhuVuc));
     SET vTen = TRIM(pTenKhuVuc);
 
     -- 2. Kiểm tra trùng lặp khóa chính
@@ -63,7 +63,7 @@ proc_label: BEGIN
         SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO = 60001, MESSAGE_TEXT = 'INVALID_INPUT: TenKhuVuc khong hop le';
     END IF;
 
-    SET vMa = TRIM(pMaKhuVuc);
+    SET vMa = UPPER(TRIM(pMaKhuVuc));
     SET vTen = TRIM(pTenKhuVucMoi);
 
     -- 2. Kiểm tra tồn tại
@@ -98,7 +98,7 @@ proc_label: BEGIN
         SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO = 60001, MESSAGE_TEXT = 'INVALID_INPUT: MaKhuVuc khong hop le';
     END IF;
 
-    SET vMa = TRIM(pMaKhuVuc);
+    SET vMa = UPPER(TRIM(pMaKhuVuc));
 
     -- 2. Kiểm tra tồn tại
     IF NOT EXISTS (SELECT 1 FROM `KHU_VUC` WHERE `MaKhuVuc` = vMa) THEN
