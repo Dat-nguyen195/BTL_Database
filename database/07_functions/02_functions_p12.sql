@@ -67,9 +67,9 @@ CREATE FUNCTION `fn_tong_tien_don`(
 ) RETURNS DECIMAL(18,0)
 READS SQL DATA
 BEGIN
-    DECLARE vDone INT DEFAULT 0;
-    DECLARE vSoLuong INT;
-    DECLARE vDonGiaBan DECIMAL(12,0);
+    DECLARE vDone INT DEFAULT 0; --	Cờ báo đã đọc hết món hay chưa.
+    DECLARE vSoLuong INT; -- Giữ số lượng của dòng món đang đọc.
+    DECLARE vDonGiaBan DECIMAL(12,0); -- Giữ đơn giá bán đã ghi trên dòng món đang đọc.
     DECLARE vTongTien DECIMAL(18,0) DEFAULT 0;
 
     -- Khai báo CURSOR duyệt các dòng chi tiết của đơn hàng

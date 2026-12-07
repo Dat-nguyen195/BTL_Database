@@ -140,6 +140,7 @@ async function signedIn(identity) {
     $('#order-lines-screen h2').textContent = 'Đơn của tôi';
   }
   $('#report-form [name=report]').value=user.roles.includes('QuanLy')?'revenue-daily':'stock';
+  syncReportFilters();
   await showPage();
   if (!isMemberOnly()) await refresh();
   notice('Đã đăng nhập.');
@@ -678,13 +679,152 @@ bind('#inventory-form',async data=>{
   const response=await api('/inventory-documents',payload);result('#inventory-result',response);$('#post-document-id').value=payload.MaPhieuKho;await refresh();
 });
 bind('#post-form',async data=>{result('#inventory-result',await api('/inventory-documents/'+encodeURIComponent(data.MaPhieuKho)+'/post',{}));await refresh();});
-bind('#report-form',async data=>{const query=data.report==='stock'?'':('?'+new URLSearchParams({FromDate:data.FromDate,ToDate:data.ToDate}));const response=await api('/reports/'+data.report+query);
-  if(data.report==='revenue-daily') {
-    const fields=['ThuTienMay','ThuDichVu','HoanDichVu','DoanhThuRong'];
-    $('#report-result').replaceChildren(dataTable(['Ngày',...fields.map(x=>labels[x])],response.data.map(r=>[r.Ngay,...fields.map(x=>money(r[x]))])));
-    feedback('#report-form','Đã đọc '+response.data.length+' ngày.');
-  } else result('#report-result',response);});
-$('#report-form [name=FromDate]').value='2026-10-20';$('#report-form [name=ToDate]').value='2026-10-22';
+const reportForm = $('#report-form');
+const reportResult = $('#report-result');
+const reportStatus = $('#reports > .status');
+const reportNumber = n => Number(n).toLocaleString('vi-VN');
+const reportDate = iso => iso.split('-').reverse().join('/');
+const reportTime = iso => iso ? orderTime.format(new Date(iso)) : '—';
+const reportLabels = {
+  TienGio:'Tiền giờ', DichVu:'Dịch vụ', TaiMay:'Tại máy', TaiQuay:'Tại quầy',
+  TruVi:'Trừ ví', TienMat:'Tiền mặt', ChuyenKhoan:'Chuyển khoản',
+  DangKinhDoanh:'Đang bán', NgungKinhDoanh:'Ngừng bán'
+};
+const reportLabel = key => reportLabels[key] ?? key;
+function reportBadge(text, tone) {
+  const badge = document.createElement('span');
+  badge.className = 'report-badge';
+  badge.dataset.tone = tone;
+  badge.textContent = text;
+  return badge;
+}
+const reportColumns = {
+  stock: [
+    ['MaDichVu','Mã dịch vụ'], ['TenDichVu','Dịch vụ'], ['TenNhomDV','Nhóm'],
+    ['SoLuongTon','Tồn kho', n => Number(n) ? reportNumber(n) : reportBadge('0 · Hết hàng', 'warning')],
+    ['TenDonVi','Đơn vị'], ['GiaBanHienHanh','Giá bán',money],
+    ['TrangThaiKinhDoanh','Kinh doanh', state => reportBadge(reportLabel(state), state === 'DangKinhDoanh' ? 'normal' : 'muted')]
+  ],
+  'revenue-daily': [
+    ['Ngay','Ngày',reportDate],
+    ...['ThuTienMay','ThuDichVu','HoanDichVu','DoanhThuRong'].map(key => [key,labels[key],money])
+  ],
+  revenue: [
+    ['Ngay','Ngày',reportDate], ['LoaiDoanhThu','Nguồn thu',reportLabel],
+    ['Kenh','Kênh',reportLabel], ['HinhThucThanhToan','Thanh toán',reportLabel],
+    ['SoGiaoDich','Số giao dịch',reportNumber], ['TongTien','Số tiền',money]
+  ],
+  'inventory-reconciliation': [
+    ['MaDichVu','Mã dịch vụ'], ['TenDichVu','Dịch vụ'],
+    ...['TonHienTai','TongNhap','TongXuatHuy','TongBan','ChenhLechKiemKe','BienDongRong'].map(key => [key,labels[key],reportNumber])
+  ],
+  shifts: [
+    ['MaNhanVien','Mã nhân viên'], ['NhanVien','Họ và tên'], ['MaCa','Mã ca'], ['TenCa','Tên ca'],
+    ['ThoiDiemBatDau','Bắt đầu',reportTime], ['ThoiDiemKetThuc','Kết thúc',reportTime],
+    ['MaKhuVuc','Mã khu vực'], ['TenKhuVuc','Khu vực'], ['GhiChuNhiemVu','Ghi chú'],
+    ['ChongGio','Chồng giờ', value => value ? reportBadge('Có','warning') : 'Không']
+  ]
+};
+
+function syncReportFilters() {
+  const stock = reportForm.elements.report.value === 'stock';
+  reportForm.querySelector('.report-range').hidden = stock;
+  reportForm.elements.FromDate.disabled = stock;
+  reportForm.elements.ToDate.disabled = stock;
+}
+
+function reportMessage(text) {
+  const message = document.createElement('p');
+  message.className = 'report-empty';
+  message.textContent = text;
+  reportResult.replaceChildren(message);
+}
+
+function renderReport(filters, data) {
+  const {report, FromDate, ToDate} = filters;
+  const rows = report === 'revenue' ? data.ChiTiet : data;
+  const title = document.createElement('h3');
+  title.id = 'report-title';
+  title.textContent = reportForm.elements.report.selectedOptions[0].textContent;
+  const context = document.createElement('small');
+  context.textContent = report === 'stock' ? 'Tồn hiện tại' : `${reportDate(FromDate)} – ${reportDate(ToDate)}`;
+  const heading = document.createElement('div');
+  heading.className = 'report-heading';
+  heading.append(title, context);
+
+  if (!rows.length) {
+    reportMessage('Không có dữ liệu cho báo cáo này.');
+    reportResult.prepend(heading);
+    return;
+  }
+
+  const metrics = document.createElement('dl');
+  metrics.className = 'report-metrics';
+  const summary = report === 'stock' ? [
+    ['Mặt hàng', reportNumber(rows.length)],
+    ['Còn hàng', reportNumber(rows.filter(row => Number(row.SoLuongTon) > 0).length)],
+    ['Hết hàng', reportNumber(rows.filter(row => Number(row.SoLuongTon) === 0).length)]
+  ] : report === 'revenue' ? [['Tổng doanh thu', money(data.TongDoanhThu)]] : [];
+  for (const [label, value] of summary) {
+    const metric = document.createElement('div');
+    const term = document.createElement('dt');
+    const amount = document.createElement('dd');
+    term.textContent = label;
+    amount.textContent = value;
+    metric.append(term, amount);
+    metrics.append(metric);
+  }
+
+  const columns = reportColumns[report];
+  const table = dataTable(columns.map(([, title]) => title), rows.map(row => {
+    const cells = report === 'shifts' ? {...row, NhanVien: [row.Ho, row.TenDem, row.Ten].filter(Boolean).join(' ')} : row;
+    return columns.map(([key, , format]) => {
+      const value = cells[key];
+      return value == null || value === '' ? '—' : format ? format(value) : value;
+    });
+  }));
+  columns.forEach(([, , format], index) => {
+    table.tHead.rows[0].cells[index].scope = 'col';
+    if (format === money || format === reportNumber || columns[index][0] === 'SoLuongTon') {
+      for (const row of table.rows) row.cells[index].classList.add('money');
+    }
+  });
+  const tableRegion = document.createElement('div');
+  tableRegion.className = 'scroll-table report-table';
+  tableRegion.tabIndex = 0;
+  tableRegion.setAttribute('role', 'region');
+  tableRegion.setAttribute('aria-labelledby', title.id);
+  tableRegion.append(table);
+  reportResult.replaceChildren(heading, ...summary.length ? [metrics] : [], tableRegion);
+}
+
+let reportSelection = 0;
+reportForm.addEventListener('change', () => {
+  ++reportSelection;
+  syncReportFilters();
+  reportStatus.textContent = '';
+  reportMessage('Bấm Xem báo cáo để tải dữ liệu.');
+});
+bind('#report-form', async filters => {
+  const selection = reportSelection;
+  const {report, FromDate, ToDate} = filters;
+  const query = new URLSearchParams(report === 'stock' ? {} : {FromDate, ToDate});
+  const paginated = ['stock', 'inventory-reconciliation', 'shifts'].includes(report);
+  if (paginated) query.set('pageSize', '100');
+  const path = '/reports/' + report + '?' + query;
+  reportMessage('Đang tải báo cáo…');
+  reportStatus.textContent = '';
+  try {
+    const data = paginated ? await readCollection(path) : (await api(path)).data;
+    if (selection === reportSelection) renderReport(filters, data);
+  } catch (error) {
+    if (selection !== reportSelection) return;
+    reportResult.replaceChildren();
+    throw error;
+  }
+});
+reportForm.elements.FromDate.value = '2026-10-20';
+reportForm.elements.ToDate.value = '2026-10-22';
 run(async()=>{try {await signedIn((await api('/auth/me')).data);}catch(error){if(!error.message.startsWith('UNAUTHENTICATED'))throw error;}});
 
 run(async () => {

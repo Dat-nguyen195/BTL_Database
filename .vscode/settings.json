@@ -42,6 +42,21 @@
       "name": "BTL2 Lab",
       "database": "quan_net_btl2_vscode",
       "username": "quan_net_vscode_app"
+    },
+    {
+      "mysqlOptions": {
+        "authProtocol": "default",
+        "enableSsl": "Disabled"
+      },
+      "ssh": "Disabled",
+      "previewLimit": 50,
+      "server": "127.0.0.1",
+      "port": 13317,
+      "driver": "MySQL",
+      "name": "BTL2 Lab - Demo",
+      "database": "quan_net_btl2_vscode",
+      "username": "quan_net_vscode_lab",
+      "askForPassword": true
     }
   ]
 }

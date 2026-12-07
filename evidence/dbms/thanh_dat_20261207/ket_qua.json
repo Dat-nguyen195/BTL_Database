@@ -1,0 +1,162 @@
+{
+  "web_tao": [
+    {
+      "MaDonHang": "O7ABD772A764BF59683F",
+      "TongTien": "15000",
+      "MaDichVu": "DV01",
+      "SoLuong": 1,
+      "DonGiaBan": "15000",
+      "ThanhTien": "15000",
+      "TrangThaiPhucVu": "MoiDat",
+      "TrangThaiThanhToan": "ChuaThanhToan"
+    }
+  ],
+  "web_them": [
+    {
+      "MaDonHang": "O7ABD772A764BF59683F",
+      "TongTien": "39000",
+      "MaDichVu": "DV01",
+      "SoLuong": 1,
+      "DonGiaBan": "15000",
+      "ThanhTien": "15000",
+      "TrangThaiPhucVu": "MoiDat",
+      "TrangThaiThanhToan": "ChuaThanhToan"
+    },
+    {
+      "MaDonHang": "O7ABD772A764BF59683F",
+      "TongTien": "39000",
+      "MaDichVu": "DV02",
+      "SoLuong": 2,
+      "DonGiaBan": "12000",
+      "ThanhTien": "24000",
+      "TrangThaiPhucVu": "MoiDat",
+      "TrangThaiThanhToan": "ChuaThanhToan"
+    }
+  ],
+  "web_sua": [
+    {
+      "MaDonHang": "O7ABD772A764BF59683F",
+      "TongTien": "27000",
+      "MaDichVu": "DV01",
+      "SoLuong": 1,
+      "DonGiaBan": "15000",
+      "ThanhTien": "15000",
+      "TrangThaiPhucVu": "MoiDat",
+      "TrangThaiThanhToan": "ChuaThanhToan"
+    },
+    {
+      "MaDonHang": "O7ABD772A764BF59683F",
+      "TongTien": "27000",
+      "MaDichVu": "DV02",
+      "SoLuong": 1,
+      "DonGiaBan": "12000",
+      "ThanhTien": "12000",
+      "TrangThaiPhucVu": "MoiDat",
+      "TrangThaiThanhToan": "ChuaThanhToan"
+    }
+  ],
+  "web_xoa": [
+    {
+      "MaDonHang": "O7ABD772A764BF59683F",
+      "TongTien": "15000",
+      "MaDichVu": "DV01",
+      "SoLuong": 1,
+      "DonGiaBan": "15000",
+      "ThanhTien": "15000",
+      "TrangThaiPhucVu": "MoiDat",
+      "TrangThaiThanhToan": "ChuaThanhToan"
+    }
+  ],
+  "web_tiep_nhan": [
+    {
+      "MaDonHang": "O7ABD772A764BF59683F",
+      "TongTien": "15000",
+      "MaDichVu": "DV01",
+      "SoLuong": 1,
+      "DonGiaBan": "15000",
+      "ThanhTien": "15000",
+      "TrangThaiPhucVu": "DaTiepNhan",
+      "TrangThaiThanhToan": "ChuaThanhToan"
+    }
+  ],
+  "t2": [
+    {
+      "Buoc": "1",
+      "ThaoTac": "Tạo đầu đơn",
+      "MaThu": "T26b9d28bdf23b11f1b0",
+      "TongTien": "0",
+      "SoDongMon": "0",
+      "SoLuongDV01": null,
+      "DonGiaBan": null,
+      "ThanhTien": null
+    },
+    {
+      "Buoc": "2",
+      "ThaoTac": "Thêm DV01 × 2",
+      "MaThu": "T26b9d28bdf23b11f1b0",
+      "TongTien": "30000",
+      "SoDongMon": "1",
+      "SoLuongDV01": "2",
+      "DonGiaBan": "15000",
+      "ThanhTien": "30000"
+    },
+    {
+      "Buoc": "3",
+      "ThaoTac": "Sửa DV01 thành 3",
+      "MaThu": "T26b9d28bdf23b11f1b0",
+      "TongTien": "45000",
+      "SoDongMon": "1",
+      "SoLuongDV01": "3",
+      "DonGiaBan": "15000",
+      "ThanhTien": "45000"
+    },
+    {
+      "Buoc": "4",
+      "ThaoTac": "Xóa dòng DV01",
+      "MaThu": "T26b9d28bdf23b11f1b0",
+      "TongTien": "0",
+      "SoDongMon": "0",
+      "SoLuongDV01": null,
+      "DonGiaBan": null,
+      "ThanhTien": null
+    },
+    {
+      "Buoc": "5",
+      "ThaoTac": "Sau ROLLBACK",
+      "MaThu": "T26b9d28bdf23b11f1b0",
+      "TongTien": null,
+      "SoDongMon": "0",
+      "SoLuongDV01": null,
+      "DonGiaBan": null,
+      "ThanhTien": null
+    }
+  ],
+  "routines": [
+    {
+      "ROUTINE_NAME": "sp_bao_cao_doanh_thu_ngay",
+      "ROUTINE_TYPE": "PROCEDURE"
+    },
+    {
+      "ROUTINE_NAME": "sp_bao_cao_ton_dich_vu",
+      "ROUTINE_TYPE": "PROCEDURE"
+    },
+    {
+      "ROUTINE_NAME": "fn_tong_chi_vi_rong",
+      "ROUTINE_TYPE": "FUNCTION"
+    },
+    {
+      "ROUTINE_NAME": "fn_tong_tien_don",
+      "ROUTINE_TYPE": "FUNCTION"
+    }
+  ],
+  "trigger_catalog": [
+    "tr_bien_lai_tien_may_delete\tBEFORE\tDELETE",
+    "tr_bien_lai_tien_may_update\tBEFORE\tUPDATE",
+    "tr_chi_tiet_goi_dich_vu_after_delete\tAFTER\tDELETE",
+    "tr_chi_tiet_goi_dich_vu_after_insert\tAFTER\tINSERT",
+    "tr_chi_tiet_goi_dich_vu_after_update\tAFTER\tUPDATE",
+    "tr_chi_tiet_goi_dich_vu_delete\tBEFORE\tDELETE",
+    "tr_chi_tiet_goi_dich_vu_insert\tBEFORE\tINSERT",
+    "tr_chi_tiet_goi_dich_vu_update\tBEFORE\tUPDATE"
+  ]
+}

@@ -1,5 +1,7 @@
 # Hướng dẫn demo cá nhân · Nguyễn Thành Đạt (2410709)
 
+**Để chạy trên lớp, bắt đầu ở [mục C](#c-chạy-demo-và-đối-chiếu).** Chọn cách chụp từng hình nếu giảng viên muốn xem từng thao tác. [Ảnh và kết quả đã chạy trên SQLTools và Chrome](../../evidence/dbms/thanh_dat_20261207/README.md)
+
 ## A. Phần được giao và các tệp liên quan
 
 Đầu đơn lưu thông tin chung và tổng tiền; chi tiết lưu từng món. Trigger là đoạn SQL tự chạy khi bảng thay đổi. Hàm trả về một giá trị. Giao dịch là nhóm thao tác có thể cùng lưu hoặc cùng hoàn tác (rollback).
@@ -12,9 +14,9 @@ Phần của Đạt trả lời một câu hỏi xuyên suốt: **Khi thu ngân 
 
 | Mã mục | Nhiệm vụ được giao | Nguồn | Kết quả cần chứng minh |
 |---|---|---|---|
-| 2.2.b và Demo | Hiện thực và demo T2 cập nhật tổng tiền đầu đơn | [AFTER trigger](../../database/08_triggers/03_order_detail_triggers.sql), [ca đúng](../../database/demo/06_trigger_t2.sql), [ca sai](../../database/demo/06b_trigger_t2_sai.sql) | Tổng 0 → 30.000 → 45.000 → 0, rollback xóa đơn thử. Đơn đã tiếp nhận báo 60011 |
+| 2.2.b và Demo | Hiện thực và demo T2 cập nhật tổng tiền đầu đơn | [AFTER trigger](../../database/08_triggers/03_order_detail_triggers.sql), [ca đúng cho SQLTools](../../database/demo/06c_t2_trinh_bay.sql), [ca sai](../../database/demo/06b_trigger_t2_sai.sql) | Tổng 0 → 30.000 → 45.000 → 0, rollback xóa đơn thử. Đơn đã tiếp nhận báo 60011 |
 | 2.4.b và Demo | Hiện thực và demo hàm tính tổng đơn | [Nguồn hàm](../../database/07_functions/02_functions_p12.sql), [08_ham.sql](../../database/demo/08_ham.sql) | 52.000 cho đơn có thật, NULL cho mã không tồn tại |
-| Phần 3, YC 2 | Phụ trách màn hình B – Chi tiết đơn dịch vụ | [SQL đối chiếu](../../database/demo/09_web_doi_chieu.sql) | Tổng 15.000 → 39.000 → 27.000 → 15.000 trên web và MySQL |
+| Phần 3, YC 2 | Phụ trách màn hình B – Chi tiết đơn dịch vụ | [SQL đối chiếu](../../database/demo/09b_web_chi_tiet_don.sql) | Tổng 15.000 → 39.000 → 27.000 → 15.000 trên web và MySQL |
 | Thêm 1 | Kiểm thử giao dịch trên MySQL | [Ca ví](../../tests/integration/test_boundary_regressions.py) | Ví 100.000 giữ 90.000, trả đơn 15.000 nhận 409, số dư giữ nguyên |
 | Thêm 2 | Lưu đồ TikZ của Phần 2 | [Nguồn hình](../report/latex/diagrams/) | Chỉ nhánh hợp lệ và nhánh 60001 trong lưu đồ doanh thu |
 | Thêm 3 | Bộ đo chỉ mục có thể chạy lại | [Script](../../scripts/benchmark_five_indexes.py) · [Kết quả](../../evidence/queries/five_index_benchmark_20261129.json) | 30.000 hàng mỗi bảng, 10 lượt mỗi pha; năm cặp khớp hash |
@@ -31,49 +33,43 @@ Phần của Đạt trả lời một câu hỏi xuyên suốt: **Khi thu ngân 
 
 ## C. Chạy demo và đối chiếu
 
-Mở [hướng dẫn cài đặt và SQLTools](Huong_dan_demo_MySQL_SQLTools.md) nếu máy chưa có schema luyện tập. Khi chạy một câu, chọn đúng kết nối, bôi đen từ đầu câu đến dấu chấm phẩy rồi chọn **Run Selected Query**. Số trang ở mỗi ca là số in ở chân trang PDF.
-
-
-1. Cài sẵn schema, seed, routine, trigger và tài khoản theo [hướng dẫn MySQL của nhóm, mục 1–3](Huong_dan_demo_MySQL_SQLTools.md). Nếu đã có schema đúng thì chuyển thẳng sang kiểm tra. Chuẩn bị web theo mục 5 của cùng tài liệu để trình diễn màn hình B.
-2. Trong SQLTools, chọn kết nối **BTL2 lab** (`quan_net_vscode_lab`) cho phần ghi trực tiếp. **BTL2 runtime** (`quan_net_vscode_app`) dùng để đọc và để web gọi thủ tục. Cả hai phải trỏ cùng host, cổng và schema. Cổng 3306 thường dùng cho MySQL cài trên Ubuntu, 13317 là ví dụ khi dùng container. Dùng cổng thực tế trong cấu hình của máy.
-3. Mở sẵn bốn tab [06_trigger_t2.sql](../../database/demo/06_trigger_t2.sql), [06b_trigger_t2_sai.sql](../../database/demo/06b_trigger_t2_sai.sql), [08_ham.sql](../../database/demo/08_ham.sql), [09_web_doi_chieu.sql](../../database/demo/09_web_doi_chieu.sql). Để chạy một câu trong SQLTools, bôi đen **cả câu**, dùng **Run Selected Query** (mặc định Ctrl+E rồi Ctrl+E).
-4. Chạy lần lượt các câu dưới đây. Nếu dữ liệu lệch kỳ vọng, kiểm tra lại kết nối và seed trước khi trình bày.
+Trong SQLTools chọn kết nối **BTL2 Lab - Demo** của bạn. Bôi đen từng vùng được chỉ dưới đây và chọn **Run Selected Query**. Kiểm tra kết nối bằng một câu riêng.
 
 ```sql
-SELECT VERSION(), DATABASE(), CURRENT_USER(), @@port;
-SELECT MaDonHang, TrangThaiPhucVu, TrangThaiThanhToan, TongTien
-FROM DON_GOI_DICH_VU WHERE MaDonHang = 'DH_P12_01';
-SELECT COUNT(*) AS DonThuDangTonTai
-FROM DON_GOI_DICH_VU WHERE MaDonHang = 'DH_SQL_T2';
+SELECT CURRENT_USER() AS TaiKhoan, DATABASE() AS TenDatabase;
 ```
 
-Kỳ vọng: đúng schema luyện tập (mặc định `quan_net_btl2_vscode`), đơn mẫu ở trạng thái `DaTiepNhan`, `DaThanhToan`, tổng **52.000 đồng**. Mã dùng cho giao dịch thử `DH_SQL_T2` có số đếm **0**. Khi chạy qua Docker, `@@port` có thể trả cổng nội bộ 3306 dù kết nối từ VS Code qua cổng host 13317.
+Cần thấy `quan_net_vscode_lab@%` và `quan_net_btl2_vscode`. Hai kết nối lab và app có thể mở song song. Web tiếp tục dùng tài khoản app trong `.env`. Nếu MySQL trên laptop đang tắt, mở Terminal chạy `docker start btl2-vscode-mysql`, sau đó kết nối lại trong SQLTools.
 
-### T2 · §2.2.2, PDF
+### T2 · §2.2.2, trang 42–45
 
-**Mở đầu:** “Em lưu tổng tiền trong bảng đầu đơn để màn hình thu ngân đọc được ngay. Giá bán và số lượng từng món nằm ở bảng chi tiết. Em sẽ chỉ sửa bảng chi tiết rồi đọc cả hai bảng để kiểm tra MySQL đã cập nhật đầu đơn.”
+**Trình bày nhanh.** Mở [06c_t2_trinh_bay.sql](../../database/demo/06c_t2_trinh_bay.sql) trên kết nối lab mới. Làm hai lượt trong cùng tab SQL.
 
-**Kiểm tra trước T2.** Trên lab chạy SELECT DV01 và SELECT đơn DH_SQL_T2. Cần thấy giá 15000 và 0 dòng đơn thử. Nếu có đơn, kiểm tra bằng kết nối độc lập để phân biệt dữ liệu chưa commit trên phiên hiện tại. Rollback giao dịch thử của chính mình khi còn mở. Giữ dữ liệu chưa rõ nguồn, dùng schema luyện tập mới khi cần.
+1. Bôi đen **dòng 3–27**, chạy một lần. Khối A tạo một mã thử riêng, thực hiện thêm, sửa, xóa và ghi nhận số liệu trong phiên trước khi hoàn tác. Chuyển sang bước 2 sau khi lượt chạy kết thúc.
+2. Bôi đen **dòng 30–44**, chạy một lần. Bảng của khối B có năm dòng. Đọc cột `TongTien` lần lượt **0 → 30.000 → 45.000 → 0 → NULL** và cột `SoDongMon` **0 → 1 → 1 → 0 → 0**. Dòng thứ tư vẫn còn đầu đơn. Ở dòng cuối, `ROLLBACK` đã hoàn tác cả việc tạo đầu đơn.
 
-**Ca hợp lệ.** Trong **BTL2 lab**, mở [06_trigger_t2.sql](../../database/demo/06_trigger_t2.sql). Bôi đen toàn bộ từ START TRANSACTION tới hết hai SELECT sau ROLLBACK, chạy **Run Selected Query một lần**. Mở lần lượt các tab đầu đơn và chi tiết. Nếu driver không gửi được nguyên khối, chạy tệp qua mysql một phiên như mục 4 của hướng dẫn chung, nhập mật khẩu lab.
+**Chụp từng hình giống báo cáo.** Cũng dùng file 06c. Bắt đầu lượt mới ở dòng 3. Trong mỗi hàng của bảng dưới, bôi đen vùng thao tác và chạy. Sau đó bôi đen riêng câu đọc ghi ở cột tiếp theo và chạy **trước khi chuyển sang hàng kế tiếp**. Các câu đọc có sẵn ở cuối chính file 06c.
 
-| Dừng ở kết quả | Chỉ cho giảng viên xem | Giải thích |
-|---|---|---|
-| Tạo đầu đơn thử | `DH_SQL_T2`, tổng 0, chưa có dòng | Trạng thái ban đầu là `MoiDat`. |
-| INSERT DV01, 2 × 15.000 | Dòng có thành tiền 30.000; đầu đơn 30.000 | AFTER INSERT cộng giá trị dòng mới. |
-| UPDATE số lượng từ 2 lên 3 | Dòng thành 45.000; đầu đơn 45.000 | Chênh lệch là 15.000. Cộng toàn bộ 45.000 lần nữa sẽ cho kết quả sai 75.000. |
-| DELETE DV01 | Hết dòng; đầu đơn về 0 | AFTER DELETE trừ 45.000 theo giá trị cũ. |
-| ROLLBACK | Hai SELECT cuối đều không còn bản ghi của mã thử | Giao dịch bao gồm cả bước tạo đầu đơn. Có thể chạy lại file. |
+| Hình | Vùng thao tác | Câu đọc | Chỉ vào đâu khi báo cáo |
+|---|---|---|---|
+| C.11 | 3–4 | 51–53 | DV01 giá 15.000 và mã đơn thử có số đếm 0. |
+| 2.12, C.12 | 5–9 | 47–48 | Có một đầu đơn mới, tổng bằng 0. |
+| 2.13, C.13 | 11–14 | 47–48 | Thêm hai DV01 giá 15.000. Trigger cộng 30.000 vào đầu đơn. |
+| C.14 | 16–19 | 47–48 | Sửa số lượng từ 2 lên 3. Tổng tăng thêm 15.000 và đạt 45.000. |
+| C.15 | 21–23 | 47–48 | Xóa dòng DV01. Vẫn thấy mã đơn với tổng 0. |
+| C.16 | 25–27 | 47–48 | Lúc này **No data** là kết quả cần chụp. Giao dịch thử đã hoàn tác. |
 
-Trong file, chỉ vào câu UPDATE số lượng và SELECT đầu đơn sau nó. Toàn bộ giao dịch chạy trên **một kết nối** nên các SELECT thấy dữ liệu trước rollback. Tab SQLTools độc lập không thấy đơn chưa commit. Nếu dừng giữa chừng trong một phiên tương tác còn mở, chạy ROLLBACK trên đúng phiên đó. Mở [ba AFTER trigger](../../database/08_triggers/03_order_detail_triggers.sql) nếu được hỏi về công thức.
+Giữ cùng kết nối suốt lượt. Nếu mất kết nối, kết nối lại và bắt đầu ở dòng 3. Nếu cần dừng khi giao dịch thử còn mở, chạy riêng `ROLLBACK;` trên chính phiên thử đó. File gốc [06_trigger_t2.sql](../../database/demo/06_trigger_t2.sql) dùng mã đơn cố định. Khi thử nguyên tệp trong SQLTools 0.28.6, các tab trung gian có thể hiện trống. File 06c dùng câu đọc riêng và tạo mã mới ở mỗi lượt.
 
-**Ca bị chặn.** Chuyển lại **BTL2 lab** trong SQLTools, mở file `06b`. Chạy hai SELECT đầu để ghi nhận đơn mẫu 52.000 và ba dòng DV01, DV02, DV03. Sau đó bôi đen và chạy **riêng từng câu** INSERT DV04, UPDATE DV01, DELETE DV01. Đặc biệt, chọn **riêng dòng 7** để thử đổi DV01 từ 1 lên 2. Sau **mỗi** lỗi, chọn hai SELECT cuối (dòng 10–11): DV01 vẫn có số lượng **1**, thành tiền **15.000**. Cả ba lần đều phải báo `IMMUTABLE_DOCUMENT` (mã MySQL **60011**); ba dòng và tổng vẫn như ban đầu. Đừng chạy cả file ca sai thành một lượt vì client có thể dừng ở lỗi đầu tiên.
+**Đơn đã khóa · Hình 2.14 và C.17–C.23.** Mở [06b_trigger_t2_sai.sql](../../database/demo/06b_trigger_t2_sai.sql) bằng lab. Mỗi dòng sau là một lần **Run Selected Query**.
 
-**Câu giải thích cần nhớ:** “Các BEFORE trigger kiểm tra trạng thái phục vụ. Đơn mẫu đã tiếp nhận nên MySQL từ chối ngay cả khi ghi trực tiếp bằng tài khoản lab. Các AFTER trigger duy trì tổng khi thao tác hợp lệ. Ở luồng web, service và thủ tục còn kiểm tra cả trạng thái thanh toán.” Có thể mở [nguồn trigger bảo vệ](../../database/08_triggers/01_history.sql) và [thủ tục sửa chi tiết](../../database/06_procedures/06_edit_order_lines.sql) để đối chiếu vị trí kiểm tra.
+1. Chạy **dòng 3**, thấy `DH_P12_01`, `DaTiepNhan`, `DaThanhToan`, tổng **52.000**. Chạy **dòng 4**, thấy ba món DV01, DV02, DV03. Nếu trạng thái hoặc dữ liệu khác, kiểm tra lại schema và seed trước khi thử ghi.
+2. Chạy riêng **dòng 6**, rồi **dòng 7**, rồi **dòng 8**. Mỗi thao tác bị MySQL từ chối với `IMMUTABLE_DOCUMENT` (60011). Chụp lỗi **dòng 7** cho Hình 2.14. Nếu thấy `UPDATE command denied`, kiểm tra lại tài khoản ở đầu mục C.
+3. Chạy **dòng 11** để chụp C.22, rồi **dòng 10** để chụp C.23. DV01 vẫn có số lượng 1, thành tiền 15.000, và tổng đơn vẫn 52.000. Khi nói, phân biệt trigger BEFORE chặn sửa đơn đã tiếp nhận và trigger AFTER cập nhật tổng trên đơn cho phép sửa.
 
 ### Hàm fn_tong_tien_don · §2.4.2, PDF
 
-Trong SQLTools, dùng kết nối runtime hoặc lab. Mở `08_ham.sql`, chạy **hai câu SELECT cuối**. Câu thứ nhất hiển thị chi tiết đơn mẫu. Hãy chỉ vào **đơn giá bán đã lưu trên dòng** và tự cộng trước khi chạy câu gọi hàm.
+Trong SQLTools, dùng kết nối runtime hoặc lab. Mở `08_ham.sql`, chạy **riêng dòng 5** rồi **bôi đen và chạy dòng 6–7**. Câu thứ nhất hiển thị chi tiết đơn mẫu. Hãy chỉ vào **đơn giá bán đã lưu trên dòng** và tự cộng trước khi chạy câu gọi hàm.
 
 | Dòng | Số lượng × đơn giá bán | Thành tiền |
 |---|---:|---:|
@@ -90,21 +86,13 @@ SELECT MaDonHang, TongTien AS TongLuuTrenDauDon,
 FROM DON_GOI_DICH_VU WHERE MaDonHang = 'DH_P12_01';
 ```
 
-**Xem trực tiếp trường hợp trả 0.** Trên **lab**, mở file 06 ở một tab thử. Chọn từ START TRANSACTION đến SELECT chi tiết đầu tiên (trước INSERT DV01). Sao chép vào tab SQL mới rồi nối ba câu dưới đây. Chỉ chạy khi DH_SQL_T2 chưa tồn tại. Bôi đen và chạy **cả khối một lượt**:
-
-```sql
-SELECT fn_tong_tien_don('DH_SQL_T2') AS TongDonRong;
-ROLLBACK;
-SELECT COUNT(*) AS ConLai FROM DON_GOI_DICH_VU WHERE MaDonHang='DH_SQL_T2';
-```
-
-Khi đầu đơn còn tồn tại, tab TongDonRong trả **0**. Sau hoàn tác, tab ConLai bằng **0 hàng được đếm**. Để minh họa mã thiếu, quay lại câu gọi hàm với DH_NONE trong file 08 và đọc ô **NULL**. Dùng Hình 2.23 PDF để chỉ ba dòng của đơn có tổng 52.000.
+Muốn thử thêm trường hợp đầu đơn rỗng, chạy đến dòng 9 ở lượt chụp từng hình của 06c. Trên cùng kết nối, chạy riêng `SELECT fn_tong_tien_don(@ma_t2) AS TongDonRong;` khi đầu đơn còn tồn tại. Kết quả mong đợi là 0. Tiếp tục từ dòng 11 hoặc hoàn tác lượt thử.
 
 ### Màn hình B · §3.2.2, PDF
 
 1. **Mở web cho ca này.** Trong VS Code mở bản luyện tập, kiểm tra `.env` ở thư mục gốc: `DB_HOST` và `DB_PORT` trùng SQLTools, `DB_NAME=quan_net_btl2_vscode`, `DB_USER=quan_net_vscode_app`, `DB_PASSWORD` là mật khẩu **runtime**. Chọn **Run and Debug → BTL2: Chạy web (schema đã cài) → F5**. Nếu vừa đổi .env, dừng rồi chạy lại. Mở địa chỉ Flask in trong terminal (mặc định `http://127.0.0.1:5000`), đăng nhập web bằng `admin` / `MatKhau123!`. Trong SQLTools runtime, chạy `SELECT DATABASE(), CURRENT_USER();` và so với cấu hình vừa mở. Dùng mã hoặc kỳ báo cáo bên dưới để đối chiếu cả kết quả web và SQL. [Cài Python và chuẩn bị .env lần đầu](Huong_dan_demo_MySQL_SQLTools.md#5-chạy-web-bằng-nút-vs-code-và-đối-chiếu-abc).
-2. Ở **Đặt dịch vụ**, chọn kênh **Tại quầy** (web tự bỏ liên kết phiên), chọn **DV01**, nhập **1** rồi bấm **Tạo đơn**. Giao diện tự mở chi tiết và điền mã đơn vừa tạo. Dùng mã hiển thị này thay cả hai chỗ `MA_DON_TU_WEB` trong hai SELECT phần B của file `09`, chạy bằng SQLTools runtime.
-3. Chi tiết đơn mới đã mở. Để mở lại đơn cũ, chọn hoặc nhập mã rồi bấm **Đọc đơn**. Làm lần lượt các bước dưới. Sau mỗi thao tác, chạy hai SELECT trong file `09` để đối chiếu đầu đơn và dòng chi tiết đã ghi nhận.
+2. Ở **Đặt dịch vụ**, chọn kênh **Tại quầy** (web tự bỏ liên kết phiên), chọn **DV01**, nhập **1** rồi bấm **Tạo đơn**. Giao diện tự mở chi tiết và điền mã đơn vừa tạo. Chép mã này vào chỗ `MA_DON_TU_WEB` trong [09b_web_chi_tiet_don.sql](../../database/demo/09b_web_chi_tiet_don.sql), giữ dấu nháy đơn. Chạy câu SELECT trên kết nối app.
+3. Chi tiết đơn mới đã mở. Để mở lại đơn cũ, chọn hoặc nhập mã rồi bấm **Đọc đơn**. Làm lần lượt các bước dưới. Sau mỗi thao tác, chạy lại câu SELECT của 09b. Dừng ở 27.000 để chụp web. Muốn chụp đúng bố cục D.3 và D.4, điền cùng mã vào hai câu phần B của [09_web_doi_chieu.sql](../../database/demo/09_web_doi_chieu.sql), rồi chạy riêng từng câu.
 
 | Thao tác web | Tổng phải thấy trên web và MySQL |
 |---|---:|
@@ -114,9 +102,9 @@ Khi đầu đơn còn tồn tại, tab TongDonRong trả **0**. Sau hoàn tác, 
 | Chọn DV02 → **Xóa dòng** | 15.000 |
 | Ngay trong **Chi tiết đơn dịch vụ → Xử lý đơn**, kiểm tra mã đã điền rồi bấm **Tiếp nhận đơn** | Nút sửa bị khóa và có lý do. API sửa trả 409 INVALID_STATE. Vẫn còn DV01, tổng 15.000 |
 
-**Lời trình bày phần kiến trúc:** “Trình duyệt gửi POST, PATCH hoặc DELETE đến route `edit_order_line`. Service `edit_line` kiểm tra vai trò, khóa đầu đơn và kiểm tra trạng thái rồi gọi `sp_sua_chi_tiet_don`. Thao tác chi tiết kích hoạt T2 trong cùng giao dịch. Em đọc lại cả hai bảng qua SQLTools để đối chiếu.” Nếu web chặn sau khi tiếp nhận, lỗi có thể xuất phát từ service trước khi tới trigger. Ca SQL trực tiếp trong file 06 chứng minh lớp bảo vệ tại DB.
+**Lời trình bày phần kiến trúc:** “Trình duyệt gửi POST, PATCH hoặc DELETE đến route `edit_order_line`. Service `edit_line` kiểm tra vai trò, khóa đầu đơn và kiểm tra trạng thái rồi gọi `sp_sua_chi_tiet_don`. Thao tác chi tiết kích hoạt T2 trong cùng giao dịch. Em đọc lại cả hai bảng qua SQLTools để đối chiếu.” Nếu web chặn sau khi tiếp nhận, lỗi có thể xuất phát từ service trước khi tới trigger. Ca SQL trực tiếp trong file 06b chứng minh lớp bảo vệ tại DB.
 
-**Bàn giao chung:** xác nhận `DH_SQL_T2` đã mất sau rollback, `DH_P12_01` vẫn nguyên ba dòng và 52.000 đồng. Ca web tạo một đơn riêng; báo mã đó cho người sau và bấm **Đơn mới** trước lượt tập kế tiếp. Dùng một mã mới cho mỗi lượt, giữ nguyên hai đơn seed mà phần doanh thu sử dụng.
+**Bàn giao chung:** xác nhận mã thử của lượt 06c đã mất sau rollback, `DH_P12_01` vẫn nguyên ba dòng và 52.000 đồng. Ca web tạo một đơn riêng; báo mã đó cho người sau và bấm **Đơn mới** trước lượt tập kế tiếp. Dùng một mã mới cho mỗi lượt, giữ nguyên hai đơn seed mà phần doanh thu sử dụng.
 
 ### Thêm 1–4 · PDF
 
@@ -142,8 +130,8 @@ apps/backend/.venv/bin/python -m pytest -q \
 
 ## D. Kịch bản nói và vấn đáp
 
-- **6–8 phút:** 3 phút T2 đúng/sai, 1–2 phút hàm, 2 phút mở route/service và đối chiếu test. Dành lượt cuối cho màn hình B và so lại hai bảng trong file 09.
-- **3 phút:** chạy nguyên file 06, thử một UPDATE bị chặn trong 06b và đọc lại tổng, rồi chạy hai SELECT cuối của file 08. Kết bằng một câu về đường đi từ Flask tới MySQL.
+- **6–8 phút:** 3 phút T2 đúng/sai, 1–2 phút hàm, 2 phút mở route/service và đối chiếu test. Dành lượt cuối cho màn hình B và đối chiếu đơn web bằng file 09b.
+- **3 phút:** chạy khối A rồi khối B trong file 06c, thử một UPDATE bị chặn trong 06b và đọc lại tổng, rồi chạy hai SELECT cuối của file 08. Kết bằng một câu về đường đi từ Flask tới MySQL.
 
 | Giảng viên có thể hỏi | Trả lời bằng ví dụ vừa chạy |
 |---|---|
@@ -157,19 +145,16 @@ apps/backend/.venv/bin/python -m pytest -q \
 
 ## Hình và trang PDF đã đối chiếu
 
-Số trang in ở chân trang của PDF build ngày 29/11.
+Dùng số trang in ở chân trang báo cáo.
 
-| Nội dung | Hình | Trang |
+| Phần | Hình và trang | Thao tác hoặc tài liệu mở |
 |---|---|---|
-| T2 cập nhật tổng đơn | 2.13 | 44 |
-| Hàm tổng tiền đơn | 2.24 | 57 |
-| Màn hình B | 3.5 | 62 |
-| Đầu đơn thử tổng 0 | C.12 | 83 |
-| T2 sau UPDATE, tổng 45.000 | C.14 | 84 |
-| Sau rollback, đơn thử mất | C.16 | 85 |
-| Chi tiết được bảo toàn sau ba lỗi | C.22 | 88 |
-| SQLTools đối chiếu đúng đơn web | D.3 | 92 |
-
+| T2 | 2.11–2.15, tr. 42–45 | 2.11 là lưu đồ. Chạy 06c và 06b cho 2.12–2.14. Cho 2.15, mở [truy vấn danh mục trigger](../../evidence/dbms/sqltools_20261129/triggers_created.sql) bằng tài khoản được xem metadata trigger. |
+| Các bước T2 | C.11–C.16, tr. 82–85 | Chạy bảng “Chụp từng hình” ở mục C. |
+| Đơn khóa | C.17–C.23, tr. 85–88 | 06b theo thứ tự dòng 3, 4, 6, 7, 8, 11, 10. |
+| Hàm tổng đơn | 2.22–2.25, tr. 55–58 | Mở lưu đồ, chạy 08 dòng 5 rồi 6–7 cho Hình 2.23–2.24 (tr. 57). Hình 2.25 dùng [truy vấn danh mục routine](../../evidence/dbms/routines_20261203/routines_23_24.sql), chạy riêng câu SELECT thứ hai. |
+| Màn hình B | 3.4–3.5, tr. 61–62 và D.3–D.5, tr. 92–93 | Mở sơ đồ, chụp web và SQL ở tổng 27.000, sau đó chụp thông báo khóa sau tiếp nhận. |
+| Phần thêm | tr. 64–65 và 68–69 | Xem bảng “Thêm 1–4” ở mục C. Khi trình bày Tailscale, dùng cùng mã đơn ở hai máy. Thời gian 1,877 giây là số đo của lượt đã lưu. |
 
 ### Giỏ nhiều món và giữ ca T2
 
